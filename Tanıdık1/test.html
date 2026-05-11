@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TANIDIK — Premium Social Reservation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TANIDIK v2 — PREMIUM EVOLUTION
+   ═══════════════════════════════════════════ */
+:root {
+  --void:#020205; --abyss:#06060f; --obsidian:#0d0d1a;
+  --s0:#111122; --s1:#161628; --s2:#1e1e35; --s3:#252540;
+  --gold:#f0c060; --gold2:#e8ab40; --gold3:#d4922a; --gold4:#b87820;
+  --gold-glow:rgba(240,192,96,.18); --gold-rim:rgba(240,192,96,.3);
+  --gold-deep:rgba(240,192,96,.06); --gold-flare:rgba(240,192,96,.55);
+  --plat:#c8cdd6; --silver:#9ba3b2; --fog:#5a6070; --mist:#3a3d50;
+  --cyan:rgba(80,220,255,.9); --cyan-dim:rgba(80,220,255,.12);
+  --rose:rgba(255,90,130,.85); --violet:rgba(160,80,255,.6);
+  --green:#4fffb0; --green-dim:rgba(79,255,176,.15);
+  --glass:rgba(255,255,255,.03); --glass-b:rgba(255,255,255,.07);
+  --glass-s:rgba(255,255,255,.14); --glass-m:rgba(255,255,255,.05);
+  --ease:cubic-bezier(.16,1,.3,1); --ease2:cubic-bezier(.22,1,.36,1);
+  --ease3:cubic-bezier(.34,1.56,.64,1);
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fu:'Syne',sans-serif; --fm:'DM Mono',monospace;
+  --hero-parallax:0px;
+  /* Mobile safe area */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --bottom-nav-h: 64px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  /* Momentum scrolling on iOS */
+  -webkit-overflow-scrolling:touch;
+}
+body{
+  background:var(--void);
+  color:var(--plat);
+  font-family:var(--fu);
+  overflow-x:hidden;
+  cursor:none;
+  /* Prevent overscroll bounce color bleed */
+  overscroll-behavior-y:none;
+}
+
+/* ── GRAIN TEXTURE ── */
+body::before{
+content:'';position:fixed;inset:0;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+pointer-events:none;z-index:9998;opacity:.8;mix-blend-mode:overlay
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor-dot{
+position:fixed;width:5px;height:5px;border-radius:50%;
+background:var(--gold);pointer-events:none;z-index:10001;
+transform:translate(-50%,-50%);transition:opacity .2s;
+box-shadow:0 0 8px var(--gold),0 0 20px rgba(240,192,96,.4)
+}
+#cursor-ring{
+position:fixed;width:32px;height:32px;border-radius:50%;
+border:1px solid rgba(240,192,96,.45);pointer-events:none;
+z-index:10000;transform:translate(-50%,-50%);
+transition:width .5s var(--ease),height .5s var(--ease),
+border-color .3s,background .3s,border-radius .3s;
+left:-100px;top:-100px
+}
+#cursor-ring.hover{
+width:48px;height:48px;
+border-color:rgba(240,192,96,.8);
+background:rgba(240,192,96,.06)
+}
+#cursor-ring.click{width:24px;height:24px;background:rgba(240,192,96,.15)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:rgba(240,192,96,.4)}
+
+/* ── LIVE TOP BAR ── */
+#live-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:501;pointer-events:none}
+#live-bar-inner{
+height:100%;
+background:linear-gradient(90deg,transparent,var(--gold3),var(--gold),rgba(255,90,130,.9),var(--gold),var(--gold3),transparent);
+background-size:300%;
+animation:liveBarFlow 8s linear infinite
+}
+@keyframes liveBarFlow{0%{background-position:0%}100%{background-position:300%}}
+
+/* ═══════════════════════════════════════════
+NAVBAR
+═══════════════════════════════════════════ */
+nav{
+position:fixed;top:0;left:0;right:0;z-index:500;
+padding:0 48px;height:68px;display:flex;
+align-items:center;justify-content:space-between;
+transition:all .6s var(--ease);
+background:transparent;border-bottom:1px solid transparent
+}
+nav.scrolled{
+background:rgba(4,4,12,.82);
+border-bottom-color:rgba(255,255,255,.06);
+backdrop-filter:blur(32px) saturate(1.2)
+}
+nav.scrolled::after{
+content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--gold-rim) 20%,rgba(240,192,96,.5) 50%,var(--gold-rim) 80%,transparent)
+}
+.nav-logo{
+font-family:var(--fu);font-weight:800;font-size:1.4rem;
+letter-spacing:-.04em;
+background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--gold3) 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+cursor:pointer;filter:drop-shadow(0 0 20px rgba(240,192,96,.25));
+transition:filter .4s;position:relative
+}
+.nav-logo:hover{filter:drop-shadow(0 0 36px rgba(240,192,96,.55))}
+.nav-links{display:flex;gap:2px}
+.nl{
+padding:8px 18px;font-size:11px;font-weight:600;
+letter-spacing:.07em;text-transform:uppercase;
+color:var(--silver);cursor:pointer;border-radius:8px;
+transition:all .25s var(--ease);position:relative;overflow:hidden
+}
+.nl::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(135deg,var(--gold-deep),transparent);
+opacity:0;transition:opacity .25s
+}
+.nl:hover{color:var(--plat)}
+.nl:hover::before{opacity:1}
+.nl.active{color:var(--gold)}
+.nl.active::after{
+content:'';position:absolute;bottom:4px;left:50%;
+transform:translateX(-50%);width:16px;height:1.5px;
+background:var(--gold);border-radius:1px;
+box-shadow:0 0 10px var(--gold),0 0 20px rgba(240,192,96,.3)
+}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-icon{
+width:38px;height:38px;border-radius:50%;
+background:var(--glass);border:1px solid var(--glass-b);
+display:flex;align-items:center;justify-content:center;
+cursor:pointer;transition:all .25s var(--ease);
+font-size:15px;backdrop-filter:blur(12px)
+}
+.nav-icon:hover{border-color:var(--gold-rim);box-shadow:0 0 18px var(--gold-glow)}
+.nav-avatar{
+width:38px;height:38px;border-radius:50%;
+background:linear-gradient(135deg,var(--gold2),var(--gold3));
+border:2px solid var(--gold-rim);display:flex;
+align-items:center;justify-content:center;
+font-size:16px;cursor:pointer;
+transition:all .3s var(--ease);
+box-shadow:0 0 0 0 var(--gold-glow)
+}
+.nav-avatar:hover{
+box-shadow:0 0 24px var(--gold-glow),0 0 0 4px rgba(240,192,96,.1);
+transform:scale(1.08)
+}
+.btn-reserve{
+padding:10px 24px;border-radius:8px;
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+color:var(--void);font-size:11px;font-weight:700;
+letter-spacing:.09em;text-transform:uppercase;
+cursor:pointer;border:none;
+box-shadow:0 0 32px rgba(240,192,96,.3),inset 0 1px 0 rgba(255,255,255,.3);
+transition:all .35s var(--ease);position:relative;overflow:hidden
+}
+.btn-reserve::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(160deg,rgba(255,255,255,.3),transparent 55%);
+pointer-events:none
+}
+.btn-reserve::after{
+content:'';position:absolute;top:-100%;left:-60%;
+width:40%;height:300%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+transform:skewX(-20deg);transition:left .5s var(--ease)
+}
+.btn-reserve:hover{
+box-shadow:0 0 56px rgba(240,192,96,.55),inset 0 1px 0 rgba(255,255,255,.3);
+transform:translateY(-1px)
+}
+.btn-reserve:hover::after{left:140%}
+
+/* ═══════════════════════════════════════════
+HERO
+═══════════════════════════════════════════ */
+#hero{
+position:relative;min-height:100vh;min-height:100svh;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+text-align:center;overflow:hidden;
+padding:100px 24px 80px;
+padding-top:calc(100px + env(safe-area-inset-top))
+}
+.hero-letterbox-top,.hero-letterbox-bot{
+position:absolute;left:0;right:0;height:80px;
+background:var(--void);z-index:10;pointer-events:none;
+transition:height 1.2s var(--ease) .2s
+}
+.hero-letterbox-top{top:0}
+.hero-letterbox-bot{bottom:0}
+.hero-ready .hero-letterbox-top,.hero-ready .hero-letterbox-bot{height:0}
+.hero-atm{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.atm-orb{
+position:absolute;border-radius:50%;filter:blur(80px);
+animation:orbDrift 20s ease-in-out infinite alternate
+}
+.atm-orb-1{
+width:700px;height:400px;top:-10%;left:-15%;
+background:radial-gradient(ellipse,rgba(240,192,96,.08) 0%,transparent 70%);
+animation-duration:22s;animation-delay:0s
+}
+.atm-orb-2{
+width:500px;height:500px;top:20%;right:-20%;
+background:radial-gradient(ellipse,rgba(80,220,255,.05) 0%,transparent 70%);
+animation-duration:18s;animation-delay:-6s
+}
+.atm-orb-3{
+width:600px;height:350px;bottom:-5%;left:20%;
+background:radial-gradient(ellipse,rgba(160,80,255,.05) 0%,transparent 70%);
+animation-duration:25s;animation-delay:-12s
+}
+.atm-orb-4{
+width:300px;height:300px;top:40%;left:40%;
+background:radial-gradient(ellipse,rgba(240,192,96,.05) 0%,transparent 70%);
+animation-duration:15s;animation-delay:-4s;filter:blur(60px)
+}
+@keyframes orbDrift{
+0%{transform:translate(0,0) scale(1)}
+33%{transform:translate(40px,-30px) scale(1.05)}
+66%{transform:translate(-30px,20px) scale(.97)}
+100%{transform:translate(20px,40px) scale(1.03)}
+}
+.hero-grid{
+position:absolute;bottom:0;left:0;right:0;height:60%;
+pointer-events:none;overflow:hidden;
+transform:translateY(var(--hero-parallax));
+transition:transform .05s linear
+}
+.hero-grid svg{opacity:.75}
+#particles-canvas{
+position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.7
+}
+.hero-float{position:absolute;pointer-events:none;z-index:3}
+.hero-float.left{left:4%;top:33%}
+.hero-float.right{right:4%;top:26%}
+.float-card{
+background:rgba(10,10,24,.6);
+border:1px solid rgba(240,192,96,.2);
+backdrop-filter:blur(28px) saturate(1.4);
+border-radius:18px;padding:16px 20px;min-width:190px;
+position:relative;overflow:hidden;
+box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);
+animation:floatCard 6s ease-in-out infinite
+}
+.hero-float.right .float-card{animation-delay:-3s}
+@keyframes floatCard{
+0%,100%{transform:translateY(0) rotate(-1deg)}
+50%{transform:translateY(-12px) rotate(-1deg)}
+}
+.hero-float.right .float-card{animation-name:floatCardR}
+@keyframes floatCardR{
+0%,100%{transform:translateY(-4px) rotate(.8deg)}
+50%{transform:translateY(8px) rotate(.8deg)}
+}
+.float-card::before{
+content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,rgba(240,192,96,.5) 50%,transparent)
+}
+.float-card-shimmer{
+position:absolute;inset:0;
+background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.04) 50%,transparent 60%);
+background-size:200%;animation:fcShimmer 4s ease-in-out infinite
+}
+@keyframes fcShimmer{0%{background-position:200%}100%{background-position:-200%}}
+.float-card-dot{
+width:6px;height:6px;border-radius:50%;background:var(--green);
+box-shadow:0 0 10px var(--green),0 0 20px rgba(79,255,176,.3);
+display:inline-block;margin-right:6px;
+animation:blink 2.5s ease-in-out infinite
+}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+.hero-eyebrow{
+font-family:var(--fm);font-size:10px;letter-spacing:.32em;
+color:var(--gold2);margin-bottom:32px;
+opacity:0;animation:revealEyebrow .8s var(--ease) 1.4s forwards;
+display:flex;align-items:center;gap:14px;justify-content:center
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+content:'';height:1px;width:44px;
+background:linear-gradient(90deg,transparent,var(--gold-rim))
+}
+.hero-eyebrow::after{background:linear-gradient(90deg,var(--gold-rim),transparent)}
+@keyframes revealEyebrow{
+from{opacity:0;letter-spacing:.5em}
+to{opacity:1;letter-spacing:.32em}
+}
+.hero-title{
+font-family:var(--fd);font-weight:300;
+font-size:clamp(3rem,8.5vw,8rem);
+line-height:1.01;letter-spacing:-.02em;color:#fff;
+margin-bottom:22px;position:relative
+}
+.hero-title-word{
+display:inline-block;
+opacity:0;transform:translateY(40px) skewY(2deg);
+animation:wordReveal .9s var(--ease) forwards
+}
+.hero-title-word.italic-word{
+font-style:italic;
+background:linear-gradient(135deg,var(--gold) 0%,#ffe090 40%,var(--gold2) 70%,var(--gold3) 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+background-clip:text;
+filter:drop-shadow(0 0 40px rgba(240,192,96,.3))
+}
+@keyframes wordReveal{
+to{opacity:1;transform:translateY(0) skewY(0)}
+}
+.hero-title .line2{
+display:block;
+font-size:clamp(1.6rem,3.8vw,3.6rem);
+margin-top:8px;color:rgba(200,205,214,.7);
+letter-spacing:.01em
+}
+.hero-title .line2-word{
+opacity:0;transform:translateY(20px);
+animation:wordReveal .7s var(--ease) forwards
+}
+.hero-sub{
+font-family:var(--fd);font-style:italic;
+font-size:clamp(.95rem,1.8vw,1.35rem);font-weight:300;
+color:var(--silver);margin-bottom:48px;letter-spacing:.03em;
+opacity:0;animation:fadeUp .6s var(--ease) 2.4s forwards
+}
+.hero-search-wrap{
+width:100%;max-width:600px;
+opacity:0;animation:fadeUp .7s var(--ease) 2.7s forwards
+}
+.hero-search{
+display:flex;align-items:center;
+background:rgba(12,12,28,.7);
+border:1px solid var(--gold-rim);
+border-radius:100px;overflow:hidden;
+backdrop-filter:blur(24px) saturate(1.3);
+box-shadow:0 0 60px rgba(240,192,96,.1),inset 0 1px 0 rgba(255,255,255,.06);
+transition:all .4s var(--ease)
+}
+.hero-search:focus-within{
+border-color:rgba(240,192,96,.6);
+box-shadow:0 0 90px rgba(240,192,96,.2),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.search-icon{padding:0 6px 0 24px;font-size:13px;color:var(--fog)}
+.search-input{
+flex:1;background:transparent;border:none;outline:none;
+padding:17px 8px;font-family:var(--fu);font-size:13px;color:var(--plat)
+}
+.search-input::placeholder{color:var(--fog)}
+.search-btn{
+margin:5px;padding:12px 28px;border-radius:100px;
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+color:var(--void);font-family:var(--fu);font-size:11px;
+font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+border:none;cursor:pointer;
+transition:all .3s var(--ease);
+white-space:nowrap;position:relative;overflow:hidden;
+box-shadow:0 0 20px rgba(240,192,96,.2),inset 0 1px 0 rgba(255,255,255,.3)
+}
+.search-btn::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 50%)
+}
+.search-btn:hover{
+box-shadow:0 0 40px rgba(240,192,96,.5),inset 0 1px 0 rgba(255,255,255,.3);
+transform:scale(1.04)
+}
+.hero-pills{
+display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+margin-top:20px;opacity:0;
+animation:fadeUp .5s var(--ease) 3.1s forwards
+}
+.hpill{
+padding:7px 15px;border-radius:100px;
+font-family:var(--fm);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;cursor:pointer;
+transition:all .25s var(--ease);
+border:1px solid var(--glass-b);color:var(--silver);
+background:rgba(12,12,28,.5);backdrop-filter:blur(12px);
+position:relative;overflow:hidden
+}
+.hpill::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(135deg,var(--gold-deep),transparent);
+opacity:0;transition:opacity .25s
+}
+.hpill:hover,.hpill.active{border-color:var(--gold-rim);color:var(--gold)}
+.hpill:hover::before,.hpill.active::before{opacity:1}
+.scroll-cue{
+position:absolute;bottom:28px;left:50%;
+transform:translateX(-50%);
+display:flex;flex-direction:column;align-items:center;gap:10px;
+opacity:0;animation:fadeUp .5s var(--ease) 3.5s forwards
+}
+.scroll-cue-mouse{
+width:22px;height:34px;border-radius:11px;
+border:1px solid rgba(240,192,96,.35);
+display:flex;justify-content:center;padding-top:7px
+}
+.scroll-cue-wheel{
+width:3px;height:7px;border-radius:2px;
+background:var(--gold2);
+animation:wheelScroll 2s ease-in-out infinite
+}
+@keyframes wheelScroll{
+0%{transform:translateY(0);opacity:1}
+80%{transform:translateY(10px);opacity:0}
+100%{transform:translateY(0);opacity:0}
+}
+.scroll-cue span{
+font-family:var(--fm);font-size:8px;
+letter-spacing:.22em;color:var(--fog);text-transform:uppercase
+}
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(22px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* ═══════════════════════════════════════════
+SHARED SECTION STYLES
+═══════════════════════════════════════════ */
+section{padding:100px 0;position:relative}
+.container{max-width:1280px;margin:0 auto;padding:0 60px}
+.sec-label{
+font-family:var(--fm);font-size:10px;letter-spacing:.22em;
+text-transform:uppercase;color:var(--gold2);
+display:flex;align-items:center;gap:12px;margin-bottom:18px
+}
+.sec-label::after{
+content:'';height:1px;width:60px;
+background:linear-gradient(90deg,var(--gold-rim),transparent)
+}
+.sec-title{
+font-family:var(--fd);font-size:clamp(2.4rem,4.5vw,4rem);
+font-weight:300;line-height:1.06;color:#fff;margin-bottom:14px
+}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-sub{font-size:14px;color:var(--silver);line-height:1.85;max-width:480px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px}
+.sec-action{
+font-family:var(--fm);font-size:11px;letter-spacing:.1em;
+color:var(--gold2);cursor:pointer;
+display:flex;align-items:center;gap:6px;
+transition:all .25s var(--ease);padding:8px 0;
+position:relative
+}
+.sec-action::after{
+content:'';position:absolute;bottom:0;left:0;
+width:0;height:1px;background:var(--gold2);
+transition:width .3s var(--ease)
+}
+.sec-action:hover{gap:12px;color:var(--gold)}
+.sec-action:hover::after{width:100%}
+.reveal{
+opacity:0;transform:translateY(32px);
+transition:opacity .8s var(--ease),transform .8s var(--ease)
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.gold-div{
+height:1px;
+background:linear-gradient(90deg,transparent,var(--gold-rim) 25%,rgba(240,192,96,.5) 50%,var(--gold-rim) 75%,transparent)
+}
+
+/* ═══════════════════════════════════════════
+TRENDING VENUES
+═══════════════════════════════════════════ */
+#trending{
+background:linear-gradient(180deg,var(--void) 0%,var(--abyss) 50%,var(--void) 100%)
+}
+
+.trending-grid{
+display:grid;
+grid-template-columns:1.4fr 1fr 1fr;
+grid-template-rows:1fr 1fr;
+gap:14px;height:560px
+}
+
+/* ─── VENUE CARD ─── */
+.vcard{
+position:relative;border-radius:22px;overflow:hidden;cursor:pointer;
+transition:transform .55s var(--ease),box-shadow .55s var(--ease);
+transform-style:preserve-3d;will-change:transform;
+border:1px solid rgba(240,192,96,.12);
+}
+.vcard::after{
+content:'';position:absolute;inset:0;border-radius:22px;pointer-events:none;
+border:1px solid transparent;
+transition:border-color .45s var(--ease),box-shadow .45s var(--ease);
+z-index:6
+}
+.vcard:hover{
+transform:translateY(-8px) scale(1.015);
+box-shadow:
+  0 40px 90px rgba(0,0,0,.75),
+  0 0 0 1px rgba(240,192,96,.28),
+  0 0 60px rgba(240,192,96,.08)
+}
+.vcard:hover::after{
+border-color:rgba(240,192,96,.38);
+box-shadow:inset 0 0 40px rgba(240,192,96,.04)
+}
+.vcard.featured{grid-row:1/-1}
+.vcard-bg{
+position:absolute;inset:0;
+transition:transform .75s var(--ease),filter .55s var(--ease);
+background-size:cover;background-position:center;
+}
+.vcard:hover .vcard-bg{transform:scale(1.07);filter:brightness(1.08) saturate(1.1)}
+.vcard-overlay{
+position:absolute;inset:0;
+background:linear-gradient(
+  to top,
+  rgba(2,2,5,.98) 0%,
+  rgba(2,2,5,.7) 30%,
+  rgba(2,2,5,.2) 60%,
+  rgba(2,2,5,.05) 100%
+);
+transition:opacity .4s var(--ease)
+}
+.vcard-vignette{
+position:absolute;inset:0;
+background:radial-gradient(ellipse 130% 110% at 50% 50%,transparent 35%,rgba(2,2,5,.55) 100%);
+opacity:0;transition:opacity .5s var(--ease)
+}
+.vcard:hover .vcard-vignette{opacity:1}
+.vcard-specular{
+position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(circle 220px at 50% 50%,rgba(240,192,96,.09),transparent 70%);
+opacity:0;transition:opacity .35s;mix-blend-mode:screen;z-index:2
+}
+.vcard:hover .vcard-specular{opacity:1}
+.vcard-glow{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease);z-index:1}
+.vcard:hover .vcard-glow{opacity:1}
+.vcard-sheen{
+position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,
+  transparent 0%,
+  rgba(240,192,96,.15) 20%,
+  rgba(255,235,150,.55) 50%,
+  rgba(240,192,96,.15) 80%,
+  transparent 100%
+);
+z-index:7;pointer-events:none;
+transition:opacity .45s var(--ease);opacity:.6
+}
+.vcard:hover .vcard-sheen{opacity:1}
+.vcard-film{
+position:absolute;inset:0;pointer-events:none;z-index:3;
+background-image:repeating-linear-gradient(
+  0deg,
+  transparent,
+  transparent 2px,
+  rgba(0,0,0,.025) 2px,
+  rgba(0,0,0,.025) 4px
+);
+opacity:0;transition:opacity .4s
+}
+.vcard:hover .vcard-film{opacity:1}
+.vcard-top{
+position:absolute;top:14px;left:14px;right:14px;
+display:flex;justify-content:space-between;align-items:flex-start;
+z-index:8
+}
+.vbadge{
+font-family:var(--fm);font-size:8px;letter-spacing:.14em;
+text-transform:uppercase;padding:5px 11px;border-radius:100px;
+transition:all .3s var(--ease)
+}
+.vbadge-gold{
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+color:var(--void);font-weight:700;
+box-shadow:0 4px 16px rgba(240,192,96,.35),0 0 0 1px rgba(255,235,150,.2)
+}
+.vbadge-glass{
+background:rgba(2,2,8,.6);border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(14px);color:var(--plat);
+display:flex;align-items:center;gap:5px
+}
+.vbadge-live{
+background:rgba(2,2,8,.7);
+border:1px solid rgba(79,255,176,.35);
+backdrop-filter:blur(14px);color:var(--green);
+display:flex;align-items:center;gap:5px;
+box-shadow:0 0 16px rgba(79,255,176,.1),inset 0 1px 0 rgba(79,255,176,.08)
+}
+.vstatus-dot{
+width:5px;height:5px;border-radius:50%;
+background:var(--green);box-shadow:0 0 8px var(--green),0 0 16px rgba(79,255,176,.5);
+animation:blink 2.5s ease-in-out infinite;flex-shrink:0
+}
+.vstatus-dot.busy{
+background:var(--rose);
+box-shadow:0 0 8px var(--rose),0 0 16px rgba(255,90,130,.4)
+}
+.vcard-body{
+position:absolute;bottom:0;left:0;right:0;
+padding:24px;z-index:8;
+background:linear-gradient(to top,rgba(2,2,5,.85) 0%,rgba(2,2,5,.4) 70%,transparent 100%);
+transition:padding .4s var(--ease)
+}
+.vcard:hover .vcard-body{padding-bottom:20px}
+.vcat{
+font-family:var(--fm);font-size:8px;letter-spacing:.18em;
+color:rgba(156,163,178,.65);text-transform:uppercase;margin-bottom:7px;
+transition:color .3s
+}
+.vcard:hover .vcat{color:var(--silver)}
+.vname{
+font-family:var(--fd);font-weight:300;color:#fff;
+margin-bottom:3px;line-height:1.02;
+transition:color .35s var(--ease),letter-spacing .35s var(--ease),
+text-shadow .35s var(--ease)
+}
+.vcard:hover .vname{
+color:var(--gold);
+text-shadow:0 0 40px rgba(240,192,96,.35);
+letter-spacing:.01em
+}
+.vcard.featured .vname{font-size:2.75rem}
+.vcard:not(.featured) .vname{font-size:1.5rem}
+.vloc{
+font-family:var(--fm);font-size:9px;color:var(--fog);
+letter-spacing:.1em;margin-bottom:14px;
+display:flex;align-items:center;gap:5px
+}
+.vloc::before{content:'◎';font-size:7px;color:var(--gold3);opacity:.7}
+.vcard-divider{
+height:1px;
+background:linear-gradient(90deg,transparent,rgba(240,192,96,.2) 40%,rgba(240,192,96,.08) 100%);
+margin-bottom:14px;
+transform:scaleX(0);transform-origin:left;
+transition:transform .5s var(--ease) .05s
+}
+.vcard:hover .vcard-divider{transform:scaleX(1)}
+.vmeta{display:flex;justify-content:space-between;align-items:center}
+.vprice{font-family:var(--fd);font-weight:300;color:var(--gold)}
+.vcard.featured .vprice{font-size:1.7rem}
+.vcard:not(.featured) .vprice{font-size:1.3rem}
+.vprice span{font-family:var(--fm);font-size:9px;color:var(--fog)}
+.vrating{
+font-family:var(--fm);font-size:10px;color:var(--silver);
+display:flex;align-items:center;gap:4px
+}
+.vstar{color:var(--gold);filter:drop-shadow(0 0 4px rgba(240,192,96,.6))}
+.vtags{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.vtag{
+font-family:var(--fm);font-size:8px;letter-spacing:.1em;
+text-transform:uppercase;padding:4px 9px;border-radius:100px;
+transition:all .25s var(--ease)
+}
+.vtag-gold{
+background:rgba(240,192,96,.08);
+border:1px solid rgba(240,192,96,.2);color:var(--gold);
+}
+.vtag-cyan{
+background:rgba(80,220,255,.06);
+border:1px solid rgba(80,220,255,.16);color:var(--cyan)
+}
+.vcard:hover .vtag-gold{
+background:rgba(240,192,96,.14);border-color:rgba(240,192,96,.35)
+}
+.vcard:hover .vtag-cyan{
+background:rgba(80,220,255,.1);border-color:rgba(80,220,255,.25)
+}
+.vheat{display:flex;gap:4px;align-items:center;margin-top:10px}
+.vheat-dot{
+width:5px;height:5px;border-radius:50%;
+background:var(--mist);transition:all .4s
+}
+.vheat-dot.on{
+background:var(--gold);
+box-shadow:0 0 7px var(--gold),0 0 14px rgba(240,192,96,.35)
+}
+.vcard-reserve{
+position:absolute;bottom:0;left:0;right:0;
+display:flex;justify-content:center;
+padding:0 24px 22px;z-index:9;
+transform:translateY(12px);opacity:0;
+transition:transform .45s var(--ease),opacity .35s var(--ease)
+}
+.vcard:hover .vcard-reserve{transform:translateY(0);opacity:1}
+.vreserve-btn{
+flex:1;max-width:280px;
+padding:11px 0;border-radius:10px;border:none;cursor:pointer;
+font-family:var(--fu);font-size:10px;font-weight:700;
+letter-spacing:.1em;text-transform:uppercase;
+position:relative;overflow:hidden;
+background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 60%,var(--gold3) 100%);
+color:var(--void);
+box-shadow:
+  0 0 32px rgba(240,192,96,.45),
+  0 8px 32px rgba(0,0,0,.5),
+  inset 0 1px 0 rgba(255,255,255,.35);
+transition:box-shadow .3s var(--ease),transform .3s var(--ease3)
+}
+.vreserve-btn::before{
+content:'';position:absolute;top:0;left:0;right:0;height:50%;
+background:linear-gradient(180deg,rgba(255,255,255,.25),transparent);
+pointer-events:none;border-radius:10px 10px 0 0
+}
+.vreserve-btn::after{
+content:'';position:absolute;top:-100%;left:-60%;
+width:40%;height:300%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+transform:skewX(-20deg);transition:left .5s var(--ease)
+}
+.vreserve-btn:hover{
+box-shadow:
+  0 0 56px rgba(240,192,96,.7),
+  0 12px 40px rgba(0,0,0,.5),
+  inset 0 1px 0 rgba(255,255,255,.4);
+transform:scale(1.03)
+}
+.vreserve-btn:hover::after{left:140%}
+.vreserve-btn.compact{max-width:100%;font-size:9px;padding:9px 0}
+.vbg-1{
+background:
+  radial-gradient(ellipse 80% 60% at 30% 40%, rgba(160,80,255,.18) 0%, transparent 60%),
+  radial-gradient(ellipse 60% 80% at 70% 70%, rgba(240,192,96,.06) 0%, transparent 55%),
+  linear-gradient(145deg,#08061a 0%,#12092a 45%,#080f1e 100%)
+}
+.vbg-2{
+background:
+  radial-gradient(ellipse 70% 60% at 60% 30%, rgba(80,220,255,.12) 0%, transparent 60%),
+  radial-gradient(ellipse 50% 50% at 20% 80%, rgba(240,192,96,.05) 0%, transparent 50%),
+  linear-gradient(145deg,#040c16 0%,#071320 100%)
+}
+.vbg-3{
+background:
+  radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,90,130,.14) 0%, transparent 60%),
+  radial-gradient(ellipse 40% 40% at 80% 80%, rgba(160,80,255,.07) 0%, transparent 50%),
+  linear-gradient(145deg,#0d0406 0%,#1c0808 100%)
+}
+.vbg-4{
+background:
+  radial-gradient(ellipse 65% 55% at 40% 50%, rgba(240,192,96,.1) 0%, transparent 58%),
+  radial-gradient(ellipse 40% 40% at 75% 25%, rgba(80,220,255,.05) 0%, transparent 50%),
+  linear-gradient(145deg,#04070e 0%,#060b18 100%)
+}
+.vglow-1{background:radial-gradient(ellipse at 35% 65%,rgba(160,80,255,.28),transparent 65%)}
+.vglow-2{background:radial-gradient(ellipse at 60% 40%,rgba(80,220,255,.2),transparent 65%)}
+.vglow-3{background:radial-gradient(ellipse at 50% 55%,rgba(255,90,130,.2),transparent 65%)}
+.vglow-4{background:radial-gradient(ellipse at 40% 60%,rgba(240,192,96,.14),transparent 65%)}
+.vcard-art{
+position:absolute;inset:0;display:flex;
+align-items:center;justify-content:center;
+opacity:.18;pointer-events:none;
+transition:opacity .6s var(--ease)
+}
+.vcard:hover .vcard-art{opacity:.3}
+.vcard-urgency{
+position:absolute;top:48px;left:14px;right:14px;
+z-index:8;
+opacity:0;transform:translateY(-4px);
+transition:opacity .4s var(--ease) .1s,transform .4s var(--ease) .1s
+}
+.vcard:hover .vcard-urgency{opacity:1;transform:translateY(0)}
+.urgency-bar{
+height:2px;border-radius:1px;
+background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px
+}
+.urgency-fill{
+height:100%;border-radius:1px;
+background:linear-gradient(90deg,var(--gold3),var(--gold));
+box-shadow:0 0 8px rgba(240,192,96,.5)
+}
+
+/* ═══════════════════════════════════════════
+COMMUNITY
+═══════════════════════════════════════════ */
+#community{background:var(--abyss)}
+.community-layout{
+display:grid;grid-template-columns:1fr 340px;
+gap:28px;align-items:start
+}
+.feed{display:flex;flex-direction:column;gap:12px}
+.post{
+background:rgba(14,14,28,.6);
+border:1px solid rgba(255,255,255,.06);
+border-radius:18px;padding:20px;
+transition:all .35s var(--ease);
+position:relative;overflow:hidden;
+backdrop-filter:blur(8px)
+}
+.post::before{
+content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--glass-s) 50%,transparent)
+}
+.post::after{
+content:'';position:absolute;inset:0;
+background:radial-gradient(ellipse 60% 60% at 0% 0%,rgba(240,192,96,.04),transparent 60%);
+opacity:0;transition:opacity .4s;pointer-events:none
+}
+.post:hover{
+border-color:rgba(240,192,96,.15);
+box-shadow:0 12px 48px rgba(0,0,0,.5)
+}
+.post:hover::after{opacity:1}
+.post-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.post-avatar{
+width:42px;height:42px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:18px;flex-shrink:0;
+position:relative;border:2px solid transparent;
+transition:transform .3s var(--ease)
+}
+.post:hover .post-avatar{transform:scale(1.08)}
+.post-avatar.gold-tier{
+border-color:var(--gold-rim);
+background:linear-gradient(135deg,var(--gold3),var(--gold4));
+box-shadow:0 0 16px rgba(240,192,96,.2)
+}
+.post-avatar.cyan-tier{
+border-color:rgba(80,220,255,.3);
+background:linear-gradient(135deg,rgba(80,220,255,.4),rgba(0,140,200,.5));
+box-shadow:0 0 16px rgba(80,220,255,.15)
+}
+.post-avatar.violet-tier{
+border-color:rgba(160,80,255,.3);
+background:linear-gradient(135deg,rgba(160,80,255,.4),rgba(80,20,200,.5));
+box-shadow:0 0 16px rgba(160,80,255,.15)
+}
+.post-info{flex:1}
+.post-name{font-size:14px;font-weight:700;color:#fff}
+.post-handle{font-family:var(--fm);font-size:9px;color:var(--fog);margin-top:2px}
+.post-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.post-venue-tag{
+font-family:var(--fm);font-size:8px;letter-spacing:.1em;
+text-transform:uppercase;padding:3px 9px;border-radius:100px;
+background:var(--gold-deep);border:1px solid var(--gold-rim);
+color:var(--gold)
+}
+.post-time{font-family:var(--fm);font-size:9px;color:var(--fog)}
+.post-text{font-size:13px;color:var(--silver);line-height:1.75;margin-bottom:14px}
+.post-actions{display:flex;gap:16px}
+.post-action{
+font-family:var(--fm);font-size:10px;color:var(--fog);
+cursor:pointer;display:flex;align-items:center;gap:5px;
+transition:all .2s;padding:5px 0;position:relative
+}
+.post-action:hover{color:var(--gold)}
+.post-action.liked{color:var(--rose)}
+.post-new-badge{
+position:absolute;top:-1px;left:20px;right:20px;height:2px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+animation:newPost .4s var(--ease) forwards
+}
+@keyframes newPost{from{opacity:0;scaleX:0}to{opacity:1;scaleX:1}}
+
+.leaderboard{
+background:rgba(10,10,22,.7);
+border:1px solid var(--glass-b);
+border-radius:20px;overflow:hidden;
+position:sticky;top:88px;
+backdrop-filter:blur(16px)
+}
+.lb-head{
+padding:18px 22px;border-bottom:1px solid var(--glass-b);
+display:flex;justify-content:space-between;align-items:center
+}
+.lb-title{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.lb-period{font-family:var(--fm);font-size:8px;color:var(--fog);letter-spacing:.1em}
+.lb-row{
+display:flex;align-items:center;gap:12px;padding:14px 22px;
+border-bottom:1px solid rgba(255,255,255,.03);
+cursor:pointer;transition:all .25s;position:relative;overflow:hidden
+}
+.lb-row::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(90deg,var(--gold-deep),transparent);
+transform:translateX(-100%);transition:transform .4s var(--ease)
+}
+.lb-row:hover::before{transform:translateX(0)}
+.lb-row:hover{background:var(--glass)}
+.lb-rank{
+font-family:var(--fd);font-size:1.3rem;font-weight:300;
+width:28px;text-align:center;flex-shrink:0;position:relative;z-index:1
+}
+.lb-rank.r1{color:var(--gold);text-shadow:0 0 16px rgba(240,192,96,.6)}
+.lb-rank.r2{color:var(--plat)}
+.lb-rank.r3{color:var(--gold3)}
+.lb-rank.other{color:var(--fog)}
+.lb-av{
+width:36px;height:36px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:15px;flex-shrink:0;position:relative;z-index:1
+}
+.lb-info{flex:1;position:relative;z-index:1}
+.lb-name{font-size:13px;font-weight:700;color:var(--plat)}
+.lb-loc{font-family:var(--fm);font-size:9px;color:var(--fog);margin-top:1px}
+.lb-score-wrap{text-align:right;position:relative;z-index:1}
+.lb-score{font-family:var(--fd);font-size:1.1rem;font-weight:300;color:var(--gold)}
+.lb-delta{font-family:var(--fm);font-size:8px;margin-top:2px}
+.lb-delta.up{color:var(--green)}
+.lb-delta.down{color:var(--rose)}
+
+/* ═══════════════════════════════════════════
+MAP
+═══════════════════════════════════════════ */
+#mapview{background:var(--void);overflow:hidden}
+.map-layout{
+display:grid;grid-template-columns:1fr 380px;
+gap:0;height:570px;border-radius:24px;overflow:hidden;
+border:1px solid var(--glass-b);
+box-shadow:0 0 0 1px rgba(240,192,96,.06),0 32px 80px rgba(0,0,0,.5)
+}
+.map-canvas{position:relative;background:#07071c;overflow:hidden}
+.map-grid-lines{
+position:absolute;inset:0;
+background-image:
+linear-gradient(rgba(80,220,255,.06) 1px,transparent 1px),
+linear-gradient(90deg,rgba(80,220,255,.06) 1px,transparent 1px);
+background-size:48px 48px
+}
+.map-roads{position:absolute;inset:0}
+.map-ui-top{
+position:absolute;top:16px;left:16px;right:16px;
+display:flex;justify-content:space-between;align-items:center
+}
+.map-badge{
+background:rgba(4,4,18,.8);border:1px solid var(--glass-b);
+backdrop-filter:blur(16px);padding:8px 16px;border-radius:100px;
+font-family:var(--fm);font-size:10px;color:var(--cyan);
+letter-spacing:.1em;display:flex;align-items:center;gap:7px
+}
+.map-badge-dot{
+width:6px;height:6px;border-radius:50%;
+background:rgb(80,220,255);
+box-shadow:0 0 10px rgba(80,220,255,.7);
+animation:blink 1.8s ease-in-out infinite
+}
+.map-zoom{display:flex;flex-direction:column;gap:4px}
+.map-zoom-btn{
+width:32px;height:32px;border-radius:8px;
+background:rgba(4,4,18,.8);border:1px solid var(--glass-b);
+backdrop-filter:blur(8px);display:flex;align-items:center;
+justify-content:center;font-size:16px;color:var(--silver);
+cursor:pointer;transition:all .2s;user-select:none
+}
+.map-zoom-btn:hover{border-color:var(--gold-rim);color:var(--gold)}
+.map-pin{position:absolute;transform:translate(-50%,-50%);cursor:pointer}
+.map-pin-dot{
+width:12px;height:12px;border-radius:50%;background:var(--gold);
+box-shadow:0 0 18px var(--gold),0 0 36px rgba(240,192,96,.4);
+transition:all .35s var(--ease3)
+}
+.map-pin:hover .map-pin-dot{
+width:18px;height:18px;
+box-shadow:0 0 32px var(--gold),0 0 64px rgba(240,192,96,.55)
+}
+.map-pin-ring{
+position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+width:24px;height:24px;border-radius:50%;
+border:1px solid rgba(240,192,96,.45);
+animation:pinRing 2.2s ease-out infinite
+}
+@keyframes pinRing{
+0%{width:16px;height:16px;opacity:.8}
+100%{width:48px;height:48px;opacity:0}
+}
+.map-pin-tooltip{
+position:absolute;bottom:calc(100% + 12px);left:50%;
+transform:translateX(-50%);
+background:rgba(4,4,18,.94);border:1px solid var(--gold-rim);
+backdrop-filter:blur(20px);border-radius:12px;
+padding:9px 14px;white-space:nowrap;
+opacity:0;pointer-events:none;
+transition:opacity .2s,transform .2s var(--ease);
+transform:translateX(-50%) translateY(4px);z-index:10;
+box-shadow:0 8px 32px rgba(0,0,0,.6)
+}
+.map-pin:hover .map-pin-tooltip{
+opacity:1;transform:translateX(-50%) translateY(0)
+}
+.map-pin-tooltip-name{
+font-family:var(--fu);font-size:12px;font-weight:700;color:#fff
+}
+.map-pin-tooltip-meta{
+font-family:var(--fm);font-size:9px;color:var(--gold2);
+margin-top:2px;letter-spacing:.08em
+}
+.map-user{position:absolute;transform:translate(-50%,-50%)}
+.map-user-dot{
+width:14px;height:14px;border-radius:50%;
+background:rgb(80,220,255);
+box-shadow:0 0 24px rgba(80,220,255,.8);
+border:2px solid rgba(255,255,255,.5)
+}
+.map-user-ring{
+position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+width:14px;height:14px;border-radius:50%;
+border:1.5px solid rgba(80,220,255,.55);
+animation:pinRing 2.8s ease-out infinite
+}
+.map-panel{
+background:var(--s0);border-left:1px solid var(--glass-b);
+display:flex;flex-direction:column
+}
+.map-panel-head{padding:24px;border-bottom:1px solid var(--glass-b)}
+.map-panel-title{
+font-family:var(--fd);font-size:1.35rem;font-weight:300;
+color:#fff;margin-bottom:4px
+}
+.map-panel-sub{
+font-family:var(--fm);font-size:9px;color:var(--fog);
+letter-spacing:.1em;text-transform:uppercase
+}
+.map-venue-list{flex:1;overflow-y:auto;padding:8px}
+.map-venue-list::-webkit-scrollbar{width:3px}
+.map-venue-list::-webkit-scrollbar-thumb{background:var(--s3)}
+.mvrow{
+display:flex;align-items:center;gap:12px;padding:13px 14px;
+border-radius:12px;cursor:pointer;transition:all .25s var(--ease);
+position:relative;border:1px solid transparent;overflow:hidden
+}
+.mvrow::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(90deg,var(--gold-deep),transparent);
+opacity:0;transition:opacity .3s
+}
+.mvrow:hover{background:var(--glass)}
+.mvrow:hover::before{opacity:1}
+.mvrow.active{
+background:rgba(240,192,96,.05);
+border-color:rgba(240,192,96,.2)
+}
+.mv-ping{width:10px;height:10px;border-radius:50%;flex-shrink:0;position:relative}
+.mv-ping-inner{width:100%;height:100%;border-radius:50%}
+.mv-ping-ring{
+position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+border-radius:50%;animation:pingOut 2.2s ease-out infinite
+}
+@keyframes pingOut{
+0%{width:10px;height:10px;border:1px solid currentColor;opacity:.8}
+100%{width:28px;height:28px;border:1px solid currentColor;opacity:0}
+}
+.mv-info{flex:1;min-width:0;position:relative;z-index:1}
+.mv-name{
+font-size:13px;font-weight:700;color:var(--plat);
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.mv-loc{
+font-family:var(--fm);font-size:9px;color:var(--fog);
+margin-top:2px;letter-spacing:.08em
+}
+.mv-right{text-align:right;flex-shrink:0;position:relative;z-index:1}
+.mv-dist{font-family:var(--fm);font-size:10px;color:var(--gold2)}
+.mv-status{font-family:var(--fm);font-size:8px;color:var(--fog);margin-top:2px}
+.map-panel-cta{padding:16px 20px;border-top:1px solid var(--glass-b)}
+.btn-map-full{
+width:100%;padding:13px;border-radius:10px;
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+color:var(--void);font-family:var(--fu);font-size:11px;
+font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+border:none;cursor:pointer;
+transition:all .35s var(--ease);
+box-shadow:0 0 32px rgba(240,192,96,.2),inset 0 1px 0 rgba(255,255,255,.3)
+}
+.btn-map-full:hover{
+box-shadow:0 0 56px rgba(240,192,96,.45),inset 0 1px 0 rgba(255,255,255,.3);
+transform:translateY(-1px)
+}
+
+/* ═══════════════════════════════════════════
+MEMBERSHIP
+═══════════════════════════════════════════ */
+#membership{
+background:linear-gradient(180deg,var(--void) 0%,#03030c 50%,var(--void) 100%);
+position:relative;overflow:hidden
+}
+#membership::before{
+content:'';position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);width:900px;height:500px;
+background:radial-gradient(ellipse,rgba(160,80,255,.035),transparent 70%);
+pointer-events:none;animation:orbDrift 30s ease-in-out infinite alternate
+}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier-card{
+border-radius:24px;padding:38px;position:relative;
+overflow:hidden;transition:all .5s var(--ease);cursor:default
+}
+.tier-card::before{
+content:'';position:absolute;top:0;left:0;right:0;height:1px
+}
+.tier-silver{background:rgba(14,14,26,.7);border:1px solid var(--glass-b);backdrop-filter:blur(12px)}
+.tier-silver::before{background:linear-gradient(90deg,transparent,var(--silver),transparent)}
+.tier-gold{
+background:rgba(20,16,8,.8);border:1px solid var(--gold-rim);
+box-shadow:0 0 80px rgba(240,192,96,.08);backdrop-filter:blur(12px)
+}
+.tier-gold::before{
+background:linear-gradient(90deg,var(--gold3),var(--gold),rgba(255,235,150,.8),var(--gold2),var(--gold3))
+}
+.tier-plat{
+background:linear-gradient(145deg,rgba(16,8,28,.8),rgba(8,10,20,.8));
+border:1px solid rgba(160,80,255,.22);backdrop-filter:blur(12px)
+}
+.tier-plat::before{
+background:linear-gradient(90deg,rgba(80,220,255,.7),rgba(160,80,255,.9),rgba(80,220,255,.7))
+}
+.tier-card:hover{transform:translateY(-8px)}
+.tier-gold:hover{
+box-shadow:0 32px 80px rgba(240,192,96,.16),0 0 80px rgba(240,192,96,.08)
+}
+.tier-plat:hover{box-shadow:0 32px 80px rgba(160,80,255,.15)}
+.tier-shimmer{
+position:absolute;inset:0;
+background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.05) 50%,transparent 62%);
+background-size:200%;animation:shimmer 5s ease-in-out infinite
+}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+.tier-card-glow{
+position:absolute;bottom:-40px;left:50%;
+transform:translateX(-50%);
+width:200px;height:80px;border-radius:50%;
+filter:blur(40px);pointer-events:none;opacity:0;
+transition:opacity .5s
+}
+.tier-gold .tier-card-glow{background:rgba(240,192,96,.15)}
+.tier-plat .tier-card-glow{background:rgba(160,80,255,.12)}
+.tier-card:hover .tier-card-glow{opacity:1}
+.tier-popular{
+position:absolute;top:20px;right:20px;
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+color:var(--void);font-family:var(--fm);font-size:7px;
+letter-spacing:.14em;text-transform:uppercase;
+padding:5px 10px;border-radius:100px;font-weight:700;
+box-shadow:0 4px 16px rgba(240,192,96,.3)
+}
+.tier-name{
+font-family:var(--fm);font-size:10px;
+letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px
+}
+.tier-silver .tier-name{color:var(--silver)}
+.tier-gold .tier-name{color:var(--gold)}
+.tier-plat .tier-name{color:rgba(190,140,255,.9)}
+.tier-price{
+font-family:var(--fd);font-size:3.2rem;font-weight:300;
+line-height:1;color:#fff;margin-bottom:4px
+}
+.tier-gold .tier-price{color:var(--gold)}
+.tier-period{
+font-family:var(--fm);font-size:10px;color:var(--fog);margin-bottom:30px
+}
+.tier-features{display:flex;flex-direction:column;gap:11px;margin-bottom:30px}
+.tier-feat{
+font-size:13px;color:var(--silver);
+display:flex;align-items:center;gap:9px
+}
+.tier-feat.included{color:var(--plat)}
+.tier-feat.excluded{
+color:var(--mist);text-decoration:line-through;
+text-decoration-color:var(--mist)
+}
+.feat-icon{font-size:12px;flex-shrink:0;width:16px}
+.tier-btn{
+width:100%;padding:15px;border-radius:12px;
+font-family:var(--fu);font-size:11px;font-weight:700;
+letter-spacing:.08em;text-transform:uppercase;
+cursor:pointer;transition:all .35s var(--ease);border:none;
+position:relative;overflow:hidden
+}
+.tier-btn::before{
+content:'';position:absolute;top:-100%;left:-60%;
+width:40%;height:300%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+transform:skewX(-20deg);transition:left .5s var(--ease)
+}
+.tier-btn:hover::before{left:140%}
+.tier-silver .tier-btn{
+background:rgba(255,255,255,.04);border:1px solid var(--glass-b);
+color:var(--silver)
+}
+.tier-silver .tier-btn:hover{border-color:var(--glass-s);color:var(--plat)}
+.tier-gold .tier-btn{
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+color:var(--void);
+box-shadow:0 0 32px rgba(240,192,96,.3),inset 0 1px 0 rgba(255,255,255,.3)
+}
+.tier-gold .tier-btn:hover{
+box-shadow:0 0 56px rgba(240,192,96,.55),inset 0 1px 0 rgba(255,255,255,.3);
+transform:translateY(-1px)
+}
+.tier-plat .tier-btn{
+background:rgba(160,80,255,.14);border:1px solid rgba(160,80,255,.32);
+color:rgba(210,170,255,.95)
+}
+.tier-plat .tier-btn:hover{
+background:rgba(160,80,255,.22);
+box-shadow:0 0 28px rgba(160,80,255,.25)
+}
+
+/* ═══════════════════════════════════════════
+TESTIMONIALS
+═══════════════════════════════════════════ */
+#testimonials{background:var(--abyss)}
+.testi-hero{
+padding:60px;
+background:linear-gradient(135deg,rgba(240,192,96,.04),transparent 60%);
+border:1px solid rgba(240,192,96,.1);
+border-radius:24px;margin-bottom:22px;
+position:relative;overflow:hidden;
+backdrop-filter:blur(8px)
+}
+.testi-hero::before{
+content:'"';position:absolute;top:-20px;left:36px;
+font-family:var(--fd);font-size:220px;font-weight:300;
+color:var(--gold);opacity:.06;line-height:1;pointer-events:none
+}
+.testi-hero::after{
+content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,var(--gold3),var(--gold),rgba(255,235,150,.5),var(--gold2),var(--gold3))
+}
+.testi-quote{
+font-family:var(--fd);font-style:italic;
+font-size:clamp(1.4rem,3vw,2.2rem);font-weight:300;
+color:var(--plat);line-height:1.48;margin-bottom:32px;
+position:relative;z-index:1
+}
+.testi-author{display:flex;align-items:center;gap:16px}
+.testi-av{
+width:54px;height:54px;border-radius:50%;
+background:linear-gradient(135deg,var(--gold2),var(--gold3));
+border:2px solid var(--gold-rim);
+display:flex;align-items:center;justify-content:center;font-size:24px;
+box-shadow:0 0 24px rgba(240,192,96,.2)
+}
+.testi-name{font-family:var(--fu);font-size:15px;font-weight:700;color:#fff}
+.testi-tag{
+font-family:var(--fm);font-size:9px;color:var(--gold2);
+letter-spacing:.1em;margin-top:3px
+}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{
+background:rgba(12,12,24,.65);border:1px solid var(--glass-b);
+border-radius:18px;padding:26px;
+position:relative;overflow:hidden;transition:all .35s var(--ease);
+backdrop-filter:blur(8px)
+}
+.tcard::before{
+content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--glass-s) 50%,transparent)
+}
+.tcard:hover{
+border-color:rgba(240,192,96,.2);
+transform:translateY(-4px);
+box-shadow:0 20px 50px rgba(0,0,0,.55)
+}
+.tcard-q{
+font-family:var(--fd);font-style:italic;font-size:1.1rem;
+font-weight:300;color:var(--plat);line-height:1.55;margin-bottom:20px
+}
+.tcard-author{display:flex;align-items:center;gap:10px}
+.tcard-av{
+width:38px;height:38px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;font-size:17px
+}
+.tcard-name{font-size:12px;font-weight:700;color:var(--plat)}
+.tcard-venue{
+font-family:var(--fm);font-size:9px;color:var(--gold2);
+margin-top:2px;letter-spacing:.08em
+}
+.stats-strip{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:0;margin:52px 0;
+border:1px solid var(--glass-b);
+border-radius:20px;overflow:hidden;
+backdrop-filter:blur(8px)
+}
+.stat-cell{
+padding:34px;text-align:center;
+border-right:1px solid var(--glass-b);
+position:relative;transition:background .3s;overflow:hidden
+}
+.stat-cell:hover{background:rgba(240,192,96,.03)}
+.stat-num{
+font-family:var(--fd);font-size:3rem;font-weight:300;
+color:#fff;line-height:1;margin-bottom:8px
+}
+.stat-num .accent{color:var(--gold)}
+.stat-label{
+font-family:var(--fm);font-size:9px;
+letter-spacing:.18em;text-transform:uppercase;color:var(--fog)
+}
+
+/* ═══════════════════════════════════════════
+FOOTER
+═══════════════════════════════════════════ */
+footer{
+background:var(--abyss);border-top:1px solid var(--glass-b);
+position:relative
+}
+footer::before{
+content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--gold-rim) 20%,rgba(240,192,96,.5) 50%,var(--gold-rim) 80%,transparent)
+}
+.footer-top{
+display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+gap:60px;padding:64px 60px 48px
+}
+.footer-brand{max-width:300px}
+.footer-logo{
+font-family:var(--fu);font-weight:800;font-size:2.2rem;
+letter-spacing:-.04em;
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+background-clip:text;margin-bottom:16px;display:block;
+filter:drop-shadow(0 0 24px rgba(240,192,96,.18))
+}
+.footer-tagline{
+font-family:var(--fd);font-style:italic;font-size:1rem;
+color:var(--fog);line-height:1.75;margin-bottom:24px
+}
+.footer-socials{display:flex;gap:8px}
+.fsoc{
+width:38px;height:38px;border-radius:50%;
+background:var(--glass);border:1px solid var(--glass-b);
+display:flex;align-items:center;justify-content:center;
+font-size:14px;cursor:pointer;transition:all .28s var(--ease);
+text-decoration:none;color:var(--silver)
+}
+.fsoc:hover{
+border-color:var(--gold-rim);
+box-shadow:0 0 18px var(--gold-glow);
+transform:translateY(-3px)
+}
+.fcol-label{
+font-family:var(--fm);font-size:9px;letter-spacing:.18em;
+text-transform:uppercase;color:var(--gold2);margin-bottom:18px
+}
+.flinks{display:flex;flex-direction:column;gap:11px}
+.flink{
+font-size:13px;color:var(--silver);cursor:pointer;
+transition:all .2s;display:flex;align-items:center;gap:6px;
+position:relative;padding-left:0
+}
+.flink::before{
+content:'';width:0;height:1px;background:var(--gold2);
+transition:width .25s var(--ease)
+}
+.flink:hover{color:var(--plat);padding-left:8px}
+.flink:hover::before{width:5px}
+.flink-new{
+font-family:var(--fm);font-size:7px;letter-spacing:.1em;
+text-transform:uppercase;padding:2px 6px;border-radius:4px;
+background:rgba(240,192,96,.08);color:var(--gold2);
+border:1px solid rgba(240,192,96,.18)
+}
+.footer-newsletter{
+border-top:1px solid var(--glass-b);
+padding:28px 60px;display:flex;
+align-items:center;justify-content:space-between;gap:32px
+}
+.fn-title{
+font-family:var(--fu);font-size:14px;
+font-weight:700;color:#fff;margin-bottom:4px
+}
+.fn-sub{font-size:12px;color:var(--fog)}
+.fn-form{
+display:flex;background:rgba(12,12,24,.8);
+border:1px solid var(--gold-rim);border-radius:100px;
+overflow:hidden;backdrop-filter:blur(16px);min-width:340px;
+transition:box-shadow .3s
+}
+.fn-form:focus-within{box-shadow:0 0 40px rgba(240,192,96,.15)}
+.fn-input{
+flex:1;background:transparent;border:none;outline:none;
+padding:13px 20px;font-family:var(--fu);font-size:12px;color:var(--plat)
+}
+.fn-input::placeholder{color:var(--fog)}
+.fn-btn{
+padding:10px 22px;
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+color:var(--void);font-family:var(--fu);font-size:10px;
+font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+border:none;cursor:pointer;border-radius:100px;
+margin:4px;transition:all .3s var(--ease)
+}
+.fn-btn:hover{box-shadow:0 0 28px rgba(240,192,96,.45)}
+.footer-bottom{
+border-top:1px solid var(--glass-b);padding:20px 60px;
+display:flex;justify-content:space-between;align-items:center
+}
+.fcopy{
+font-family:var(--fm);font-size:10px;
+color:var(--fog);letter-spacing:.1em
+}
+.footer-legal{display:flex;gap:20px}
+.flegal{
+font-family:var(--fm);font-size:10px;color:var(--fog);
+cursor:pointer;transition:color .2s
+}
+.flegal:hover{color:var(--silver)}
+
+/* ═══════════════════════════════════════════
+SEARCH MODAL
+═══════════════════════════════════════════ */
+#search-modal{
+position:fixed;inset:0;z-index:800;
+display:flex;align-items:flex-start;justify-content:center;
+padding-top:80px;opacity:0;pointer-events:none;transition:opacity .35s
+}
+#search-modal.open{opacity:1;pointer-events:all}
+.sm-backdrop{
+position:absolute;inset:0;
+background:rgba(1,1,6,.88);
+backdrop-filter:blur(32px) saturate(1.2)
+}
+.sm-box{
+position:relative;z-index:1;
+background:rgba(10,10,22,.97);
+border:1px solid var(--glass-b);
+border-radius:24px;width:100%;max-width:700px;overflow:hidden;
+transform:translateY(-20px) scale(.98);
+transition:transform .45s var(--ease),opacity .35s;
+box-shadow:0 32px 80px rgba(0,0,0,.8),0 0 0 1px rgba(240,192,96,.08)
+}
+#search-modal.open .sm-box{transform:translateY(0) scale(1)}
+.sm-top{
+display:flex;align-items:center;gap:12px;
+padding:22px 26px;border-bottom:1px solid var(--glass-b)
+}
+.sm-input{
+flex:1;background:transparent;border:none;outline:none;
+font-family:var(--fu);font-size:18px;color:#fff
+}
+.sm-input::placeholder{color:var(--fog)}
+.sm-close{
+width:32px;height:32px;border-radius:50%;
+background:var(--glass);border:1px solid var(--glass-b);
+display:flex;align-items:center;justify-content:center;
+cursor:pointer;font-size:16px;color:var(--silver);
+transition:all .2s
+}
+.sm-close:hover{border-color:var(--rose);color:var(--rose)}
+.sm-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.sm-col{padding:22px 24px;border-right:1px solid var(--glass-b)}
+.sm-col-label{
+font-family:var(--fm);font-size:9px;letter-spacing:.18em;
+text-transform:uppercase;color:var(--gold2);margin-bottom:14px
+}
+.sm-item{
+display:flex;align-items:center;gap:10px;
+padding:9px 0;cursor:pointer;transition:all .2s
+}
+.sm-item:hover{transform:translateX(4px)}
+.sm-item:hover .sm-item-name{color:var(--gold)}
+.sm-item-icon{
+font-size:16px;width:34px;height:34px;border-radius:10px;
+background:var(--glass);display:flex;align-items:center;
+justify-content:center;flex-shrink:0;
+transition:all .2s;border:1px solid transparent
+}
+.sm-item:hover .sm-item-icon{border-color:var(--gold-rim);background:var(--gold-deep)}
+.sm-item-name{font-size:13px;color:var(--plat);transition:color .2s}
+.sm-item-meta{font-family:var(--fm);font-size:9px;color:var(--fog);margin-top:1px}
+.mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mood-pill{
+padding:8px 10px;border-radius:10px;
+background:var(--glass);border:1px solid var(--glass-b);
+font-family:var(--fm);font-size:9px;letter-spacing:.1em;
+text-transform:uppercase;color:var(--silver);cursor:pointer;
+text-align:center;transition:all .25s var(--ease)
+}
+.mood-pill:hover{
+border-color:var(--gold-rim);color:var(--gold);
+background:var(--gold-deep);transform:scale(1.04)
+}
+
+/* ═══════════════════════════════════════════
+BOTTOM NAVIGATION — MOBILE
+═══════════════════════════════════════════ */
+#bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 600;
+  height: calc(var(--bottom-nav-h) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: rgba(4,4,14,.92);
+  border-top: 1px solid rgba(240,192,96,.12);
+  backdrop-filter: blur(32px) saturate(1.4);
+  -webkit-backdrop-filter: blur(32px) saturate(1.4);
+}
+#bottom-nav::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,192,96,.35) 30%,rgba(240,192,96,.55) 50%,rgba(240,192,96,.35) 70%,transparent);
+}
+.bn-items {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: var(--bottom-nav-h);
+  padding: 0 8px;
+}
+.bn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  height: 100%;
+  cursor: pointer;
+  position: relative;
+  /* Larger tap targets */
+  padding: 8px 4px;
+  border-radius: 12px;
+  transition: background .2s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.bn-item:active { background: rgba(240,192,96,.06); }
+.bn-icon {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform .3s var(--ease3), filter .3s;
+  will-change: transform;
+}
+.bn-label {
+  font-family: var(--fm);
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--fog);
+  transition: color .25s;
+}
+.bn-item.active .bn-icon { transform: translateY(-2px); filter: drop-shadow(0 0 8px rgba(240,192,96,.6)); }
+.bn-item.active .bn-label { color: var(--gold); }
+/* Indicator dot */
+.bn-item.active::after {
+  content:'';
+  position:absolute;
+  bottom: 6px;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+/* Center reserve CTA */
+.bn-item.bn-reserve {
+  flex: none;
+  width: 56px;
+  margin: 0 4px;
+}
+.bn-reserve-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(240,192,96,.4), 0 8px 20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3);
+  transition: transform .3s var(--ease3), box-shadow .3s;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+.bn-reserve-btn::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),transparent);
+  border-radius:16px 16px 0 0;
+}
+.bn-reserve-btn:active {
+  transform: scale(.93);
+  box-shadow: 0 0 16px rgba(240,192,96,.3), 0 4px 12px rgba(0,0,0,.6);
+}
+.bn-item.bn-reserve:active { background: transparent; }
+.bn-item.bn-reserve::after { display: none; }
+
+/* ═══════════════════════════════════════════
+MOBILE HORIZONTAL VENUE SCROLLER
+═══════════════════════════════════════════ */
+.mobile-venue-scroll {
+  display: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 12px;
+  padding: 0 20px 16px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.mobile-venue-scroll::-webkit-scrollbar { display:none; }
+.mobile-venue-scroll .vcard-m {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  width: 76vw;
+  max-width: 300px;
+  height: 260px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(240,192,96,.14);
+  /* Touch active state */
+  transition: transform .2s var(--ease), box-shadow .2s;
+  will-change: transform;
+}
+.mobile-venue-scroll .vcard-m:active {
+  transform: scale(.97);
+  box-shadow: 0 12px 40px rgba(0,0,0,.7);
+}
+/* Featured card wider */
+.mobile-venue-scroll .vcard-m.is-featured {
+  width: 82vw;
+  max-width: 340px;
+  height: 300px;
+}
+
+/* Scroll indicator dots */
+.scroll-dots {
+  display: none;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+.scroll-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--mist);
+  transition: all .3s var(--ease);
+}
+.scroll-dot.active {
+  width: 16px;
+  border-radius: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(240,192,96,.4);
+}
+
+/* ═══════════════════════════════════════════
+MOBILE RESERVE SHEET
+═══════════════════════════════════════════ */
+#mobile-reserve-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  pointer-events: none;
+}
+#mobile-reserve-sheet.open { pointer-events: all; }
+.mrs-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(1,1,8,.7);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  transition: opacity .35s;
+}
+#mobile-reserve-sheet.open .mrs-backdrop { opacity: 1; }
+.mrs-sheet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(14,14,28,.98), rgba(8,8,20,.99));
+  border-top: 1px solid rgba(240,192,96,.18);
+  border-radius: 24px 24px 0 0;
+  padding: 0 0 calc(24px + var(--safe-bottom));
+  transform: translateY(100%);
+  transition: transform .5s var(--ease);
+  box-shadow: 0 -32px 80px rgba(0,0,0,.8);
+}
+#mobile-reserve-sheet.open .mrs-sheet { transform: translateY(0); }
+.mrs-sheet::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,192,96,.5) 50%,transparent);
+}
+.mrs-handle-wrap { display:flex;justify-content:center;padding:14px 0 8px; }
+.mrs-handle {
+  width: 36px; height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.14);
+}
+.mrs-head {
+  padding: 16px 24px 20px;
+  border-bottom: 1px solid var(--glass-b);
+}
+.mrs-title {
+  font-family: var(--fd);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.mrs-sub {
+  font-family: var(--fm);
+  font-size: 9px;
+  letter-spacing: .14em;
+  color: var(--gold2);
+  text-transform: uppercase;
+}
+.mrs-options {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mrs-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07);
+  cursor: pointer;
+  transition: all .25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.mrs-option:active, .mrs-option.selected {
+  background: rgba(240,192,96,.06);
+  border-color: rgba(240,192,96,.25);
+}
+.mrs-option-left { display:flex;align-items:center;gap:12px; }
+.mrs-option-icon { font-size:20px; }
+.mrs-option-name {
+  font-family: var(--fu);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plat);
+}
+.mrs-option-desc {
+  font-family: var(--fm);
+  font-size: 9px;
+  color: var(--fog);
+  margin-top: 2px;
+  letter-spacing: .07em;
+}
+.mrs-option-price {
+  font-family: var(--fd);
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--gold);
+}
+.mrs-confirm {
+  margin: 4px 24px 0;
+  padding: 17px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--void);
+  font-family: var(--fu);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  width: calc(100% - 48px);
+  box-shadow: 0 0 32px rgba(240,192,96,.35), inset 0 1px 0 rgba(255,255,255,.3);
+  transition: all .3s var(--ease);
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.mrs-confirm::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);
+}
+.mrs-confirm:active { transform:scale(.97); box-shadow:0 0 16px rgba(240,192,96,.3); }
+
+/* ═══════════════════════════════════════════
+PULL-TO-REFRESH INDICATOR
+═══════════════════════════════════════════ */
+#ptr-indicator {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(-60px);
+  z-index: 601;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(14,14,28,.95);
+  border: 1px solid rgba(240,192,96,.2);
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: transform .35s var(--ease);
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+#ptr-indicator.showing {
+  transform: translateX(-50%) translateY(calc(68px + var(--safe-top)));
+}
+
+/* ═══════════════════════════════════════════
+TOUCH RIPPLE
+═══════════════════════════════════════════ */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(240,192,96,.15);
+  transform: scale(0);
+  animation: rippleAnim .5s linear;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════
+   TABLET — 1080px
+═══════════════════════════════════════════ */
+@media(max-width:1080px){
+  /* Kill fixed heights that break stacking */
+  .trending-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; height:auto; }
+  .vcard.featured  { grid-row:auto; height:320px; }
+  .vcard:not(.featured) { height:230px; }
+  .community-layout { grid-template-columns:1fr; }
+  /* map-layout: remove fixed height, let panel flow below */
+  .map-layout { grid-template-columns:1fr; height:auto; overflow:visible; border-radius:20px; }
+  .map-canvas  { height:360px; }
+  /* map-panel must not try to fill a now-absent fixed height */
+  .map-panel   { height:auto; }
+  .map-venue-list { max-height:280px; }
+  .tier-grid   { grid-template-columns:1fr; }
+  .testi-grid  { grid-template-columns:1fr 1fr; }
+  .stats-strip { grid-template-columns:1fr 1fr; }
+  .footer-top  { grid-template-columns:1fr 1fr; gap:40px; }
+  .footer-newsletter { flex-direction:column; align-items:flex-start; }
+  .fn-form     { min-width:100%; width:100%; }
+  .container   { padding:0 36px; }
+  nav          { padding:0 24px; }
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE — 768px
+   Surgical fixes for the structural failures
+═══════════════════════════════════════════ */
+@media(max-width:768px){
+
+  /* ── BASE ── */
+  html { font-size:14px; }
+  body { cursor:auto; overflow-x:hidden; overscroll-behavior-y:auto; }
+  #cursor-dot, #cursor-ring { display:none; }
+
+  /* ── CONTAINER ── */
+  .container { padding:0 20px; }
+
+  /* ── NAV ── */
+  nav { height:56px; padding:0 16px; }
+  .nav-links { display:none; }
+  .btn-reserve { padding:8px 16px; font-size:10px; }
+  .nav-avatar { width:34px; height:34px; font-size:14px; }
+  .nav-icon   { width:34px; height:34px; font-size:13px; }
+
+  /* ── BOTTOM NAV ── */
+  #bottom-nav { display:flex; flex-direction:column; }
+
+  /* ── SECTIONS — clear all fixed heights, restore flow ── */
+  section { padding:60px 0; }
+  /* last real content section needs bottom clearance for fixed nav */
+  #testimonials { padding-bottom:calc(60px + 64px + var(--safe-bottom)); }
+  footer { padding-bottom:calc(64px + var(--safe-bottom)); }
+
+  .sec-head  { flex-direction:column; align-items:flex-start; gap:10px; margin-bottom:28px; }
+  .sec-title { font-size:clamp(2rem,8vw,3rem); }
+  .sec-sub   { font-size:13px; line-height:1.75; }
+  .sec-label { font-size:9px; }
+
+  /* ── HERO ── */
+  /* overflow:hidden on hero letterboxes can clip content; use clip instead */
+  #hero {
+    padding:calc(72px + var(--safe-top)) 20px calc(80px + 64px + var(--safe-bottom));
+    min-height:100svh;
+    /* ensure absolute children don't create horizontal overflow */
+    overflow:clip;
+  }
+  .hero-float { display:none; }
+  /* letterboxes: don't let them clip the page during scroll */
+  .hero-letterbox-top, .hero-letterbox-bot { pointer-events:none; }
+  .hero-eyebrow { font-size:9px; letter-spacing:.2em; margin-bottom:20px; }
+  .hero-eyebrow::before, .hero-eyebrow::after { width:24px; }
+  .hero-title { font-size:clamp(2.6rem,11vw,4rem); margin-bottom:16px; }
+  .hero-title .line2 { font-size:clamp(1.2rem,5vw,1.8rem); }
+  .hero-sub { font-size:clamp(.9rem,3.5vw,1.1rem); margin-bottom:28px; }
+  /* search bar */
+  .hero-search-wrap { max-width:100%; }
+  .hero-search { border-radius:14px; }
+  .search-icon { padding:0 4px 0 16px; }
+  .search-input { padding:15px 6px; font-size:16px; } /* 16px prevents iOS zoom */
+  .search-btn { padding:11px 18px; font-size:10px; border-radius:10px; margin:4px; }
+  /* pills: horizontal scroll row */
+  .hero-pills {
+    flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    padding-bottom:4px; margin-top:14px; gap:7px;
+  }
+  .hero-pills::-webkit-scrollbar { display:none; }
+  .hpill { flex-shrink:0; font-size:9px; padding:8px 13px; }
+  .scroll-cue { bottom:calc(64px + var(--safe-bottom) + 16px); }
+
+  /* ── TRENDING — switch to mobile scroller ── */
+  .trending-grid { display:none; }
+  .mobile-venue-scroll { display:flex; }
+  .scroll-dots { display:flex; }
+  /* FIX: vcard-m needs an explicit height so absolute children render */
+  .mobile-venue-scroll .vcard-m { height:280px; position:relative; }
+  .mobile-venue-scroll .vcard-m.is-featured { height:320px; }
+
+  /* ── COMMUNITY ── */
+  .community-layout { grid-template-columns:1fr; gap:20px; }
+  .leaderboard { position:static; }
+  .lb-row { padding:12px 16px; }
+  .post { padding:18px; border-radius:16px; }
+  .post-header { gap:10px; margin-bottom:12px; }
+  .post-avatar { width:40px; height:40px; font-size:17px; }
+  .post-actions { gap:12px; flex-wrap:wrap; }
+  .post-action { padding:8px 0; font-size:11px; }
+
+  /* ── MAP — FIX: remove fixed height, let content set height ── */
+  .map-layout {
+    grid-template-columns:1fr;
+    height:auto;         /* was 570px — this was the main culprit */
+    overflow:visible;    /* was hidden — was clipping the panel below */
+    border-radius:16px;
+  }
+  .map-canvas { height:260px; }
+  /* panel is now below the map, not beside it */
+  .map-panel {
+    height:auto;
+    border-left:none;
+    border-top:1px solid var(--glass-b);
+  }
+  .map-venue-list { max-height:220px; overflow-y:auto; }
+  .mvrow { padding:13px 16px; }
+
+  /* ── MEMBERSHIP ── */
+  .tier-grid { grid-template-columns:1fr; gap:14px; }
+  .tier-card { padding:28px 24px; border-radius:20px; }
+  .tier-price { font-size:2.6rem; }
+  .tier-btn { padding:16px; font-size:12px; border-radius:12px; }
+
+  /* ── TESTIMONIALS ── */
+  .testi-hero { padding:28px 22px; border-radius:18px; }
+  .testi-hero::before { font-size:100px; top:-8px; left:18px; }
+  .testi-quote { font-size:clamp(1.1rem,4.5vw,1.4rem); margin-bottom:22px; }
+  .testi-grid { grid-template-columns:1fr; gap:12px; }
+  .tcard { padding:22px 20px; border-radius:16px; }
+  /* stats strip: 2-col, fix border logic */
+  .stats-strip { grid-template-columns:1fr 1fr; border-radius:16px; margin:36px 0; }
+  .stat-cell {
+    padding:22px 14px;
+    border-right:none;
+    border-bottom:1px solid var(--glass-b);
+  }
+  /* restore right border on left column only */
+  .stat-cell:nth-child(odd) { border-right:1px solid var(--glass-b); }
+  .stat-num { font-size:2.2rem; }
+  .stat-label { font-size:8px; letter-spacing:.12em; }
+
+  /* ── FOOTER ── */
+  .footer-top { grid-template-columns:1fr; gap:28px; padding:36px 20px 24px; }
+  .footer-brand { max-width:100%; }
+  .footer-newsletter { flex-direction:column; align-items:flex-start; padding:24px 20px; gap:16px; }
+  .fn-form { min-width:0; width:100%; }
+  .footer-bottom { flex-direction:column; gap:12px; text-align:center; padding:16px 20px; }
+
+  /* ── SEARCH MODAL — bottom sheet on mobile ── */
+  #search-modal { padding-top:0; align-items:flex-end; }
+  .sm-box {
+    border-radius:24px 24px 0 0;
+    max-width:100%;
+    max-height:85svh;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:calc(var(--safe-bottom) + 8px);
+    /* prevent transform: scale from causing blur on iOS */
+    transform:none !important;
+  }
+  #search-modal.open .sm-box { transform:none !important; }
+  .sm-body { grid-template-columns:1fr; }
+  .sm-col  { border-right:none; border-bottom:1px solid var(--glass-b); }
+  .sm-top  { padding:18px 20px; }
+  .sm-input { font-size:16px; } /* prevents iOS auto-zoom */
+
+  /* ── MOBILE RESERVE SHEET ── */
+  #mobile-reserve-sheet { display:block; }
+  .mrs-sheet { border-radius:22px 22px 0 0; }
+
+  /* ── VENUE CARD on mobile: show reserve button always (no hover) ── */
+  .vcard-reserve {
+    opacity:1 !important;
+    transform:translateY(0) !important;
+    pointer-events:all;
+  }
+  /* on mobile cards inside the desktop grid (hidden), this is moot,
+     but guard against any context where .vcard appears */
+  .vcard-urgency { opacity:1; transform:translateY(0); }
+  .vcard-divider { transform:scaleX(1); }
+}
+
+/* ── EXTRA SMALL — 480px ── */
+@media(max-width:480px){
+  .hero-title { font-size:clamp(2.2rem,12vw,3.2rem); }
+  .hero-pills { gap:6px; }
+  .hpill { font-size:8px; padding:7px 12px; }
+  .mobile-venue-scroll .vcard-m { width:84vw; height:270px; }
+  .mobile-venue-scroll .vcard-m.is-featured { height:310px; }
+  .stat-cell { padding:18px 10px; }
+  .stat-num { font-size:2rem; }
+  .mrs-sheet { border-radius:18px 18px 0 0; }
+  /* footer columns: single col already, just tighten */
+  .footer-socials { gap:6px; }
+}
+
+/* ── LANDSCAPE PHONES ── */
+@media(max-width:768px) and (orientation:landscape){
+  #hero {
+    min-height:auto;
+    padding-top:calc(56px + var(--safe-top));
+    padding-bottom:calc(40px + 56px + var(--safe-bottom));
+  }
+  .hero-title { font-size:clamp(1.8rem,5vw,2.6rem); }
+  #bottom-nav { height:calc(52px + var(--safe-bottom)); }
+  .bn-items { height:52px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<div id="live-bar"><div id="live-bar-inner"></div></div>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav id="navbar">
+  <div class="nav-logo">TANIDIK</div>
+  <div class="nav-links">
+    <div class="nl active" data-target="hero">Discover</div>
+    <div class="nl" data-target="trending">Venues</div>
+    <div class="nl" data-target="community">Social</div>
+    <div class="nl" data-target="mapview">Map</div>
+    <div class="nl" data-target="membership">Members</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icon">🔔</div>
+    <div class="nav-avatar">🦁</div>
+    <button class="btn-reserve" onclick="document.getElementById('membership').scrollIntoView({behavior:'smooth'})">Reserve</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="hero-letterbox-top"></div>
+  <div class="hero-letterbox-bot"></div>
+  <div class="hero-atm">
+    <div class="atm-orb atm-orb-1"></div>
+    <div class="atm-orb atm-orb-2"></div>
+    <div class="atm-orb atm-orb-3"></div>
+    <div class="atm-orb atm-orb-4"></div>
+  </div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-grid" id="heroGrid">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" width="100%" height="100%" style="display:block">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(240,192,96,.6)"/>
+          <stop offset="100%" stop-color="rgba(240,192,96,0)"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#hg)" stroke-width=".5" fill="none">
+        <line x1="0" y1="396" x2="1440" y2="396"/>
+        <line x1="60" y1="352" x2="1380" y2="352"/>
+        <line x1="180" y1="308" x2="1260" y2="308"/>
+        <line x1="295" y1="267" x2="1145" y2="267"/>
+        <line x1="398" y1="230" x2="1042" y2="230"/>
+        <line x1="482" y1="197" x2="958" y2="197"/>
+        <line x1="548" y1="168" x2="892" y2="168"/>
+        <line x1="598" y1="143" x2="842" y2="143"/>
+        <line x1="636" y1="122" x2="804" y2="122"/>
+        <line x1="662" y1="105" x2="778" y2="105"/>
+        <line x1="680" y1="91" x2="760" y2="91"/>
+      </g>
+      <g stroke="url(#hg)" stroke-width=".5" fill="none">
+        <line x1="720" y1="80" x2="0" y2="400"/>
+        <line x1="720" y1="80" x2="100" y2="400"/>
+        <line x1="720" y1="80" x2="200" y2="400"/>
+        <line x1="720" y1="80" x2="300" y2="400"/>
+        <line x1="720" y1="80" x2="400" y2="400"/>
+        <line x1="720" y1="80" x2="500" y2="400"/>
+        <line x1="720" y1="80" x2="600" y2="400"/>
+        <line x1="720" y1="80" x2="720" y2="400"/>
+        <line x1="720" y1="80" x2="840" y2="400"/>
+        <line x1="720" y1="80" x2="940" y2="400"/>
+        <line x1="720" y1="80" x2="1040" y2="400"/>
+        <line x1="720" y1="80" x2="1140" y2="400"/>
+        <line x1="720" y1="80" x2="1240" y2="400"/>
+        <line x1="720" y1="80" x2="1340" y2="400"/>
+        <line x1="720" y1="80" x2="1440" y2="400"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-float left" style="opacity:0;animation:floatCard 6s ease-in-out infinite,fadeInFloat .8s var(--ease) 3.2s forwards">
+    <div class="float-card">
+      <div class="float-card-shimmer"></div>
+      <div style="font-family:var(--fm);font-size:8px;letter-spacing:.14em;color:var(--fog);text-transform:uppercase;margin-bottom:10px">
+        <span class="float-card-dot"></span>Open Now
+      </div>
+      <div style="font-family:var(--fd);font-size:1.45rem;font-weight:300;color:#fff;line-height:1">Noir Lounge</div>
+      <div style="font-family:var(--fm);font-size:9px;color:var(--fog);margin:5px 0 12px;letter-spacing:.09em">KARAKÖY · 0.3 KM</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:var(--fd);font-size:1.25rem;color:var(--gold);font-weight:300">₺2,400</div>
+        <div style="font-family:var(--fm);font-size:9px;color:var(--silver)">⭑ 4.9</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-float right" style="opacity:0;animation:floatCardR 6s ease-in-out infinite,fadeInFloat .8s var(--ease) 3.5s forwards">
+    <div class="float-card">
+      <div class="float-card-shimmer"></div>
+      <div style="font-family:var(--fm);font-size:8px;letter-spacing:.14em;color:var(--fog);text-transform:uppercase;margin-bottom:10px">
+        <span class="float-card-dot"></span>3 Tables Left
+      </div>
+      <div style="font-family:var(--fd);font-size:1.45rem;font-weight:300;color:#fff;line-height:1">Sky 47</div>
+      <div style="font-family:var(--fm);font-size:9px;color:var(--fog);margin:5px 0 12px;letter-spacing:.09em">MASLAK · 4.1 KM</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:var(--fd);font-size:1.25rem;color:var(--gold);font-weight:300">₺3,200</div>
+        <div style="font-family:var(--fm);font-size:9px;color:var(--silver)">⭑ 4.8</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;z-index:4;max-width:800px;width:100%">
+    <div class="hero-eyebrow">◈ İSTANBUL · BU GECE · 2026</div>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-sub">Premium mekânlar · Özel erişim · Sosyal keşif</p>
+    <div class="hero-search-wrap">
+      <div class="hero-search">
+        <span class="search-icon">◎</span>
+        <input class="search-input" placeholder="Mekân, bölge, deneyim ara…" type="text" readonly onclick="openSearch()">
+        <button class="search-btn" onclick="openSearch()">Keşfet</button>
+      </div>
+      <div class="hero-pills">
+        <div class="hpill active">🏛 Teras</div>
+        <div class="hpill">🎵 Canlı Müzik</div>
+        <div class="hpill">🍸 Kokteyl Bar</div>
+        <div class="hpill">⭑ VIP Masa</div>
+        <div class="hpill">🎷 Jazz</div>
+        <div class="hpill">🌊 Boğaz Manzarası</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Keşfet</span>
+    <div class="scroll-cue-mouse"><div class="scroll-cue-wheel"></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ TRENDING ═══════════ -->
+<section id="trending">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">◈ Bu Gece En Çok Konuşulanlar</div>
+        <h2 class="sec-title">Şehrin <em>nabzı</em></h2>
+      </div>
+      <div class="sec-action">Tümünü Gör →</div>
+    </div>
+
+    <!-- Desktop Grid -->
+    <div class="trending-grid reveal">
+      <!-- FEATURED — Noir Lounge -->
+      <div class="vcard featured" style="height:100%" data-tilt>
+        <div class="vcard-bg vbg-1"></div>
+        <div class="vcard-art">
+          <svg width="240" height="240" viewBox="0 0 240 240" fill="none">
+            <circle cx="120" cy="120" r="105" stroke="rgba(160,80,255,.3)" stroke-width=".6"/>
+            <circle cx="120" cy="120" r="78"  stroke="rgba(160,80,255,.22)" stroke-width=".6"/>
+            <circle cx="120" cy="120" r="52"  stroke="rgba(160,80,255,.14)" stroke-width=".6"/>
+            <circle cx="120" cy="120" r="11"  fill="rgba(160,80,255,.45)"/>
+            <line x1="120" y1="15" x2="120" y2="225" stroke="rgba(160,80,255,.1)" stroke-width=".6"/>
+            <line x1="15"  y1="120" x2="225" y2="120" stroke="rgba(160,80,255,.1)" stroke-width=".6"/>
+            <line x1="46"  y1="46"  x2="194" y2="194" stroke="rgba(160,80,255,.07)" stroke-width=".6"/>
+            <line x1="194" y1="46"  x2="46"  y2="194" stroke="rgba(160,80,255,.07)" stroke-width=".6"/>
+            <circle cx="120" cy="120" r="92" stroke="rgba(240,192,96,.08)" stroke-width=".5" stroke-dasharray="4 8"/>
+          </svg>
+        </div>
+        <div class="vcard-overlay"></div><div class="vcard-vignette"></div>
+        <div class="vcard-glow vglow-1"></div><div class="vcard-specular"></div>
+        <div class="vcard-film"></div><div class="vcard-sheen"></div>
+        <div class="vcard-top">
+          <div class="vbadge vbadge-gold">⭑ #1 Trending</div>
+          <div class="vbadge vbadge-live"><span class="vstatus-dot"></span>Açık · Canlı</div>
+        </div>
+        <div class="vcard-urgency">
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.1em;color:var(--gold2);display:flex;justify-content:space-between">
+            <span>◈ Kapasite doluluk</span><span>82%</span>
+          </div>
+          <div class="urgency-bar"><div class="urgency-fill" style="width:82%"></div></div>
+        </div>
+        <div class="vcard-body">
+          <div class="vcat">Karaköy · Cocktail Bar</div>
+          <div class="vname">Noir Lounge</div>
+          <div class="vloc">Kemeraltı Cd. No:8, Karaköy</div>
+          <div class="vcard-divider"></div>
+          <div class="vheat">
+            <span class="vheat-dot on"></span><span class="vheat-dot on"></span>
+            <span class="vheat-dot on"></span><span class="vheat-dot on"></span>
+            <span class="vheat-dot on"></span>
+          </div>
+          <div class="vmeta" style="margin-top:14px">
+            <div class="vprice">₺2,400 <span>/ masa</span></div>
+            <div class="vrating"><span class="vstar">★</span> 4.9 <span style="color:var(--fog)">(812)</span></div>
+          </div>
+          <div class="vtags">
+            <div class="vtag vtag-gold">Cocktail</div>
+            <div class="vtag vtag-cyan">Live DJ</div>
+            <div class="vtag vtag-gold">Özel Giriş</div>
+          </div>
+        </div>
+        <div class="vcard-reserve">
+          <button class="vreserve-btn" onclick="event.stopPropagation()">Masa Rezerve Et →</button>
+        </div>
+      </div>
+      <!-- Sky 47 -->
+      <div class="vcard" style="height:100%" data-tilt>
+        <div class="vcard-bg vbg-2"></div>
+        <div class="vcard-art">
+          <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+            <rect x="20" y="20" width="120" height="120" rx="7" stroke="rgba(80,220,255,.25)" stroke-width=".6"/>
+            <rect x="40" y="40" width="80"  height="80"  rx="5" stroke="rgba(80,220,255,.18)" stroke-width=".6"/>
+            <circle cx="80" cy="80" r="18" stroke="rgba(80,220,255,.3)" stroke-width=".6"/>
+            <circle cx="80" cy="80" r="5"  fill="rgba(80,220,255,.5)"/>
+            <line x1="80" y1="20" x2="80" y2="62" stroke="rgba(80,220,255,.12)" stroke-width=".5"/>
+            <line x1="80" y1="98" x2="80" y2="140" stroke="rgba(80,220,255,.12)" stroke-width=".5"/>
+            <line x1="20" y1="80" x2="62" y2="80" stroke="rgba(80,220,255,.12)" stroke-width=".5"/>
+            <line x1="98" y1="80" x2="140" y2="80" stroke="rgba(80,220,255,.12)" stroke-width=".5"/>
+          </svg>
+        </div>
+        <div class="vcard-overlay"></div><div class="vcard-vignette"></div>
+        <div class="vcard-glow vglow-2"></div><div class="vcard-specular"></div>
+        <div class="vcard-film"></div><div class="vcard-sheen"></div>
+        <div class="vcard-top">
+          <div class="vbadge vbadge-glass" style="border-color:rgba(255,90,130,.3);color:rgba(255,110,150,.95)">⚡ Son 3 Masa</div>
+          <div class="vbadge vbadge-live"><span class="vstatus-dot"></span>Açık</div>
+        </div>
+        <div class="vcard-urgency">
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.1em;color:rgba(255,110,150,.8);display:flex;justify-content:space-between">
+            <span>◈ Doluluk</span><span>91%</span>
+          </div>
+          <div class="urgency-bar"><div class="urgency-fill" style="width:91%;background:linear-gradient(90deg,var(--rose),rgba(255,140,80,.9))"></div></div>
+        </div>
+        <div class="vcard-body">
+          <div class="vcat">Maslak · Rooftop</div>
+          <div class="vname">Sky 47</div>
+          <div class="vloc">Maslak, İstanbul</div>
+          <div class="vcard-divider"></div>
+          <div class="vmeta" style="margin-top:10px">
+            <div class="vprice">₺3,200 <span>/ kişi</span></div>
+            <div class="vrating"><span class="vstar">★</span> 4.8</div>
+          </div>
+        </div>
+        <div class="vcard-reserve"><button class="vreserve-btn compact" onclick="event.stopPropagation()">Rezerve Et →</button></div>
+      </div>
+      <!-- Cellar Jazz -->
+      <div class="vcard" style="height:100%" data-tilt>
+        <div class="vcard-bg vbg-3"></div>
+        <div class="vcard-art">
+          <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+            <path d="M80 18 L138 110 L22 110 Z" stroke="rgba(255,90,130,.26)" stroke-width=".6" fill="none"/>
+            <path d="M80 42 L120 110 L40 110 Z"  stroke="rgba(255,90,130,.18)" stroke-width=".6" fill="none"/>
+            <circle cx="80" cy="93" r="6" fill="rgba(255,90,130,.4)"/>
+            <circle cx="80" cy="93" r="14" stroke="rgba(255,90,130,.12)" stroke-width=".5"/>
+            <line x1="80" y1="18" x2="80" y2="79" stroke="rgba(255,90,130,.08)" stroke-width=".5"/>
+          </svg>
+        </div>
+        <div class="vcard-overlay"></div><div class="vcard-vignette"></div>
+        <div class="vcard-glow vglow-3"></div><div class="vcard-specular"></div>
+        <div class="vcard-film"></div><div class="vcard-sheen"></div>
+        <div class="vcard-top">
+          <div class="vbadge vbadge-glass">🎷 Canlı Sahne</div>
+          <div class="vbadge vbadge-live"><span class="vstatus-dot"></span>Açık</div>
+        </div>
+        <div class="vcard-body">
+          <div class="vcat">Beyoğlu · Jazz Bar</div>
+          <div class="vname">Cellar Jazz</div>
+          <div class="vloc">İstiklal Cad., Beyoğlu</div>
+          <div class="vcard-divider"></div>
+          <div class="vmeta" style="margin-top:10px">
+            <div class="vprice">₺1,800 <span>/ kişi</span></div>
+            <div class="vrating"><span class="vstar">★</span> 4.9</div>
+          </div>
+        </div>
+        <div class="vcard-reserve"><button class="vreserve-btn compact" onclick="event.stopPropagation()">Rezerve Et →</button></div>
+      </div>
+      <!-- Bosphorus -->
+      <div class="vcard" style="height:100%" data-tilt>
+        <div class="vcard-bg vbg-4"></div>
+        <div class="vcard-art">
+          <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+            <path d="M20 110 Q80 22 140 110" stroke="rgba(240,192,96,.26)" stroke-width=".6" fill="none"/>
+            <path d="M32 110 Q80 40 128 110"  stroke="rgba(240,192,96,.18)" stroke-width=".6" fill="none"/>
+            <path d="M46 110 Q80 58 114 110"  stroke="rgba(240,192,96,.1)"  stroke-width=".6" fill="none"/>
+            <circle cx="80" cy="76" r="8" fill="rgba(240,192,96,.38)"/>
+            <circle cx="80" cy="76" r="18" stroke="rgba(240,192,96,.12)" stroke-width=".5"/>
+          </svg>
+        </div>
+        <div class="vcard-overlay"></div><div class="vcard-vignette"></div>
+        <div class="vcard-glow vglow-4"></div><div class="vcard-specular"></div>
+        <div class="vcard-film"></div><div class="vcard-sheen"></div>
+        <div class="vcard-top">
+          <div class="vbadge vbadge-gold" style="background:linear-gradient(135deg,rgba(255,90,130,.85),rgba(200,50,90,.8));box-shadow:0 4px 16px rgba(255,90,130,.3)">⚡ Son 2 Masa</div>
+          <div class="vbadge vbadge-live"><span class="vstatus-dot busy"></span>Yoğun</div>
+        </div>
+        <div class="vcard-urgency">
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.1em;color:rgba(255,110,150,.8);display:flex;justify-content:space-between">
+            <span>◈ Doluluk</span><span>96%</span>
+          </div>
+          <div class="urgency-bar"><div class="urgency-fill" style="width:96%;background:linear-gradient(90deg,rgba(255,90,130,.9),rgba(255,140,80,.85))"></div></div>
+        </div>
+        <div class="vcard-body">
+          <div class="vcat">Bebek · Fine Dining</div>
+          <div class="vname">Bosphorus</div>
+          <div class="vloc">Bebek, İstanbul</div>
+          <div class="vcard-divider"></div>
+          <div class="vmeta" style="margin-top:10px">
+            <div class="vprice">₺4,100 <span>/ kişi</span></div>
+            <div class="vrating"><span class="vstar">★</span> 5.0</div>
+          </div>
+        </div>
+        <div class="vcard-reserve"><button class="vreserve-btn compact" onclick="event.stopPropagation()">Rezerve Et →</button></div>
+      </div>
+    </div><!-- /trending-grid -->
+
+    <!-- Mobile Horizontal Scroller -->
+    <div class="mobile-venue-scroll" id="venueScroll">
+      <!-- Featured -->
+      <div class="vcard-m is-featured" onclick="openReserveSheet('Noir Lounge','₺2,400')">
+        <div style="position:absolute;inset:0" class="vbg-1"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(2,2,5,.97) 0%,rgba(2,2,5,.5) 45%,rgba(2,2,5,.05) 100%)"></div>
+        <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2">
+          <div class="vbadge vbadge-gold" style="font-size:7px">⭑ #1 Trending</div>
+          <div class="vbadge vbadge-live" style="font-size:7px"><span class="vstatus-dot"></span>Açık</div>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2">
+          <div style="font-family:var(--fm);font-size:7px;letter-spacing:.18em;color:rgba(156,163,178,.65);text-transform:uppercase;margin-bottom:6px">Karaköy · Cocktail Bar</div>
+          <div style="font-family:var(--fd);font-weight:300;color:#fff;font-size:2rem;line-height:1;margin-bottom:4px">Noir Lounge</div>
+          <div style="font-family:var(--fm);font-size:8px;color:var(--fog);letter-spacing:.1em;margin-bottom:12px;display:flex;align-items:center;gap:4px"><span style="font-size:6px;color:var(--gold3)">◎</span>Kemeraltı Cd., Karaköy</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-family:var(--fd);font-weight:300;color:var(--gold);font-size:1.4rem">₺2,400 <span style="font-family:var(--fm);font-size:8px;color:var(--fog)">/ masa</span></div>
+            <div style="font-family:var(--fm);font-size:9px;color:var(--silver);display:flex;align-items:center;gap:3px"><span style="color:var(--gold)">★</span> 4.9</div>
+          </div>
+          <!-- Mobile reserve button always visible -->
+          <button onclick="event.stopPropagation();openReserveSheet('Noir Lounge','₺2,400')" style="width:100%;margin-top:12px;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--void);font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 24px rgba(240,192,96,.4),inset 0 1px 0 rgba(255,255,255,.28);-webkit-tap-highlight-color:transparent">Rezerve Et →</button>
+        </div>
+        <div class="vcard-sheen"></div>
+      </div>
+      <!-- Sky 47 -->
+      <div class="vcard-m" onclick="openReserveSheet('Sky 47','₺3,200')">
+        <div style="position:absolute;inset:0" class="vbg-2"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(2,2,5,.97) 0%,rgba(2,2,5,.5) 45%,rgba(2,2,5,.05) 100%)"></div>
+        <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2">
+          <div class="vbadge vbadge-glass" style="border-color:rgba(255,90,130,.3);color:rgba(255,110,150,.95);font-size:7px">⚡ Son 3 Masa</div>
+          <div class="vbadge vbadge-live" style="font-size:7px"><span class="vstatus-dot"></span>Açık</div>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:18px;z-index:2">
+          <div style="font-family:var(--fm);font-size:7px;letter-spacing:.18em;color:rgba(156,163,178,.65);text-transform:uppercase;margin-bottom:6px">Maslak · Rooftop</div>
+          <div style="font-family:var(--fd);font-weight:300;color:#fff;font-size:1.6rem;line-height:1;margin-bottom:4px">Sky 47</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div style="font-family:var(--fd);font-weight:300;color:var(--gold);font-size:1.3rem">₺3,200 <span style="font-family:var(--fm);font-size:8px;color:var(--fog)">/ kişi</span></div>
+            <div style="font-family:var(--fm);font-size:9px;color:var(--silver);display:flex;align-items:center;gap:3px"><span style="color:var(--gold)">★</span> 4.8</div>
+          </div>
+          <button onclick="event.stopPropagation();openReserveSheet('Sky 47','₺3,200')" style="width:100%;margin-top:12px;padding:11px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--void);font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 20px rgba(240,192,96,.35),inset 0 1px 0 rgba(255,255,255,.28);-webkit-tap-highlight-color:transparent">Rezerve Et →</button>
+        </div>
+        <div class="vcard-sheen"></div>
+      </div>
+      <!-- Cellar Jazz -->
+      <div class="vcard-m" onclick="openReserveSheet('Cellar Jazz','₺1,800')">
+        <div style="position:absolute;inset:0" class="vbg-3"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(2,2,5,.97) 0%,rgba(2,2,5,.5) 45%,rgba(2,2,5,.05) 100%)"></div>
+        <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2">
+          <div class="vbadge vbadge-glass" style="font-size:7px">🎷 Canlı Sahne</div>
+          <div class="vbadge vbadge-live" style="font-size:7px"><span class="vstatus-dot"></span>Açık</div>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:18px;z-index:2">
+          <div style="font-family:var(--fm);font-size:7px;letter-spacing:.18em;color:rgba(156,163,178,.65);text-transform:uppercase;margin-bottom:6px">Beyoğlu · Jazz Bar</div>
+          <div style="font-family:var(--fd);font-weight:300;color:#fff;font-size:1.6rem;line-height:1;margin-bottom:4px">Cellar Jazz</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div style="font-family:var(--fd);font-weight:300;color:var(--gold);font-size:1.3rem">₺1,800 <span style="font-family:var(--fm);font-size:8px;color:var(--fog)">/ kişi</span></div>
+            <div style="font-family:var(--fm);font-size:9px;color:var(--silver);display:flex;align-items:center;gap:3px"><span style="color:var(--gold)">★</span> 4.9</div>
+          </div>
+          <button onclick="event.stopPropagation();openReserveSheet('Cellar Jazz','₺1,800')" style="width:100%;margin-top:12px;padding:11px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--void);font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 20px rgba(240,192,96,.35),inset 0 1px 0 rgba(255,255,255,.28);-webkit-tap-highlight-color:transparent">Rezerve Et →</button>
+        </div>
+        <div class="vcard-sheen"></div>
+      </div>
+      <!-- Bosphorus -->
+      <div class="vcard-m" onclick="openReserveSheet('Bosphorus','₺4,100')">
+        <div style="position:absolute;inset:0" class="vbg-4"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(2,2,5,.97) 0%,rgba(2,2,5,.5) 45%,rgba(2,2,5,.05) 100%)"></div>
+        <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2">
+          <div class="vbadge" style="background:linear-gradient(135deg,rgba(255,90,130,.85),rgba(200,50,90,.8));color:#fff;font-family:var(--fm);font-size:7px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:100px;font-weight:700">⚡ Son 2 Masa</div>
+          <div class="vbadge vbadge-live" style="font-size:7px"><span class="vstatus-dot busy"></span>Yoğun</div>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:18px;z-index:2">
+          <div style="font-family:var(--fm);font-size:7px;letter-spacing:.18em;color:rgba(156,163,178,.65);text-transform:uppercase;margin-bottom:6px">Bebek · Fine Dining</div>
+          <div style="font-family:var(--fd);font-weight:300;color:#fff;font-size:1.6rem;line-height:1;margin-bottom:4px">Bosphorus</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div style="font-family:var(--fd);font-weight:300;color:var(--gold);font-size:1.3rem">₺4,100 <span style="font-family:var(--fm);font-size:8px;color:var(--fog)">/ kişi</span></div>
+            <div style="font-family:var(--fm);font-size:9px;color:var(--silver);display:flex;align-items:center;gap:3px"><span style="color:var(--gold)">★</span> 5.0</div>
+          </div>
+          <button onclick="event.stopPropagation();openReserveSheet('Bosphorus','₺4,100')" style="width:100%;margin-top:12px;padding:11px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--void);font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 20px rgba(240,192,96,.35),inset 0 1px 0 rgba(255,255,255,.28);-webkit-tap-highlight-color:transparent">Rezerve Et →</button>
+        </div>
+        <div class="vcard-sheen"></div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator dots -->
+    <div class="scroll-dots" id="scrollDots">
+      <div class="scroll-dot active"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- ═══════════ COMMUNITY ═══════════ -->
+<section id="community">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">◎ Topluluk</div>
+        <h2 class="sec-title">Şehrin <em>nabzı</em> burada atıyor</h2>
+        <p class="sec-sub">Real moments from real people — TANIDIK'ın sosyal katmanı.</p>
+      </div>
+      <div class="sec-action">Topluluğa Katıl →</div>
+    </div>
+    <div class="community-layout reveal">
+      <div class="feed" id="feed">
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar gold-tier">🦁</div>
+            <div class="post-info">
+              <div class="post-name">Kerem Yılmaz</div>
+              <div class="post-handle">@kerem.noir · ✦ Platinum</div>
+            </div>
+            <div class="post-meta">
+              <div class="post-venue-tag">Noir Lounge</div>
+              <div class="post-time">21:34</div>
+            </div>
+          </div>
+          <p class="post-text">Yeni baş barmenden bir şeyler içmek başka boyut. Saat 10'da geldik, sabahın 1'inde hâlâ buradayız. Yarın aynı masayı rezerve ediyorum zaten.</p>
+          <div class="post-actions">
+            <div class="post-action liked" onclick="toggleLike(this,'84')">♡ 84</div>
+            <div class="post-action">◈ Kaydet</div>
+            <div class="post-action">⤴ Paylaş</div>
+            <div class="post-action" style="margin-left:auto;color:var(--gold)">+ Takip Et</div>
+          </div>
+        </div>
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar cyan-tier">🐆</div>
+            <div class="post-info">
+              <div class="post-name">Selin Arslan</div>
+              <div class="post-handle">@selin.atelier · ⬡ Trendsetter</div>
+            </div>
+            <div class="post-meta">
+              <div class="post-venue-tag" style="border-color:rgba(80,220,255,.3);color:var(--cyan);background:var(--cyan-dim)">Sky 47</div>
+              <div class="post-time">20:11</div>
+            </div>
+          </div>
+          <p class="post-text">Platinum early access çok farklı bir his. Açılmadan 40 dakika önce terasın tamamı sadece bizdeydi. Boğaz manzarasına karşı tek başımıza.</p>
+          <div class="post-actions">
+            <div class="post-action" onclick="toggleLike(this,'241')">♡ 241</div>
+            <div class="post-action">◈ Kaydet</div>
+            <div class="post-action">⤴ Paylaş</div>
+            <div class="post-action" style="margin-left:auto;color:var(--fog)">Takipte</div>
+          </div>
+        </div>
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar violet-tier">🌙</div>
+            <div class="post-info">
+              <div class="post-name">Murat Demir</div>
+              <div class="post-handle">@murat.dark · ◈ Verified</div>
+            </div>
+            <div class="post-meta">
+              <div class="post-venue-tag" style="border-color:rgba(160,80,255,.3);color:rgba(190,150,255,.9);background:rgba(160,80,255,.08)">Cellar Jazz</div>
+              <div class="post-time">19:45</div>
+            </div>
+          </div>
+          <p class="post-text">Harita keşfinde hiç duymadığım bir yere yönlendirdi. Gizli bir çatı katı, 360° Boğaz manzarası ve sadece 12 kişilik kapasite.</p>
+          <div class="post-actions">
+            <div class="post-action" onclick="toggleLike(this,'127')">♡ 127</div>
+            <div class="post-action">◈ Kaydet</div>
+            <div class="post-action">⤴ Paylaş</div>
+            <div class="post-action" style="margin-left:auto;color:var(--gold)">+ Takip Et</div>
+          </div>
+        </div>
+      </div>
+      <div class="leaderboard">
+        <div class="lb-head">
+          <div class="lb-title">✦ Top Explorers</div>
+          <div class="lb-period">MAYIS 2026</div>
+        </div>
+        <div class="lb-row"><div class="lb-rank r1">01</div><div class="lb-av" style="background:linear-gradient(135deg,var(--gold3),var(--gold4))">🦁</div><div class="lb-info"><div class="lb-name">Kerem Yılmaz</div><div class="lb-loc">14 mekân · İstanbul</div></div><div class="lb-score-wrap"><div class="lb-score">8,420</div><div class="lb-delta up">↑+3</div></div></div>
+        <div class="lb-row"><div class="lb-rank r2">02</div><div class="lb-av" style="background:linear-gradient(135deg,rgba(80,220,255,.5),rgba(0,140,200,.6))">🐆</div><div class="lb-info"><div class="lb-name">Selin Arslan</div><div class="lb-loc">11 mekân · İstanbul</div></div><div class="lb-score-wrap"><div class="lb-score">7,190</div><div class="lb-delta up">↑+1</div></div></div>
+        <div class="lb-row"><div class="lb-rank r3">03</div><div class="lb-av" style="background:linear-gradient(135deg,rgba(160,80,255,.5),rgba(80,20,200,.6))">🌙</div><div class="lb-info"><div class="lb-name">Murat Demir</div><div class="lb-loc">9 mekân · İstanbul</div></div><div class="lb-score-wrap"><div class="lb-score">6,855</div><div class="lb-delta down">↓-1</div></div></div>
+        <div class="lb-row"><div class="lb-rank other">04</div><div class="lb-av" style="background:linear-gradient(135deg,#c8cdd6,#9ba3b2)">🦋</div><div class="lb-info"><div class="lb-name">Ayşe Koç</div><div class="lb-loc">8 mekân · Ankara</div></div><div class="lb-score-wrap"><div class="lb-score">5,340</div><div class="lb-delta up">↑+2</div></div></div>
+        <div class="lb-row"><div class="lb-rank other">05</div><div class="lb-av" style="background:linear-gradient(135deg,#4fffb0,#00c070)">🐬</div><div class="lb-info"><div class="lb-name">Berk Şahin</div><div class="lb-loc">7 mekân · İzmir</div></div><div class="lb-score-wrap"><div class="lb-score">4,910</div><div class="lb-delta up">↑+4</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- ═══════════ MAP ═══════════ -->
+<section id="mapview">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">⬡ Yakındaki Mekânlar</div>
+        <h2 class="sec-title">Şehri <em>keşfet</em></h2>
+      </div>
+      <div class="sec-action">Haritayı Aç →</div>
+    </div>
+    <div class="map-layout reveal">
+      <div class="map-canvas">
+        <div class="map-grid-lines"></div>
+        <svg class="map-roads" viewBox="0 0 800 570" preserveAspectRatio="none">
+          <g stroke="rgba(80,220,255,.09)" fill="none">
+            <path d="M0 285 Q200 185 400 285 Q600 385 800 285" stroke-width="3"/>
+            <path d="M0 142 Q250 202 400 142 Q550 82 800 142" stroke-width="2"/>
+            <path d="M0 428 Q200 368 400 428 Q600 488 800 428" stroke-width="2"/>
+            <path d="M248 0 Q268 285 248 570" stroke-width="2"/>
+            <path d="M522 0 Q502 285 522 570" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="map-ui-top">
+          <div class="map-badge"><span class="map-badge-dot"></span>14 mekân yakında</div>
+          <div class="map-zoom">
+            <div class="map-zoom-btn">+</div>
+            <div class="map-zoom-btn">−</div>
+          </div>
+        </div>
+        <div class="map-user" style="top:58%;left:45%">
+          <div class="map-user-dot"></div><div class="map-user-ring"></div>
+        </div>
+        <div class="map-pin" style="top:42%;left:30%" onclick="selectVenue(0)"><div class="map-pin-dot"></div><div class="map-pin-ring"></div><div class="map-pin-tooltip"><div class="map-pin-tooltip-name">Noir Lounge</div><div class="map-pin-tooltip-meta">KARAKÖY · 0.3KM · AÇIK</div></div></div>
+        <div class="map-pin" style="top:25%;left:62%" onclick="selectVenue(1)"><div class="map-pin-dot" style="background:var(--gold2);box-shadow:0 0 18px var(--gold2)"></div><div class="map-pin-ring" style="border-color:rgba(232,171,64,.4)"></div><div class="map-pin-tooltip"><div class="map-pin-tooltip-name">Sky 47</div><div class="map-pin-tooltip-meta">MASLAK · 4.1KM · AÇIK</div></div></div>
+        <div class="map-pin" style="top:65%;left:55%" onclick="selectVenue(2)"><div class="map-pin-dot" style="background:var(--gold3);box-shadow:0 0 14px var(--gold3)"></div><div class="map-pin-ring" style="border-color:rgba(212,146,42,.4)"></div><div class="map-pin-tooltip"><div class="map-pin-tooltip-name">Cellar Jazz</div><div class="map-pin-tooltip-meta">BEYOĞLU · 1.2KM · AÇIK</div></div></div>
+        <div class="map-pin" style="top:35%;left:78%" onclick="selectVenue(3)"><div class="map-pin-dot" style="width:9px;height:9px;background:var(--silver)"></div><div class="map-pin-tooltip"><div class="map-pin-tooltip-name">Bosphorus</div><div class="map-pin-tooltip-meta">BEBEK · 8.7KM · AÇIK</div></div></div>
+        <div class="map-pin" style="top:70%;left:22%" onclick="selectVenue(4)"><div class="map-pin-dot" style="width:9px;height:9px;background:var(--silver)"></div><div class="map-pin-tooltip"><div class="map-pin-tooltip-name">Orient Bar</div><div class="map-pin-tooltip-meta">GALATA · 0.8KM · AÇIK</div></div></div>
+      </div>
+      <div class="map-panel">
+        <div class="map-panel-head"><div class="map-panel-title">Yakın Mekânlar</div><div class="map-panel-sub">Konumunuza göre sıralı</div></div>
+        <div class="map-venue-list">
+          <div class="mvrow active" onclick="selectVenue(0)"><div class="mv-ping" style="color:var(--gold)"><div class="mv-ping-inner" style="background:var(--gold)"></div><div class="mv-ping-ring"></div></div><div class="mv-info"><div class="mv-name">Noir Lounge</div><div class="mv-loc">KARAKÖY · Cocktail Bar</div></div><div class="mv-right"><div class="mv-dist">0.3 km</div><div class="mv-status" style="color:var(--green)">Açık</div></div></div>
+          <div class="mvrow" onclick="selectVenue(2)"><div class="mv-ping" style="color:var(--gold2)"><div class="mv-ping-inner" style="background:var(--gold2)"></div><div class="mv-ping-ring"></div></div><div class="mv-info"><div class="mv-name">Cellar Jazz</div><div class="mv-loc">BEYOĞLU · Jazz Bar</div></div><div class="mv-right"><div class="mv-dist">1.2 km</div><div class="mv-status" style="color:var(--green)">Açık</div></div></div>
+          <div class="mvrow" onclick="selectVenue(4)"><div class="mv-ping" style="color:var(--silver)"><div class="mv-ping-inner" style="background:var(--silver)"></div><div class="mv-ping-ring"></div></div><div class="mv-info"><div class="mv-name">Orient Bar</div><div class="mv-loc">GALATA · Rooftop</div></div><div class="mv-right"><div class="mv-dist">0.8 km</div><div class="mv-status" style="color:var(--green)">Açık</div></div></div>
+          <div class="mvrow" onclick="selectVenue(1)"><div class="mv-ping" style="color:var(--gold3)"><div class="mv-ping-inner" style="background:var(--gold3)"></div><div class="mv-ping-ring"></div></div><div class="mv-info"><div class="mv-name">Sky 47</div><div class="mv-loc">MASLAK · Rooftop</div></div><div class="mv-right"><div class="mv-dist">4.1 km</div><div class="mv-status" style="color:var(--green)">Açık</div></div></div>
+          <div class="mvrow" onclick="selectVenue(3)"><div class="mv-ping" style="color:var(--fog)"><div class="mv-ping-inner" style="background:var(--fog)"></div><div class="mv-ping-ring"></div></div><div class="mv-info"><div class="mv-name">Bosphorus</div><div class="mv-loc">BEBEK · Fine Dining</div></div><div class="mv-right"><div class="mv-dist">8.7 km</div><div class="mv-status" style="color:var(--rose)">Son 2 Masa</div></div></div>
+        </div>
+        <div class="map-panel-cta"><button class="btn-map-full">Tam Haritayı Aç</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- ═══════════ MEMBERSHIP ═══════════ -->
+<section id="membership">
+  <div class="container">
+    <div class="sec-head reveal" style="flex-direction:column;align-items:center;text-align:center;margin-bottom:56px">
+      <div class="sec-label" style="justify-content:center">✦ Üyelik Seviyeleri</div>
+      <h2 class="sec-title" style="max-width:600px">Erişim <em>seviyeniz</em></h2>
+      <p class="sec-sub" style="margin:0 auto;text-align:center">Her gece farklı bir kapı açılır. Hangi seviyedesiniz?</p>
+    </div>
+    <div class="tier-grid reveal">
+      <div class="tier-card tier-silver">
+        <div class="tier-card-glow"></div>
+        <div class="tier-name">Silver</div>
+        <div class="tier-price">Ücretsiz</div>
+        <div class="tier-period">Hemen başla</div>
+        <div class="tier-features">
+          <div class="tier-feat included"><span class="feat-icon">✓</span>Standart rezervasyon</div>
+          <div class="tier-feat included"><span class="feat-icon">✓</span>Sosyal feed erişimi</div>
+          <div class="tier-feat included"><span class="feat-icon">✓</span>50+ mekân</div>
+          <div class="tier-feat included"><span class="feat-icon">✓</span>Harita keşfi</div>
+          <div class="tier-feat excluded"><span class="feat-icon">—</span>Erken erişim</div>
+          <div class="tier-feat excluded"><span class="feat-icon">—</span>Concierge hizmeti</div>
+          <div class="tier-feat excluded"><span class="feat-icon">—</span>Özel etkinlikler</div>
+        </div>
+        <button class="tier-btn">Ücretsiz Başla</button>
+      </div>
+      <div class="tier-card tier-gold">
+        <div class="tier-shimmer"></div>
+        <div class="tier-card-glow"></div>
+        <div class="tier-popular">En Popüler</div>
+        <div class="tier-name">Gold</div>
+        <div class="tier-price">₺299</div>
+        <div class="tier-period">aylık · yıllık %20 indirim</div>
+        <div class="tier-features">
+          <div class="tier-feat included"><span class="feat-icon">✦</span>Silver'daki her şey</div>
+          <div class="tier-feat included"><span class="feat-icon">✦</span>24 saat erken erişim</div>
+          <div class="tier-feat included"><span class="feat-icon">✦</span>128+ mekân</div>
+          <div class="tier-feat included"><span class="feat-icon">✦</span>Öncelikli destek</div>
+          <div class="tier-feat included"><span class="feat-icon">✦</span>Masa garantisi</div>
+          <div class="tier-feat excluded"><span class="feat-icon">—</span>Platinum concierge</div>
+          <div class="tier-feat excluded"><span class="feat-icon">—</span>Özel davetli etkinlik</div>
+        </div>
+        <button class="tier-btn">Gold'a Geç</button>
+      </div>
+      <div class="tier-card tier-plat">
+        <div class="tier-card-glow"></div>
+        <div class="tier-name">Platinum</div>
+        <div class="tier-price">₺899</div>
+        <div class="tier-period">aylık · sadece davetli</div>
+        <div class="tier-features">
+          <div class="tier-feat included"><span class="feat-icon">◈</span>Gold'daki her şey</div>
+          <div class="tier-feat included"><span class="feat-icon">◈</span>400+ tüm mekânlar</div>
+          <div class="tier-feat included"><span class="feat-icon">◈</span>Kişisel concierge</div>
+          <div class="tier-feat included"><span class="feat-icon">◈</span>Davetli etkinlikler</div>
+          <div class="tier-feat included"><span class="feat-icon">◈</span>7 günlük masa bloğu</div>
+          <div class="tier-feat included"><span class="feat-icon">◈</span>Özel şehir rehberi</div>
+          <div class="tier-feat included"><span class="feat-icon">◈</span>Yıllık gala daveti</div>
+        </div>
+        <button class="tier-btn">Başvur</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="sec-label reveal">◈ Yaşanmış Anlar</div>
+    <div class="stats-strip reveal">
+      <div class="stat-cell"><div class="stat-num" id="s1">0</div><div class="stat-label">Premium Mekân</div></div>
+      <div class="stat-cell"><div class="stat-num" id="s2">0<span class="accent">K</span></div><div class="stat-label">Rezervasyon</div></div>
+      <div class="stat-cell"><div class="stat-num">4.<span class="accent">9</span></div><div class="stat-label">Ortalama Puan</div></div>
+      <div class="stat-cell"><div class="stat-num" id="s3">0<span class="accent">+</span></div><div class="stat-label">Şehir</div></div>
+    </div>
+    <div class="testi-hero reveal">
+      <div class="testi-quote">"TANIDIK olmadan önce şehri bildiğimi sanıyordum. Şimdi anlıyorum ki İstanbul'un gerçek yüzü, herkesin göremediği o kapıların arkasında gizli. Bu platform o kapıların anahtarı."</div>
+      <div class="testi-author">
+        <div class="testi-av">🦁</div>
+        <div>
+          <div class="testi-name">Kerem Yılmaz</div>
+          <div class="testi-tag">✦ PLATINUM ÜYESI · 84 REZERVASYON · İSTANBUL</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="tcard"><div class="tcard-q">"Sky 47'nin erken erişim ayrıcalığıyla 40 dakika boyunca teras bize aitti. Boğaz bu saatte başka türlü görünüyor."</div><div class="tcard-author"><div class="tcard-av" style="background:linear-gradient(135deg,rgba(80,220,255,.5),rgba(0,140,200,.6))">🐆</div><div><div class="tcard-name">Selin Arslan</div><div class="tcard-venue">Sky 47 · Gold Üyesi</div></div></div></div>
+      <div class="tcard"><div class="tcard-q">"Harita özelliği beni hiç duymadığım bir çatı katına yönlendirdi. 360° manzara, 12 kişilik kapasite. Artık benim sırrım."</div><div class="tcard-author"><div class="tcard-av" style="background:linear-gradient(135deg,rgba(160,80,255,.5),rgba(80,20,200,.6))">🌙</div><div><div class="tcard-name">Murat Demir</div><div class="tcard-venue">Gizli Teras · Platinum</div></div></div></div>
+      <div class="tcard"><div class="tcard-q">"Concierge servisi tek mesajla her şeyi halletti. Masa, menü, sürpriz pastaya kadar. Bir daha onsuz gitmedim."</div><div class="tcard-author"><div class="tcard-av" style="background:linear-gradient(135deg,#c8cdd6,#9ba3b2)">🦋</div><div><div class="tcard-name">Ayşe Koç</div><div class="tcard-venue">Bosphorus · Platinum</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">TANIDIK</span>
+      <p class="footer-tagline">Gecenin en güzel anları, sizi bekliyor. Premium mekânlar, özel erişim, sosyal keşif.</p>
+      <div class="footer-socials">
+        <a class="fsoc" href="#">◎</a>
+        <a class="fsoc" href="#">⬡</a>
+        <a class="fsoc" href="#">✦</a>
+        <a class="fsoc" href="#">◈</a>
+      </div>
+    </div>
+    <div>
+      <div class="fcol-label">Platform</div>
+      <div class="flinks">
+        <div class="flink">Keşfet</div>
+        <div class="flink">Mekânlar</div>
+        <div class="flink">Sosyal</div>
+        <div class="flink">Harita</div>
+        <div class="flink">Trendler</div>
+      </div>
+    </div>
+    <div>
+      <div class="fcol-label">İş Ortağı</div>
+      <div class="flinks">
+        <div class="flink">Ortak Ol</div>
+        <div class="flink">Dashboard</div>
+        <div class="flink">Analitik</div>
+        <div class="flink">Fiyatlar</div>
+      </div>
+    </div>
+    <div>
+      <div class="fcol-label">Şehirler</div>
+      <div class="flinks">
+        <div class="flink">İstanbul</div>
+        <div class="flink">Dubai <span class="flink-new">yeni</span></div>
+        <div class="flink">Londra</div>
+        <div class="flink">Tokyo <span class="flink-new">yakında</span></div>
+        <div class="flink">+37 şehir</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-newsletter">
+    <div>
+      <div class="fn-title">Bu gecenin brifingini al</div>
+      <div class="fn-sub">Şehrin en iyi geceleri, her sabah sana özel.</div>
+    </div>
+    <div class="fn-form">
+      <input class="fn-input" type="email" placeholder="E-posta adresin">
+      <button class="fn-btn">Abone Ol</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="fcopy">© 2026 TANIDIK · TÜM HAKLARI SAKLIDIR</div>
+    <div class="footer-legal">
+      <div class="flegal">Gizlilik</div>
+      <div class="flegal">Kullanım Şartları</div>
+      <div class="flegal">Çerezler</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ BOTTOM NAVIGATION ═══════════ -->
+<div id="bottom-nav">
+  <div class="bn-items">
+    <div class="bn-item active" id="bn-discover" onclick="bnNavigate('hero',0)">
+      <div class="bn-icon">◎</div>
+      <div class="bn-label">Keşfet</div>
+    </div>
+    <div class="bn-item" id="bn-venues" onclick="bnNavigate('trending',1)">
+      <div class="bn-icon">🏛</div>
+      <div class="bn-label">Mekânlar</div>
+    </div>
+    <div class="bn-item bn-reserve">
+      <button class="bn-reserve-btn" onclick="openReserveSheet('','')">✦</button>
+    </div>
+    <div class="bn-item" id="bn-social" onclick="bnNavigate('community',3)">
+      <div class="bn-icon">◈</div>
+      <div class="bn-label">Sosyal</div>
+    </div>
+    <div class="bn-item" id="bn-profile" onclick="bnNavigate('membership',4)">
+      <div class="bn-icon">🦁</div>
+      <div class="bn-label">Profil</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MOBILE RESERVE SHEET ═══════════ -->
+<div id="mobile-reserve-sheet">
+  <div class="mrs-backdrop" onclick="closeReserveSheet()"></div>
+  <div class="mrs-sheet">
+    <div class="mrs-handle-wrap"><div class="mrs-handle"></div></div>
+    <div class="mrs-head">
+      <div class="mrs-title" id="mrs-venue-name">Rezervasyon</div>
+      <div class="mrs-sub" id="mrs-venue-sub">Masa türünü seç</div>
+    </div>
+    <div class="mrs-options">
+      <div class="mrs-option selected" onclick="selectOption(this)">
+        <div class="mrs-option-left">
+          <div class="mrs-option-icon">🥂</div>
+          <div>
+            <div class="mrs-option-name">Standart Masa</div>
+            <div class="mrs-option-desc">2–4 kişi · Standart konum</div>
+          </div>
+        </div>
+        <div class="mrs-option-price" id="opt-price-1">₺2,400</div>
+      </div>
+      <div class="mrs-option" onclick="selectOption(this)">
+        <div class="mrs-option-left">
+          <div class="mrs-option-icon">⭑</div>
+          <div>
+            <div class="mrs-option-name">VIP Köşe Masası</div>
+            <div class="mrs-option-desc">4–6 kişi · Öncelikli servis</div>
+          </div>
+        </div>
+        <div class="mrs-option-price" id="opt-price-2">₺3,800</div>
+      </div>
+      <div class="mrs-option" onclick="selectOption(this)">
+        <div class="mrs-option-left">
+          <div class="mrs-option-icon">👑</div>
+          <div>
+            <div class="mrs-option-name">Platinum Booth</div>
+            <div class="mrs-option-desc">6–10 kişi · Özel alan</div>
+          </div>
+        </div>
+        <div class="mrs-option-price" id="opt-price-3">₺6,500</div>
+      </div>
+    </div>
+    <button class="mrs-confirm" onclick="closeReserveSheet()">Rezervasyonu Onayla →</button>
+  </div>
+</div>
+
+<!-- ═══════════ SEARCH MODAL ═══════════ -->
+<div id="search-modal">
+  <div class="sm-backdrop" onclick="closeSearch()"></div>
+  <div class="sm-box">
+    <div class="sm-top">
+      <span style="font-size:16px;color:var(--fog)">◎</span>
+      <input class="sm-input" id="sm-input" type="text" placeholder="Mekân, bölge veya deneyim ara…">
+      <div class="sm-close" onclick="closeSearch()">✕</div>
+    </div>
+    <div class="sm-body">
+      <div class="sm-col">
+        <div class="sm-col-label">Son Aramalar</div>
+        <div class="sm-item"><div class="sm-item-icon">🏛</div><div><div class="sm-item-name">Noir Lounge</div><div class="sm-item-meta">Karaköy</div></div></div>
+        <div class="sm-item"><div class="sm-item-icon">🌇</div><div><div class="sm-item-name">Sky 47</div><div class="sm-item-meta">Maslak · Rooftop</div></div></div>
+        <div class="sm-item"><div class="sm-item-icon">🎷</div><div><div class="sm-item-name">Jazz mekânları</div><div class="sm-item-meta">Beyoğlu çevresi</div></div></div>
+      </div>
+      <div class="sm-col">
+        <div class="sm-col-label">Bu Gece Öne Çıkanlar</div>
+        <div class="sm-item"><div class="sm-item-icon">🔥</div><div><div class="sm-item-name">Cellar Jazz</div><div class="sm-item-meta">94 rezervasyon · Bu gece</div></div></div>
+        <div class="sm-item"><div class="sm-item-icon">⭑</div><div><div class="sm-item-name">Bosphorus Kulübü</div><div class="sm-item-meta">Son 2 masa kaldı</div></div></div>
+        <div class="sm-item"><div class="sm-item-icon">🌊</div><div><div class="sm-item-name">Orient Bar</div><div class="sm-item-meta">Galata · Yeni açıldı</div></div></div>
+      </div>
+      <div class="sm-col">
+        <div class="sm-col-label">Ruh Haline Göre</div>
+        <div class="mood-grid">
+          <div class="mood-pill">Romantik</div>
+          <div class="mood-pill">Enerjik</div>
+          <div class="mood-pill">Sakin</div>
+          <div class="mood-pill">Gizli</div>
+          <div class="mood-pill">VIP</div>
+          <div class="mood-pill">Boğaz</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes fadeInFloat{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+</style>
+
+<script>
+/* ══════════════════════════════════════
+   HERO CINEMATIC SEQUENCE
+══════════════════════════════════════ */
+const titleLines = [
+  { text: 'Hayatının en güzel', italic: false, delay: 1.4 },
+  { text: 'gecelerini keşfet', italic: true, delay: 1.7 },
+];
+const line2Words = ['Where', 'the', 'night', 'becomes', 'a', 'memory'];
+const titleEl = document.getElementById('heroTitle');
+
+let html = '';
+titleLines.forEach((line, li) => {
+  const words = line.text.split(' ');
+  words.forEach((word, wi) => {
+    const delay = line.delay + wi * 0.08;
+    const cls = line.italic ? 'hero-title-word italic-word' : 'hero-title-word';
+    html += `<span class="${cls}" style="animation-delay:${delay}s">${word}</span> `;
+  });
+  if (li === 0) html += '<br>';
+});
+html += '<span class="line2">';
+line2Words.forEach((word, i) => {
+  const delay = 2.1 + i * 0.07;
+  html += `<span class="line2-word" style="animation-delay:${delay}s">${word} </span>`;
+});
+html += '</span>';
+titleEl.innerHTML = html;
+
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('hero').classList.add('hero-ready'), 100);
+});
+
+/* ══════════════════════════════════════
+   GOLD DUST PARTICLES
+══════════════════════════════════════ */
+(function initParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  const COUNT = 55;
+  function resize() { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: rand(0,1), y: rand(0,1), size: rand(0.5,2.2),
+      speed: rand(0.00008,0.00022), angle: rand(0,Math.PI*2),
+      drift: rand(-0.0003,0.0003), opacity: rand(0.1,0.55),
+      opacityDir: Math.random()>.5?1:-1, opacitySpeed: rand(0.003,0.009)
+    });
+  }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => {
+      p.angle += p.drift; p.x += Math.cos(p.angle)*p.speed; p.y -= p.speed*0.6;
+      p.opacity += p.opacityDir*p.opacitySpeed;
+      if (p.opacity>.55||p.opacity<.05) p.opacityDir*=-1;
+      if (p.y<-0.02) p.y=1.02; if (p.x<-0.02) p.x=1.02; if (p.x>1.02) p.x=-0.02;
+      const grd = ctx.createRadialGradient(p.x*W,p.y*H,0,p.x*W,p.y*H,p.size*2);
+      grd.addColorStop(0,`rgba(240,192,96,${p.opacity})`);
+      grd.addColorStop(1,'rgba(240,192,96,0)');
+      ctx.beginPath(); ctx.arc(p.x*W,p.y*H,p.size*2,0,Math.PI*2);
+      ctx.fillStyle=grd; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ══════════════════════════════════════
+   MAGNETIC CURSOR (desktop only)
+══════════════════════════════════════ */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+if(dot && ring) {
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  });
+  document.addEventListener('mousedown', ()=>ring.classList.add('click'));
+  document.addEventListener('mouseup', ()=>ring.classList.remove('click'));
+  (function animRing(){
+    rx+=(mx-rx)*.10; ry+=(my-ry)*.10;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('button,a,.nl,.vcard,.post,.lb-row,.tier-card,.mvrow,.map-pin,.fsoc,.sec-action,.hpill,.mood-pill,.sm-item,.flink,.flegal,.nav-icon,.nav-avatar,.map-zoom-btn,.vreserve-btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+  });
+}
+
+/* ══════════════════════════════════════
+   VENUE CARD — SPECULAR + TILT (desktop)
+══════════════════════════════════════ */
+document.querySelectorAll('.vcard').forEach(card => {
+  const spec = card.querySelector('.vcard-specular');
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const xp = (e.clientX - r.left) / r.width;
+    const yp = (e.clientY - r.top) / r.height;
+    if (spec) spec.style.background = `radial-gradient(circle 200px at ${xp*100}% ${yp*100}%, rgba(240,192,96,.11), transparent 70%)`;
+    const tx = (xp - 0.5) * 10;
+    const ty = (yp - 0.5) * 10;
+    card.style.transform = `translateY(-8px) scale(1.015) perspective(900px) rotateX(${-ty*0.45}deg) rotateY(${tx*0.45}deg)`;
+    card.style.transition = 'box-shadow .5s var(--ease),transform .1s linear';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .55s var(--ease),box-shadow .55s var(--ease)';
+  });
+});
+
+/* ══════════════════════════════════════
+   TIER CARD 3D TILT (desktop)
+══════════════════════════════════════ */
+document.querySelectorAll('.tier-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX-r.left)/r.width-.5)*2;
+    const y = ((e.clientY-r.top)/r.height-.5)*2;
+    card.style.transform=`translateY(-8px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`;
+    card.style.transition='transform .12s linear';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';
+    card.style.transition='transform .5s var(--ease)';
+  });
+});
+
+/* ══════════════════════════════════════
+   PARALLAX — HERO GRID
+══════════════════════════════════════ */
+const heroGrid = document.getElementById('heroGrid');
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(()=>{
+      if (heroGrid) heroGrid.style.transform=`translateY(${window.scrollY*.22}px)`;
+      ticking=false;
+    });
+    ticking=true;
+  }
+},{passive:true});
+
+/* ══════════════════════════════════════
+   NAVBAR SCROLL
+══════════════════════════════════════ */
+const nb = document.getElementById('navbar');
+const secs = ['hero','trending','community','mapview','membership'];
+window.addEventListener('scroll',()=>{
+  nb.classList.toggle('scrolled',window.scrollY>60);
+  let current='hero';
+  secs.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<100) current=id;
+  });
+  document.querySelectorAll('.nl').forEach((nl,i)=>{
+    nl.classList.toggle('active',secs[i]===current);
+  });
+  // Update bottom nav active state
+  updateBottomNav(current);
+},{passive:true});
+
+document.querySelectorAll('.nl').forEach(nl=>{
+  nl.addEventListener('click',()=>{
+    const t=document.getElementById(nl.dataset.target);
+    if(t) t.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+/* ══════════════════════════════════════
+   BOTTOM NAVIGATION
+══════════════════════════════════════ */
+const bnItems = document.querySelectorAll('.bn-item:not(.bn-reserve)');
+const bnTargets = ['hero','trending','community','membership'];
+
+function bnNavigate(target, idx) {
+  const el = document.getElementById(target);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+  bnItems.forEach((item, i) => item.classList.toggle('active', i === idx));
+  // Ripple on tap
+  addRipple(bnItems[idx]);
+}
+
+function updateBottomNav(currentSection) {
+  const map = {hero:0, trending:1, community:3, mapview:3, membership:4};
+  const idx = map[currentSection] ?? -1;
+  bnItems.forEach((item, i) => {
+    // idx 4 maps to the profile (index 3 in bnItems since reserve is skipped)
+    const adjusted = i >= 2 ? i+1 : i; // skip center reserve
+    item.classList.toggle('active', adjusted === idx);
+  });
+}
+
+function addRipple(el) {
+  if (!el) return;
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  const size = Math.max(el.offsetWidth, el.offsetHeight) * 2;
+  r.style.cssText = `width:${size}px;height:${size}px;top:50%;left:50%;margin-top:-${size/2}px;margin-left:-${size/2}px`;
+  el.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+}
+
+/* ══════════════════════════════════════
+   TOUCH RIPPLE on interactive elements
+══════════════════════════════════════ */
+function addTouchRipple(e) {
+  const el = e.currentTarget;
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  const rect = el.getBoundingClientRect();
+  const touch = e.touches ? e.touches[0] : e;
+  const x = touch.clientX - rect.left;
+  const y = touch.clientY - rect.top;
+  const size = Math.max(rect.width, rect.height) * 2;
+  r.style.cssText = `width:${size}px;height:${size}px;top:${y - size/2}px;left:${x - size/2}px`;
+  el.style.position = 'relative';
+  el.style.overflow = 'hidden';
+  el.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+}
+document.querySelectorAll('.post,.mvrow,.lb-row,.tier-btn,.mrs-option').forEach(el => {
+  el.addEventListener('touchstart', addTouchRipple, { passive: true });
+});
+
+/* ══════════════════════════════════════
+   MOBILE VENUE SCROLL — DOTS
+══════════════════════════════════════ */
+const venueScroll = document.getElementById('venueScroll');
+const dots = document.querySelectorAll('.scroll-dot');
+if (venueScroll && dots.length) {
+  venueScroll.addEventListener('scroll', () => {
+    const cards = venueScroll.querySelectorAll('.vcard-m');
+    const scrollLeft = venueScroll.scrollLeft;
+    const cardW = cards[0] ? cards[0].offsetWidth + 12 : 1;
+    const idx = Math.round(scrollLeft / cardW);
+    dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+  }, { passive: true });
+}
+
+/* ══════════════════════════════════════
+   MOBILE RESERVE SHEET
+══════════════════════════════════════ */
+function openReserveSheet(venueName, price) {
+  const sheet = document.getElementById('mobile-reserve-sheet');
+  if (!sheet) return;
+  document.getElementById('mrs-venue-name').textContent = venueName || 'Rezervasyon';
+  document.getElementById('mrs-venue-sub').textContent = venueName ? 'Masa türünü seç' : 'Mekân seçin ve masa türünü belirleyin';
+  sheet.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Animate sheet handle
+  const handle = sheet.querySelector('.mrs-handle');
+  if (handle) { handle.style.background = 'rgba(240,192,96,.3)'; setTimeout(()=>handle.style.background='',500); }
+}
+
+function closeReserveSheet() {
+  const sheet = document.getElementById('mobile-reserve-sheet');
+  if (sheet) { sheet.classList.remove('open'); document.body.style.overflow = ''; }
+}
+
+function selectOption(el) {
+  document.querySelectorAll('.mrs-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// Swipe down to close sheet
+let sheetStartY = 0;
+document.querySelector('.mrs-sheet')?.addEventListener('touchstart', e => {
+  sheetStartY = e.touches[0].clientY;
+}, { passive: true });
+document.querySelector('.mrs-sheet')?.addEventListener('touchend', e => {
+  const dy = e.changedTouches[0].clientY - sheetStartY;
+  if (dy > 80) closeReserveSheet();
+}, { passive: true });
+
+/* ══════════════════════════════════════
+   REVEAL ON SCROLL
+══════════════════════════════════════ */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: .08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ══════════════════════════════════════
+   PILL TOGGLE
+══════════════════════════════════════ */
+document.querySelectorAll('.hpill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.hpill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+
+/* ══════════════════════════════════════
+   LIKE TOGGLE
+══════════════════════════════════════ */
+function toggleLike(el, base) {
+  el.classList.toggle('liked');
+  el.textContent = '♡ ' + (el.classList.contains('liked') ? parseInt(base)+1 : parseInt(base));
+}
+
+/* ══════════════════════════════════════
+   SEARCH MODAL
+══════════════════════════════════════ */
+function openSearch() {
+  document.getElementById('search-modal').classList.add('open');
+  setTimeout(() => document.getElementById('sm-input').focus(), 250);
+}
+function closeSearch() {
+  document.getElementById('search-modal').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch(); closeReserveSheet(); } });
+
+/* ══════════════════════════════════════
+   MAP VENUE SELECT
+══════════════════════════════════════ */
+function selectVenue(idx) {
+  document.querySelectorAll('.mvrow').forEach((r,i) => r.classList.toggle('active', i === idx));
+}
+
+/* ══════════════════════════════════════
+   COUNTER ANIMATION
+══════════════════════════════════════ */
+function animCount(id, target, suffix, duration) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let start = null;
+  (function step(ts) {
+    if (!start) start = ts;
+    const p = Math.min((ts-start)/duration, 1);
+    const ease = 1 - Math.pow(1-p, 3);
+    el.innerHTML = Math.round(ease*target) + (suffix||'');
+    if (p < 1) requestAnimationFrame(step);
+  })(performance.now());
+}
+const statsObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    animCount('s1', 128, '', 1800);
+    animCount('s2', 84, '<span class="accent">K</span>', 2200);
+    animCount('s3', 40, '<span class="accent">+</span>', 1600);
+    statsObs.disconnect();
+  }
+}, { threshold: .3 });
+const statsEl = document.querySelector('.stats-strip');
+if (statsEl) statsObs.observe(statsEl);
+
+/* ══════════════════════════════════════
+   LIVE FEED INJECTION
+══════════════════════════════════════ */
+const newPosts = [
+  { avatar:'🦋', tier:'gold-tier', name:'Ayşe Koç', handle:'@ayse.k · Gold',
+    venue:'Orient Bar', vc:'', vbg:'', time:'Az önce',
+    text:"Orient Bar'ın yeni Boğaz menüsü inanılmaz. Gün batımını izlerken içilen kokteyl başka oluyor." },
+  { avatar:'🐬', tier:'cyan-tier', name:'Berk Şahin', handle:'@berk.s · ⬡',
+    venue:'Cellar Jazz', vc:'rgba(80,220,255,.3)', vbg:'var(--cyan-dim)', time:'2 dk',
+    text:'Cellar Jazz bu gece muhteşem. Canlı piyano performansı bitti gitsin.' }
+];
+let postIdx = 0;
+setInterval(() => {
+  const feed = document.getElementById('feed');
+  if (!feed) return;
+  const p = newPosts[postIdx++ % newPosts.length];
+  const lc = Math.floor(Math.random()*200+20);
+  const div = document.createElement('div');
+  div.className = 'post';
+  div.innerHTML = `
+    <div class="post-new-badge"></div>
+    <div class="post-header">
+      <div class="post-avatar ${p.tier}">${p.avatar}</div>
+      <div class="post-info"><div class="post-name">${p.name}</div><div class="post-handle">${p.handle}</div></div>
+      <div class="post-meta">
+        <div class="post-venue-tag" style="border-color:${p.vc||'var(--gold-rim)'};${p.vbg?'background:'+p.vbg+';color:var(--cyan)':''}">${p.venue}</div>
+        <div class="post-time">${p.time}</div>
+      </div>
+    </div>
+    <p class="post-text">${p.text}</p>
+    <div class="post-actions">
+      <div class="post-action" onclick="toggleLike(this,'${lc}')">♡ ${lc}</div>
+      <div class="post-action">◈ Kaydet</div>
+      <div class="post-action">⤴ Paylaş</div>
+      <div class="post-action" style="margin-left:auto;color:var(--gold)">+ Takip Et</div>
+    </div>`;
+  div.style.cssText = 'opacity:0;transform:translateY(-18px);transition:all .55s var(--ease)';
+  feed.insertBefore(div, feed.firstChild);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    div.style.opacity = '1'; div.style.transform = 'translateY(0)';
+  }));
+  if (feed.children.length > 5) feed.removeChild(feed.lastChild);
+}, 18000);
+
+/* ══════════════════════════════════════
+   PREVENT DOUBLE-TAP ZOOM on buttons
+══════════════════════════════════════ */
+document.querySelectorAll('button, .hpill, .bn-item, .post-action, .mvrow').forEach(el => {
+  el.addEventListener('touchend', e => e.preventDefault(), { passive: false });
+  el.addEventListener('click', () => {}); // keep click for actual navigation
+});
+</script>
+</body>
+</html>

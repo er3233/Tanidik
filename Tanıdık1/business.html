@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noir Lounge — TANIDIK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void:#020205; --abyss:#06060f; --obsidian:#0d0d1a;
+  --s0:#111122; --s1:#161628; --s2:#1e1e35; --s3:#252540;
+  --gold:#f0c060; --gold2:#e8ab40; --gold3:#d4922a; --gold4:#b87820;
+  --gold-glow:rgba(240,192,96,.18); --gold-rim:rgba(240,192,96,.32);
+  --gold-deep:rgba(240,192,96,.07); --gold-mid:rgba(240,192,96,.12);
+  --plat:#c8cdd6; --silver:#9ba3b2; --fog:#5a6070; --mist:#3a3d50;
+  --cyan:rgba(80,220,255,.9); --cyan-dim:rgba(80,220,255,.12);
+  --rose:rgba(255,90,130,.85); --rose-dim:rgba(255,90,130,.1);
+  --violet:rgba(160,80,255,.6); --violet-dim:rgba(160,80,255,.1);
+  --green:#4fffb0; --green-dim:rgba(79,255,176,.1);
+  --glass:rgba(255,255,255,.025); --glass-b:rgba(255,255,255,.08);
+  --glass-s:rgba(255,255,255,.13); --glass-m:rgba(255,255,255,.05);
+  --ease:cubic-bezier(.16,1,.3,1); --ease2:cubic-bezier(.22,1,.36,1);
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fu:'Syne',sans-serif; --fm:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{background:var(--void);color:var(--plat);font-family:var(--fu);overflow-x:hidden;cursor:none}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:.7}
+
+/* CURSOR */
+#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .2s var(--ease),height .2s var(--ease),opacity .2s;mix-blend-mode:difference}
+#cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1px solid rgba(240,192,96,.5);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .4s var(--ease),height .4s var(--ease),border-color .3s}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold3)}
+
+/* LIVE TOP BAR */
+#live-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:600;pointer-events:none}
+#live-bar-inner{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold),rgba(255,90,130,.9),var(--gold),var(--gold3));background-size:200%;animation:liveFlow 5s linear infinite}
+@keyframes liveFlow{0%{background-position:0%}100%{background-position:200%}}
+
+/* ═══════ NAVBAR ═══════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;transition:all .5s var(--ease);background:transparent;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(6,6,15,.92);border-bottom-color:var(--glass-b);backdrop-filter:blur(32px)}
+nav.scrolled::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-rim) 25%,var(--gold-rim) 75%,transparent)}
+.nav-logo{font-family:var(--fu);font-weight:800;font-size:1.4rem;letter-spacing:-.04em;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:pointer;filter:drop-shadow(0 0 18px rgba(240,192,96,.25));transition:filter .3s}
+.nav-logo:hover{filter:drop-shadow(0 0 32px rgba(240,192,96,.5))}
+.nav-back{font-family:var(--fm);font-size:10px;letter-spacing:.14em;color:var(--fog);cursor:pointer;display:flex;align-items:center;gap:8px;transition:color .2s;text-transform:uppercase}
+.nav-back:hover{color:var(--gold2)}
+.nav-back-arrow{font-size:12px}
+.nav-breadcrumb{font-family:var(--fm);font-size:10px;letter-spacing:.1em;color:var(--fog);display:flex;align-items:center;gap:8px}
+.nav-breadcrumb span{color:var(--silver)}
+.nav-breadcrumb .sep{color:var(--mist)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-icon{width:38px;height:38px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-b);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s var(--ease);font-size:15px;backdrop-filter:blur(8px)}
+.nav-icon:hover{border-color:var(--gold-rim);box-shadow:0 0 16px var(--gold-glow)}
+.nav-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold3));border:2px solid var(--gold-rim);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .25s var(--ease)}
+.nav-avatar:hover{box-shadow:0 0 24px var(--gold-glow);transform:scale(1.08)}
+.btn-nav-reserve{padding:10px 22px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--void);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:none;box-shadow:0 0 28px rgba(240,192,96,.28);transition:all .3s var(--ease);position:relative;overflow:hidden}
+.btn-nav-reserve::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 50%)}
+.btn-nav-reserve:hover{box-shadow:0 0 52px rgba(240,192,96,.55);transform:translateY(-2px)}
+
+/* ═══════ HERO ═══════ */
+#hero{position:relative;height:100vh;min-height:680px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+
+/* Cinematic background */
+.hero-bg{position:absolute;inset:0}
+.hero-bg-art{position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 60% 30%, rgba(160,80,255,.12) 0%, transparent 55%),
+  radial-gradient(ellipse 60% 80% at 20% 70%, rgba(80,220,255,.07) 0%, transparent 50%),
+  radial-gradient(ellipse 50% 50% at 80% 80%, rgba(240,192,96,.08) 0%, transparent 50%),
+  linear-gradient(180deg, rgba(2,2,5,0) 0%, rgba(2,2,5,.3) 40%, rgba(2,2,5,.75) 70%, rgba(2,2,5,.98) 100%)}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(240,192,96,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(240,192,96,.04) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 80%)}
+.hero-bg-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 100% 100% at 50% 50%,transparent 40%, rgba(2,2,5,.6) 100%)}
+
+/* Animated light beams */
+.hero-beams{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.beam{position:absolute;top:0;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(240,192,96,.08) 30%,rgba(240,192,96,.12) 60%,transparent);animation:beamSway ease-in-out infinite}
+@keyframes beamSway{0%,100%{transform:scaleX(1) translateX(0);opacity:.6}50%{transform:scaleX(2) translateX(10px);opacity:1}}
+
+/* Hero content */
+.hero-content{position:relative;z-index:5;padding:0 60px 70px}
+.hero-status-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;opacity:0;animation:fadeUp .6s var(--ease) .4s forwards}
+.hero-status-pill{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:100px;font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(12px)}
+.pill-open{background:rgba(79,255,176,.1);border:1px solid rgba(79,255,176,.25);color:var(--green)}
+.pill-live{background:rgba(255,90,130,.1);border:1px solid rgba(255,90,130,.25);color:var(--rose)}
+.pill-vip{background:var(--gold-mid);border:1px solid var(--gold-rim);color:var(--gold)}
+.status-dot{width:5px;height:5px;border-radius:50%;animation:blink 2s ease-in-out infinite}
+.dot-green{background:var(--green);box-shadow:0 0 8px var(--green)}
+.dot-rose{background:var(--rose);box-shadow:0 0 8px var(--rose)}
+.dot-gold{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+.hero-eyebrow{font-family:var(--fm);font-size:10px;letter-spacing:.28em;color:var(--gold2);margin-bottom:16px;opacity:0;animation:fadeUp .5s var(--ease) .6s forwards}
+.hero-title{font-family:var(--fd);font-weight:300;font-size:clamp(4rem,9vw,9rem);line-height:.92;letter-spacing:-.02em;color:#fff;margin-bottom:12px;opacity:0;animation:fadeUp .8s var(--ease) .8s forwards;filter:drop-shadow(0 4px 40px rgba(0,0,0,.8))}
+.hero-title em{font-style:italic;background:linear-gradient(135deg,#ffe08a,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-subtitle{font-family:var(--fd);font-style:italic;font-size:clamp(1rem,2.2vw,1.5rem);font-weight:300;color:var(--silver);margin-bottom:32px;opacity:0;animation:fadeUp .6s var(--ease) 1.1s forwards;letter-spacing:.02em}
+
+.hero-meta-row{display:flex;align-items:center;gap:24px;margin-bottom:36px;opacity:0;animation:fadeUp .6s var(--ease) 1.3s forwards;flex-wrap:wrap}
+.hero-meta-item{font-family:var(--fm);font-size:10px;letter-spacing:.12em;color:var(--fog);display:flex;align-items:center;gap:7px}
+.hero-meta-item strong{color:var(--plat);font-weight:400}
+.meta-sep{width:3px;height:3px;border-radius:50%;background:var(--mist)}
+
+.hero-rating{display:flex;align-items:center;gap:6px}
+.hero-stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+.hero-rating-num{font-family:var(--fd);font-size:1.6rem;font-weight:300;color:var(--gold);line-height:1}
+.hero-rating-count{font-family:var(--fm);font-size:9px;color:var(--fog)}
+
+.hero-cta-row{display:flex;gap:12px;align-items:center;opacity:0;animation:fadeUp .6s var(--ease) 1.6s forwards;flex-wrap:wrap}
+.btn-hero-primary{padding:15px 36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--void);font-family:var(--fu);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:none;cursor:pointer;box-shadow:0 0 40px rgba(240,192,96,.35);transition:all .35s var(--ease);position:relative;overflow:hidden}
+.btn-hero-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 50%)}
+.btn-hero-primary:hover{box-shadow:0 0 70px rgba(240,192,96,.6);transform:translateY(-2px) scale(1.02)}
+.btn-hero-secondary{padding:15px 28px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--gold-rim);color:var(--gold);font-family:var(--fu);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:all .3s var(--ease);backdrop-filter:blur(12px)}
+.btn-hero-secondary:hover{background:var(--gold-deep);box-shadow:0 0 32px var(--gold-glow)}
+.btn-hero-ghost{padding:15px 24px;border-radius:10px;background:transparent;border:1px solid var(--glass-b);color:var(--silver);font-family:var(--fu);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:all .3s var(--ease);backdrop-filter:blur(8px)}
+.btn-hero-ghost:hover{border-color:var(--glass-s);color:var(--plat)}
+
+/* Floating live stats */
+.hero-float-stats{position:absolute;right:60px;bottom:180px;z-index:5;display:flex;flex-direction:column;gap:10px;opacity:0;animation:fadeInRight .7s var(--ease) 2s forwards}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.fstat{background:rgba(6,6,20,.75);border:1px solid var(--glass-b);backdrop-filter:blur(20px);border-radius:14px;padding:14px 18px;min-width:160px;position:relative;overflow:hidden;transition:border-color .3s}
+.fstat::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--glass-s) 50%,transparent)}
+.fstat:hover{border-color:var(--gold-rim)}
+.fstat-label{font-family:var(--fm);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog);margin-bottom:6px}
+.fstat-val{font-family:var(--fd);font-size:1.8rem;font-weight:300;color:#fff;line-height:1}
+.fstat-val .accent{color:var(--gold)}
+.fstat-sub{font-family:var(--fm);font-size:8px;color:var(--fog);margin-top:4px}
+.fstat-bar{height:2px;background:var(--glass-b);border-radius:1px;margin-top:8px;overflow:hidden}
+.fstat-fill{height:100%;border-radius:1px;background:linear-gradient(90deg,var(--gold3),var(--gold))}
+
+/* Scroll indicator */
+.hero-scroll{position:absolute;bottom:28px;left:60px;z-index:5;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .5s var(--ease) 2.2s forwards}
+.hero-scroll-line{width:48px;height:1px;background:linear-gradient(90deg,var(--gold2),transparent);animation:scrollLinePulse 2.5s ease-in-out infinite}
+@keyframes scrollLinePulse{0%,100%{opacity:.4;width:48px}50%{opacity:1;width:64px}}
+.hero-scroll-text{font-family:var(--fm);font-size:8px;letter-spacing:.22em;color:var(--fog);text-transform:uppercase}
+
+/* ═══════ SHARED ═══════ */
+.container{max-width:1280px;margin:0 auto;padding:0 60px}
+section{padding:90px 0;position:relative}
+.sec-label{font-family:var(--fm);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-label::after{content:'';height:1px;width:60px;background:linear-gradient(90deg,var(--gold-rim),transparent)}
+.sec-title{font-family:var(--fd);font-size:clamp(2.2rem,4vw,3.8rem);font-weight:300;line-height:1.05;color:#fff;margin-bottom:12px}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-sub{font-size:14px;color:var(--silver);line-height:1.85;max-width:500px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
+.sec-action{font-family:var(--fm);font-size:11px;letter-spacing:.1em;color:var(--gold2);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .25s var(--ease);padding:8px 16px;border-radius:8px;border:1px solid transparent}
+.sec-action:hover{border-color:var(--gold-rim);background:var(--gold-deep);gap:12px}
+.gold-div{height:1px;background:linear-gradient(90deg,transparent,var(--gold-rim) 30%,var(--gold-rim) 70%,transparent)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══════ QUICK INFO STRIP ═══════ */
+#infostrip{background:var(--s0);border-bottom:1px solid var(--glass-b);border-top:1px solid var(--glass-b)}
+.infostrip-inner{display:flex;align-items:stretch;height:72px;overflow-x:auto}
+.infostrip-inner::-webkit-scrollbar{height:0}
+.info-cell{display:flex;align-items:center;gap:12px;padding:0 32px;border-right:1px solid var(--glass-b);flex-shrink:0;transition:background .2s;cursor:default}
+.info-cell:last-child{border-right:none}
+.info-cell:hover{background:var(--glass)}
+.info-cell-icon{font-size:18px;width:36px;height:36px;border-radius:10px;background:var(--glass);border:1px solid var(--glass-b);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-cell-label{font-family:var(--fm);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin-bottom:3px}
+.info-cell-val{font-size:13px;font-weight:600;color:var(--plat)}
+.info-cell-val.gold{color:var(--gold)}
+.info-cell-val.green{color:var(--green)}
+
+/* ═══════ ATMOSPHERE ═══════ */
+#atmosphere{background:linear-gradient(180deg,var(--void) 0%,var(--abyss) 100%)}
+.atm-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+.atm-main{display:flex;flex-direction:column;gap:20px}
+
+/* Live atmosphere card */
+.live-atm-card{background:rgba(255,255,255,.025);border:1px solid var(--glass-b);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.live-atm-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--glass-s) 50%,transparent)}
+.live-atm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.live-atm-title{font-family:var(--fd);font-size:1.6rem;font-weight:300;color:#fff}
+.live-badge{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:100px;background:var(--rose-dim);border:1px solid rgba(255,90,130,.25);font-family:var(--fm);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+
+.atm-meters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.atm-meter{background:var(--glass);border:1px solid var(--glass-b);border-radius:14px;padding:16px}
+.atm-meter-label{font-family:var(--fm);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin-bottom:10px;display:flex;justify-content:space-between}
+.atm-meter-label span{color:var(--plat);font-weight:400}
+.atm-bar-track{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.atm-bar-fill{height:100%;border-radius:3px;transition:width 1.5s var(--ease)}
+.fill-gold{background:linear-gradient(90deg,var(--gold3),var(--gold))}
+.fill-cyan{background:linear-gradient(90deg,rgba(40,180,220,.8),var(--cyan))}
+.fill-rose{background:linear-gradient(90deg,rgba(220,60,100,.8),var(--rose))}
+.fill-violet{background:linear-gradient(90deg,rgba(120,60,200,.8),var(--violet))}
+
+.checkin-row{display:flex;align-items:center;justify-content:space-between}
+.checkin-avatars{display:flex;margin-right:8px}
+.checkin-av{width:30px;height:30px;border-radius:50%;border:2px solid var(--s0);display:flex;align-items:center;justify-content:center;font-size:13px;margin-left:-8px}
+.checkin-av:first-child{margin-left:0}
+.checkin-text{font-family:var(--fm);font-size:10px;color:var(--fog);flex:1;padding-left:6px}
+.checkin-text strong{color:var(--plat)}
+.btn-checkin{padding:9px 18px;border-radius:8px;background:var(--gold-deep);border:1px solid var(--gold-rim);color:var(--gold);font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:all .25s var(--ease)}
+.btn-checkin:hover{background:var(--gold-mid);box-shadow:0 0 20px var(--gold-glow)}
+
+/* Capacity ring */
+.capacity-card{background:rgba(255,255,255,.025);border:1px solid var(--glass-b);border-radius:22px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.capacity-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--glass-s) 50%,transparent)}
+.cap-ring-wrap{position:relative;width:140px;height:140px;margin:0 auto 20px}
+.cap-ring-svg{transform:rotate(-90deg)}
+.cap-track{fill:none;stroke:rgba(255,255,255,.06);stroke-width:8}
+.cap-fill{fill:none;stroke-width:8;stroke-linecap:round;stroke:url(#ringGrad);transition:stroke-dashoffset 1.5s var(--ease)}
+.cap-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cap-pct{font-family:var(--fd);font-size:2.4rem;font-weight:300;color:#fff;line-height:1}
+.cap-pct .accent{color:var(--gold)}
+.cap-label{font-family:var(--fm);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin-top:2px}
+.cap-title{font-family:var(--fd);font-size:1.2rem;font-weight:300;color:#fff;margin-bottom:6px}
+.cap-sub{font-family:var(--fm);font-size:9px;color:var(--fog);letter-spacing:.1em;margin-bottom:16px}
+.cap-status-list{display:flex;flex-direction:column;gap:8px;text-align:left}
+.cap-status-item{display:flex;align-items:center;justify-content:space-between;font-family:var(--fm);font-size:9px}
+.cap-status-label{color:var(--fog);letter-spacing:.08em}
+.cap-status-val{color:var(--plat)}
+.cap-status-val.avail{color:var(--green)}
+.cap-status-val.limited{color:var(--gold)}
+.cap-status-val.full{color:var(--rose)}
+
+/* ═══════ GALLERY ═══════ */
+#gallery{background:var(--abyss)}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px}
+.gitem{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;transition:transform .4s var(--ease);background:var(--s1)}
+.gitem::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(2,2,5,.7) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.gitem:hover{transform:scale(.98)}
+.gitem:hover::after{opacity:1}
+.gitem.span-row{grid-row:1/-1}
+.gitem.span-col{grid-column:span 2}
+.gitem-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.gitem-label{position:absolute;bottom:12px;left:14px;opacity:0;transform:translateY(6px);transition:all .3s var(--ease);z-index:2}
+.gitem:hover .gitem-label{opacity:1;transform:translateY(0)}
+.gitem-label-text{font-family:var(--fm);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+
+.gallery-expand{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,.5);border:1px solid var(--glass-b);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--silver);opacity:0;transition:opacity .3s;cursor:pointer}
+.gitem:hover .gallery-expand{opacity:1}
+
+/* ═══════ EVENTS ═══════ */
+#events{background:var(--void)}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.event-card{background:rgba(255,255,255,.025);border:1px solid var(--glass-b);border-radius:20px;overflow:hidden;transition:all .38s var(--ease);cursor:pointer;position:relative}
+.event-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--glass-s) 50%,transparent)}
+.event-card:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.6);border-color:rgba(240,192,96,.18)}
+.event-card.featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}
+.event-art{height:180px;position:relative;overflow:hidden}
+.event-card.featured .event-art{height:100%;border-radius:0;min-height:240px}
+.event-art-bg{position:absolute;inset:0}
+.event-art-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(2,2,5,.95) 0%,transparent 60%)}
+.event-date-badge{position:absolute;top:14px;left:14px;background:rgba(6,6,20,.8);border:1px solid var(--gold-rim);backdrop-filter:blur(12px);border-radius:10px;padding:8px 12px;text-align:center;min-width:52px}
+.event-date-day{font-family:var(--fd);font-size:1.6rem;font-weight:300;color:var(--gold);line-height:1}
+.event-date-month{font-family:var(--fm);font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog);margin-top:2px}
+.event-tag{position:absolute;top:14px;right:14px;font-family:var(--fm);font-size:7px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:100px}
+.tag-vip{background:var(--gold-mid);border:1px solid var(--gold-rim);color:var(--gold)}
+.tag-live{background:var(--rose-dim);border:1px solid rgba(255,90,130,.3);color:var(--rose)}
+.tag-new{background:var(--green-dim);border:1px solid rgba(79,255,176,.25);color:var(--green)}
+.tag-sold{background:rgba(90,90,90,.2);border:1px solid rgba(255,255,255,.1);color:var(--fog)}
+.event-body{padding:20px}
+.event-card.featured .event-body{padding:28px;display:flex;flex-direction:column;justify-content:center}
+.event-type{font-family:var(--fm);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.event-name{font-family:var(--fd);font-size:1.5rem;font-weight:300;color:#fff;line-height:1.1;margin-bottom:6px}
+.event-card.featured .event-name{font-size:2.2rem}
+.event-artist{font-family:var(--fd);font-style:italic;font-size:1rem;color:var(--silver);margin-bottom:14px}
+.event-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.event-meta-item{font-family:var(--fm);font-size:9px;color:var(--fog);display:flex;align-items:center;gap:5px;letter-spacing:.08em}
+.event-meta-item strong{color:var(--plat);font-weight:400}
+.event-footer{display:flex;justify-content:space-between;align-items:center}
+.event-price{font-family:var(--fd);font-weight:300;color:var(--gold)}
+.event-card.featured .event-price{font-size:1.6rem}
+.event-card:not(.featured) .event-price{font-size:1.3rem}
+.event-price small{font-family:var(--fm);font-size:9px;color:var(--fog)}
+.event-spots{font-family:var(--fm);font-size:8px;color:var(--fog);margin-top:2px}
+.btn-event{padding:9px 18px;border-radius:8px;font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;border:none;transition:all .28s var(--ease)}
+.btn-event-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--void);box-shadow:0 0 20px rgba(240,192,96,.25)}
+.btn-event-gold:hover{box-shadow:0 0 40px rgba(240,192,96,.5);transform:translateY(-1px)}
+.btn-event-outline{background:transparent;border:1px solid var(--gold-rim);color:var(--gold)}
+.btn-event-outline:hover{background:var(--gold-deep)}
+.btn-event-disabled{background:var(--glass);border:1px solid var(--glass-b);color:var(--fog);cursor:not-allowed}
+
+/* ═══════ VIP RESERVATION ═══════ */
+#reservation{background:linear-gradient(180deg,var(--abyss) 0%,#04040e 50%,var(--abyss) 100%);position:relative;overflow:hidden}
+#reservation::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(240,192,96,.05),transparent 65%);pointer-events:none}
+.reserve-layout{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--gold-rim);border-radius:28px;overflow:hidden;box-shadow:0 0 80px rgba(240,192,96,.07)}
+.reserve-left{padding:56px;background:linear-gradient(135deg,rgba(240,192,96,.05),transparent);position:relative;overflow:hidden}
+.reserve-left::before{content:'';position:absolute;top:0;left:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--gold-rim) 30%,var(--gold-rim) 70%,transparent)}
+.reserve-left-deco{position:absolute;top:-40px;right:-40px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(240,192,96,.08);pointer-events:none}
+.reserve-left-deco::before{content:'';position:absolute;top:30px;left:30px;right:30px;bottom:30px;border-radius:50%;border:1px solid rgba(240,192,96,.05)}
+.reserve-label{font-family:var(--fm);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.reserve-label::after{content:'';height:1px;width:40px;background:linear-gradient(90deg,var(--gold-rim),transparent)}
+.reserve-title{font-family:var(--fd);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;color:#fff;line-height:1.05;margin-bottom:16px}
+.reserve-title em{font-style:italic;color:var(--gold)}
+.reserve-sub{font-size:13px;color:var(--silver);line-height:1.8;margin-bottom:36px}
+.reserve-perks{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.perk{display:flex;align-items:flex-start;gap:14px}
+.perk-icon{width:36px;height:36px;border-radius:10px;background:var(--gold-deep);border:1px solid var(--gold-rim);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.perk-text-title{font-size:13px;font-weight:700;color:var(--plat);margin-bottom:2px}
+.perk-text-sub{font-family:var(--fm);font-size:9px;color:var(--fog);letter-spacing:.08em}
+.reserve-note{font-family:var(--fm);font-size:9px;color:var(--fog);letter-spacing:.1em;display:flex;align-items:center;gap:8px;border-top:1px solid var(--glass-b);padding-top:20px}
+
+.reserve-right{padding:48px;background:var(--glass)}
+.rform-title{font-family:var(--fd);font-size:1.6rem;font-weight:300;color:#fff;margin-bottom:6px}
+.rform-sub{font-family:var(--fm);font-size:9px;letter-spacing:.12em;color:var(--fog);margin-bottom:32px;text-transform:uppercase}
+.rfield{margin-bottom:18px}
+.rlabel{font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.rlabel span{color:var(--gold2)}
+.rinput{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--glass-b);border-radius:10px;padding:13px 16px;font-family:var(--fu);font-size:13px;color:var(--plat);outline:none;transition:all .25s var(--ease)}
+.rinput:focus{border-color:var(--gold-rim);box-shadow:0 0 0 3px rgba(240,192,96,.07);background:rgba(255,255,255,.04)}
+.rinput::placeholder{color:var(--fog)}
+.rrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rselect-group{display:flex;gap:8px}
+.rselect-btn{flex:1;padding:12px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--glass-b);color:var(--fog);font-family:var(--fu);font-size:11px;font-weight:600;cursor:pointer;transition:all .22s var(--ease);text-align:center;letter-spacing:.04em}
+.rselect-btn:hover{border-color:var(--gold-rim);color:var(--gold);background:var(--gold-deep)}
+.rselect-btn.active{border-color:var(--gold-rim);color:var(--gold);background:var(--gold-deep);box-shadow:0 0 14px rgba(240,192,96,.12)}
+.rtier-group{display:flex;flex-direction:column;gap:8px}
+.rtier-btn{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--glass-b);cursor:pointer;transition:all .22s var(--ease)}
+.rtier-btn:hover{border-color:var(--gold-rim);background:var(--gold-deep)}
+.rtier-btn.active{border-color:var(--gold-rim);background:var(--gold-deep);box-shadow:0 0 16px rgba(240,192,96,.1)}
+.rtier-left{display:flex;align-items:center;gap:10px}
+.rtier-icon{font-size:16px}
+.rtier-name{font-size:13px;font-weight:700;color:var(--plat)}
+.rtier-desc{font-family:var(--fm);font-size:8px;color:var(--fog);margin-top:1px;letter-spacing:.07em}
+.rtier-price{font-family:var(--fd);font-size:1.2rem;font-weight:300;color:var(--gold)}
+.btn-submit{width:100%;padding:16px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--void);font-family:var(--fu);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:none;cursor:pointer;box-shadow:0 0 36px rgba(240,192,96,.3);transition:all .35s var(--ease);position:relative;overflow:hidden;margin-top:8px}
+.btn-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.25),transparent 50%)}
+.btn-submit:hover{box-shadow:0 0 64px rgba(240,192,96,.55);transform:translateY(-2px)}
+.rform-note{font-family:var(--fm);font-size:9px;color:var(--fog);text-align:center;margin-top:14px;letter-spacing:.08em}
+
+/* ═══════ MENU PREVIEW ═══════ */
+#menu{background:var(--abyss)}
+.menu-tabs{display:flex;gap:4px;margin-bottom:36px;background:var(--glass);border:1px solid var(--glass-b);border-radius:12px;padding:4px;width:fit-content}
+.mtab{padding:9px 22px;border-radius:9px;font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .22s var(--ease);color:var(--fog)}
+.mtab.active{background:var(--gold-deep);border:1px solid var(--gold-rim);color:var(--gold)}
+.mtab:hover:not(.active){color:var(--silver)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.menu-item{background:rgba(255,255,255,.025);border:1px solid var(--glass-b);border-radius:16px;padding:22px;transition:all .3s var(--ease);cursor:pointer;position:relative;overflow:hidden}
+.menu-item::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--glass-s) 50%,transparent)}
+.menu-item:hover{border-color:rgba(240,192,96,.2);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.menu-item-badge{font-family:var(--fm);font-size:7px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:100px;margin-bottom:12px;display:inline-block}
+.badge-signature{background:var(--gold-mid);border:1px solid var(--gold-rim);color:var(--gold)}
+.badge-new{background:var(--green-dim);border:1px solid rgba(79,255,176,.25);color:var(--green)}
+.badge-popular{background:var(--rose-dim);border:1px solid rgba(255,90,130,.25);color:var(--rose)}
+.menu-item-name{font-family:var(--fd);font-size:1.3rem;font-weight:300;color:#fff;margin-bottom:4px;line-height:1.1}
+.menu-item-desc{font-family:var(--fm);font-size:9px;color:var(--fog);line-height:1.6;letter-spacing:.06em;margin-bottom:14px}
+.menu-item-footer{display:flex;justify-content:space-between;align-items:center}
+.menu-item-price{font-family:var(--fd);font-size:1.4rem;font-weight:300;color:var(--gold)}
+.menu-item-abv{font-family:var(--fm);font-size:8px;color:var(--fog);letter-spacing:.1em}
+
+/* ═══════ REVIEWS ═══════ */
+#reviews{background:var(--void)}
+.reviews-layout{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+.review-summary{background:rgba(255,255,255,.025);border:1px solid var(--glass-b);border-radius:22px;padding:32px;text-align:center;position:sticky;top:90px}
+.rs-score{font-family:var(--fd);font-size:5rem;font-weight:300;color:#fff;line-height:1;margin-bottom:6px}
+.rs-score .decimal{font-size:3rem;color:var(--gold)}
+.rs-stars{color:var(--gold);font-size:18px;letter-spacing:3px;margin-bottom:8px}
+.rs-count{font-family:var(--fm);font-size:9px;color:var(--fog);letter-spacing:.1em;margin-bottom:24px}
+.rs-bars{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;text-align:left}
+.rs-bar-row{display:flex;align-items:center;gap:8px}
+.rs-bar-label{font-family:var(--fm);font-size:9px;color:var(--fog);width:12px;text-align:right;flex-shrink:0}
+.rs-bar-track{flex:1;height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.rs-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold3),var(--gold))}
+.rs-bar-pct{font-family:var(--fm);font-size:9px;color:var(--fog);width:28px;text-align:right;flex-shrink:0}
+.btn-write-review{width:100%;padding:12px;border-radius:10px;background:transparent;border:1px solid var(--gold-rim);color:var(--gold);font-family:var(--fu);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:all .28s var(--ease)}
+.btn-write-review:hover{background:var(--gold-deep);box-shadow:0 0 24px var(--gold-glow)}
+
+.review-list{display:flex;flex-direction:column;gap:14px}
+.review-card{background:rgba(255,255,255,.025);border:1px solid var(--glass-b);border-radius:18px;padding:24px;transition:all .3s var(--ease);position:relative;overflow:hidden}
+.review-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--glass-s) 50%,transparent)}
+.review-card:hover{border-color:rgba(240,192,96,.15);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.review-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;border:2px solid transparent}
+.rav-gold{border-color:var(--gold-rim);background:linear-gradient(135deg,var(--gold3),var(--gold4))}
+.rav-cyan{border-color:rgba(80,220,255,.3);background:linear-gradient(135deg,rgba(80,220,255,.4),rgba(0,140,200,.5))}
+.rav-violet{border-color:rgba(160,80,255,.3);background:linear-gradient(135deg,rgba(160,80,255,.4),rgba(80,20,200,.5))}
+.review-info{flex:1}
+.review-name{font-size:14px;font-weight:700;color:#fff}
+.review-handle{font-family:var(--fm);font-size:9px;color:var(--fog);margin-top:2px}
+.review-right{text-align:right}
+.review-stars{color:var(--gold);font-size:12px;letter-spacing:1px}
+.review-date{font-family:var(--fm);font-size:9px;color:var(--fog);margin-top:2px}
+.review-tier-badge{font-family:var(--fm);font-size:7px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:100px;background:var(--gold-mid);border:1px solid var(--gold-rim);color:var(--gold);margin-top:4px;display:inline-block}
+.review-text{font-size:13px;color:var(--silver);line-height:1.75;margin-bottom:14px}
+.review-venue-tag{font-family:var(--fm);font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:100px;background:var(--gold-deep);border:1px solid var(--gold-rim);color:var(--gold2);display:inline-block}
+.review-actions{display:flex;gap:14px;margin-top:10px}
+.review-action{font-family:var(--fm);font-size:10px;color:var(--fog);cursor:pointer;display:flex;align-items:center;gap:5px;transition:color .2s}
+.review-action:hover{color:var(--gold)}
+
+/* ═══════ FOOTER ═══════ */
+.venue-footer{background:var(--abyss);border-top:1px solid var(--glass-b);position:relative}
+.venue-footer::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-rim) 25%,var(--gold-rim) 75%,transparent)}
+.vf-inner{padding:40px 60px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+
+.vf-venue{font-family:var(--fd);font-size:1.8rem;font-weight:300;color:#fff;margin-bottom:6px}
+.vf-venue em{font-style:italic;color:var(--gold)}
+.vf-meta{font-family:var(--fm);font-size:9px;color:var(--fog);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vf-sep{color:var(--mist)}
+.vf-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vf-social{width:38px;height:38px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-b);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all .25s var(--ease)}
+.vf-social:hover{border-color:var(--gold-rim);box-shadow:0 0 14px var(--gold-glow)}
+.vf-bottom{padding:16px 60px;border-top:1px solid var(--glass-b);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.vf-copy{font-family:var(--fm);font-size:10px;color:var(--fog);letter-spacing:.1em}
+.vf-tanidik{font-family:var(--fu);font-weight:800;font-size:.9rem;letter-spacing:-.02em;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:rgba(11,11,22,.96);border:1px solid var(--gold-rim);border-radius:14px;padding:14px 18px;font-family:var(--fu);font-size:13px;color:var(--plat);display:flex;align-items:center;gap:10px;backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.6);animation:toastIn .4s var(--ease) forwards;max-width:290px}
+.toast.out{animation:toastOut .4s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(20px)}}
+
+/* MOBILE */
+@media(max-width:1024px){
+  .hero-float-stats{display:none}
+  .atm-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gitem.span-row{grid-row:auto}
+  .gitem.span-col{grid-column:auto}
+  .events-grid{grid-template-columns:1fr}
+  .event-card.featured{grid-column:auto;display:block}
+  .event-card.featured .event-art{min-height:180px}
+  .reserve-layout{grid-template-columns:1fr;border-radius:20px}
+  .reserve-left::before{display:none}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .reviews-layout{grid-template-columns:1fr}
+  .review-summary{position:static}
+  .container{padding:0 28px}
+  nav{padding:0 24px}
+  .hero-content{padding:0 28px 60px}
+  .footer-top{grid-template-columns:1fr}
+  .vf-inner{grid-template-columns:1fr;gap:20px}
+  .vf-bottom{padding:16px 28px}
+  .vf-inner{padding:32px 28px}
+}
+@media(max-width:680px){
+  .hero-title{font-size:clamp(3rem,12vw,5rem)}
+  .infostrip-inner{gap:0}
+  .atm-meters{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .menu-grid{grid-template-columns:1fr}
+  .rrow{grid-template-columns:1fr}
+  .rselect-group{flex-wrap:wrap}
+  .hero-cta-row{flex-direction:column;align-items:flex-start}
+  .events-grid{grid-template-columns:1fr}
+  .menu-tabs{overflow-x:auto;width:100%}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="live-bar"><div id="live-bar-inner"></div></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div style="display:flex;align-items:center;gap:20px">
+    <div class="nav-logo" onclick="showToast('✦','TANIDIK Ana Sayfaya dönülüyor...')">TANIDIK</div>
+    <div class="nav-breadcrumb">
+      <span class="sep">·</span>
+      <span>Karaköy</span>
+      <span class="sep">›</span>
+      <span>Noir Lounge</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icon" title="Favori Ekle" onclick="toggleFav(this)">♡</div>
+    <div class="nav-icon" title="Paylaş" onclick="showToast('⤴','Link kopyalandı!')">⤴</div>
+    <div class="nav-avatar" onclick="showToast('🦁','Kerem Yılmaz · Platinum')">🦁</div>
+    <button class="btn-nav-reserve" onclick="scrollTo('#reservation')">Rezervasyon Yap</button>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <!-- Cinematic dark background with artistic SVG -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hg1" cx="65%" cy="30%" r="50%">
+          <stop offset="0%" stop-color="rgba(160,80,255,.18)"/>
+          <stop offset="100%" stop-color="rgba(2,2,5,0)"/>
+        </radialGradient>
+        <radialGradient id="hg2" cx="20%" cy="70%" r="40%">
+          <stop offset="0%" stop-color="rgba(80,220,255,.1)"/>
+          <stop offset="100%" stop-color="rgba(2,2,5,0)"/>
+        </radialGradient>
+        <radialGradient id="hg3" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stop-color="rgba(240,192,96,.06)"/>
+          <stop offset="100%" stop-color="rgba(2,2,5,0)"/>
+        </radialGradient>
+        <filter id="blur1"><feGaussianBlur stdDeviation="40"/></filter>
+      </defs>
+      <rect width="1440" height="900" fill="#030308"/>
+      <!-- Architectural interior illustration -->
+      <g opacity=".55">
+        <!-- Bar counter lines -->
+        <rect x="0" y="640" width="1440" height="260" fill="rgba(6,4,18,.95)"/>
+        <rect x="0" y="620" width="1440" height="25" rx="2" fill="rgba(240,192,96,.06)"/>
+        <!-- Back bar shelves -->
+        <rect x="160" y="200" width="1120" height="8" rx="2" fill="rgba(240,192,96,.12)"/>
+        <rect x="200" y="310" width="1040" height="6" rx="2" fill="rgba(240,192,96,.09)"/>
+        <rect x="240" y="410" width="960" height="5" rx="2" fill="rgba(240,192,96,.07)"/>
+        <!-- Bottles on shelf -->
+        <g opacity=".7">
+          <rect x="220" y="155" width="12" height="48" rx="6" fill="rgba(240,192,96,.3)"/>
+          <rect x="245" y="165" width="10" height="38" rx="5" fill="rgba(80,220,255,.2)"/>
+          <rect x="268" y="158" width="14" height="45" rx="7" fill="rgba(240,192,96,.25)"/>
+          <rect x="298" y="170" width="9" height="33" rx="4" fill="rgba(160,80,255,.2)"/>
+          <rect x="320" y="160" width="12" height="43" rx="6" fill="rgba(240,192,96,.2)"/>
+          <rect x="345" y="163" width="11" height="40" rx="5" fill="rgba(80,220,255,.15)"/>
+          <rect x="370" y="155" width="13" height="48" rx="6" fill="rgba(240,192,96,.3)"/>
+          <rect x="398" y="168" width="10" height="35" rx="5" fill="rgba(255,90,130,.15)"/>
+          <rect x="420" y="157" width="14" height="46" rx="7" fill="rgba(240,192,96,.22)"/>
+          <rect x="780" y="155" width="12" height="48" rx="6" fill="rgba(240,192,96,.3)"/>
+          <rect x="805" y="168" width="10" height="35" rx="5" fill="rgba(80,220,255,.2)"/>
+          <rect x="830" y="160" width="13" height="43" rx="6" fill="rgba(160,80,255,.18)"/>
+          <rect x="858" y="155" width="11" height="48" rx="6" fill="rgba(240,192,96,.25)"/>
+          <rect x="882" y="165" width="14" height="38" rx="7" fill="rgba(255,90,130,.12)"/>
+          <rect x="910" y="158" width="10" height="45" rx="5" fill="rgba(240,192,96,.2)"/>
+          <rect x="934" y="163" width="12" height="40" rx="6" fill="rgba(80,220,255,.15)"/>
+        </g>
+        <!-- Pendant lights -->
+        <g>
+          <line x1="300" y1="0" x2="300" y2="120" stroke="rgba(240,192,96,.15)" stroke-width="1"/>
+          <circle cx="300" cy="128" r="18" fill="rgba(240,192,96,.08)" stroke="rgba(240,192,96,.2)" stroke-width=".8"/>
+          <circle cx="300" cy="128" r="10" fill="rgba(240,192,96,.2)"/>
+          <circle cx="300" cy="128" r="4" fill="rgba(255,240,180,.9)"/>
+          <ellipse cx="300" cy="200" rx="80" ry="40" fill="url(#lampGlow1)" opacity=".5"/>
+
+          <line x1="580" y1="0" x2="580" y2="100" stroke="rgba(240,192,96,.15)" stroke-width="1"/>
+          <circle cx="580" cy="108" r="18" fill="rgba(240,192,96,.08)" stroke="rgba(240,192,96,.2)" stroke-width=".8"/>
+          <circle cx="580" cy="108" r="10" fill="rgba(240,192,96,.2)"/>
+          <circle cx="580" cy="108" r="4" fill="rgba(255,240,180,.9)"/>
+
+          <line x1="860" y1="0" x2="860" y2="115" stroke="rgba(240,192,96,.15)" stroke-width="1"/>
+          <circle cx="860" cy="123" r="18" fill="rgba(240,192,96,.08)" stroke="rgba(240,192,96,.2)" stroke-width=".8"/>
+          <circle cx="860" cy="123" r="10" fill="rgba(240,192,96,.2)"/>
+          <circle cx="860" cy="123" r="4" fill="rgba(255,240,180,.9)"/>
+
+          <line x1="1140" y1="0" x2="1140" y2="105" stroke="rgba(240,192,96,.15)" stroke-width="1"/>
+          <circle cx="1140" cy="113" r="18" fill="rgba(240,192,96,.08)" stroke="rgba(240,192,96,.2)" stroke-width=".8"/>
+          <circle cx="1140" cy="113" r="10" fill="rgba(240,192,96,.2)"/>
+          <circle cx="1140" cy="113" r="4" fill="rgba(255,240,180,.9)"/>
+        </g>
+        <!-- Table silhouettes -->
+        <ellipse cx="350" cy="590" rx="90" ry="20" fill="rgba(240,192,96,.04)" stroke="rgba(240,192,96,.08)" stroke-width=".5"/>
+        <rect x="340" y="510" width="20" height="80" rx="3" fill="rgba(240,192,96,.06)"/>
+        <ellipse cx="1050" cy="575" rx="80" ry="18" fill="rgba(240,192,96,.04)" stroke="rgba(240,192,96,.08)" stroke-width=".5"/>
+        <rect x="1042" y="500" width="18" height="75" rx="3" fill="rgba(240,192,96,.06)"/>
+        <!-- Glasses on bar -->
+        <g opacity=".5">
+          <path d="M690 620 L675 570 L705 570 Z" fill="rgba(80,220,255,.08)" stroke="rgba(80,220,255,.15)" stroke-width=".5"/>
+          <line x1="690" y1="620" x2="690" y2="635" stroke="rgba(80,220,255,.12)" stroke-width=".5"/>
+          <path d="M740 620 L728 578 L752 578 Z" fill="rgba(240,192,96,.06)" stroke="rgba(240,192,96,.12)" stroke-width=".5"/>
+          <line x1="740" y1="620" x2="740" y2="635" stroke="rgba(240,192,96,.1)" stroke-width=".5"/>
+        </g>
+      </g>
+      <!-- Ambient glows -->
+      <rect width="1440" height="900" fill="url(#hg1)"/>
+      <rect width="1440" height="900" fill="url(#hg2)"/>
+      <rect width="1440" height="900" fill="url(#hg3)"/>
+      <!-- Lamp glow halos -->
+      <ellipse cx="300" cy="200" rx="120" ry="60" fill="rgba(240,192,96,.05)" filter="url(#blur1)"/>
+      <ellipse cx="580" cy="180" rx="120" ry="60" fill="rgba(240,192,96,.05)" filter="url(#blur1)"/>
+      <ellipse cx="860" cy="190" rx="120" ry="60" fill="rgba(240,192,96,.05)" filter="url(#blur1)"/>
+      <ellipse cx="1140" cy="185" rx="120" ry="60" fill="rgba(240,192,96,.05)" filter="url(#blur1)"/>
+    </svg>
+    <div class="hero-bg-art"></div>
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-vignette"></div>
+    <div class="hero-beams">
+      <div class="beam" style="left:20%;animation-duration:7s;animation-delay:0s"></div>
+      <div class="beam" style="left:45%;animation-duration:9s;animation-delay:-3s"></div>
+      <div class="beam" style="left:72%;animation-duration:11s;animation-delay:-6s"></div>
+    </div>
+  </div>
+
+  <!-- Floating live stats -->
+  <div class="hero-float-stats">
+    <div class="fstat">
+      <div class="fstat-label">Doluluk Oranı</div>
+      <div class="fstat-val"><span id="capAnim">78</span><span class="accent">%</span></div>
+      <div class="fstat-sub">Bu gece tahmini: %95</div>
+      <div class="fstat-bar"><div class="fstat-fill" id="capFill" style="width:78%"></div></div>
+    </div>
+    <div class="fstat">
+      <div class="fstat-label">Şu An İçeride</div>
+      <div class="fstat-val"><span id="guestAnim">0</span></div>
+      <div class="fstat-sub">Maks. 240 kişi</div>
+    </div>
+    <div class="fstat">
+      <div class="fstat-label">Bekleme Süresi</div>
+      <div class="fstat-val">~<span class="accent">12</span></div>
+      <div class="fstat-sub">dakika · Üyesiz</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-status-row">
+      <div class="hero-status-pill pill-open"><span class="status-dot dot-green"></span>Şu An Açık</div>
+      <div class="hero-status-pill pill-live"><span class="status-dot dot-rose"></span>Live DJ · Carlo Reyes</div>
+      <div class="hero-status-pill pill-vip"><span class="status-dot dot-gold"></span>VIP Erişim Mevcut</div>
+    </div>
+    <div class="hero-eyebrow">◈ KARAKÖY · COCKTAIL BAR & LOUNGE</div>
+    <h1 class="hero-title">Noir<br><em>Lounge</em></h1>
+    <p class="hero-subtitle">Gecenin içinde bir sığınak — karanlık zarafet, sonsuz bir atmosfer</p>
+    <div class="hero-meta-row">
+      <div class="hero-rating">
+        <div>
+          <div class="hero-rating-num">4.9</div>
+          <div class="hero-stars">★★★★★</div>
+          <div class="hero-rating-count">812 değerlendirme</div>
+        </div>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="hero-meta-item">📍 <strong>Kemeraltı Cd. No:8, Karaköy</strong></div>
+      <div class="meta-sep"></div>
+      <div class="hero-meta-item">🕘 <strong>20:00 – 04:00</strong></div>
+      <div class="meta-sep"></div>
+      <div class="hero-meta-item">💳 <strong>Min. ₺2,400</strong> / masa</div>
+    </div>
+    <div class="hero-cta-row">
+      <button class="btn-hero-primary" onclick="scrollTo('#reservation')">✦ VIP Rezervasyon Yap</button>
+      <button class="btn-hero-secondary" onclick="scrollTo('#events')">Etkinlikleri Gör</button>
+      <button class="btn-hero-ghost" onclick="scrollTo('#gallery')">Galeri →</button>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <div class="hero-scroll-text">Kaydır</div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div id="infostrip">
+  <div class="infostrip-inner">
+    <div class="info-cell">
+      <div class="info-cell-icon">🏆</div>
+      <div>
+        <div class="info-cell-label">Kategori</div>
+        <div class="info-cell-val gold">#1 Trending</div>
+      </div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">🎵</div>
+      <div>
+        <div class="info-cell-label">Müzik</div>
+        <div class="info-cell-val">Deep House · Jazz · Electronic</div>
+      </div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">👔</div>
+      <div>
+        <div class="info-cell-label">Dress Code</div>
+        <div class="info-cell-val">Smart Elegant</div>
+      </div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">🅿️</div>
+      <div>
+        <div class="info-cell-label">Vale Park</div>
+        <div class="info-cell-val green">Mevcut</div>
+      </div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">🔞</div>
+      <div>
+        <div class="info-cell-label">Yaş Sınırı</div>
+        <div class="info-cell-val">21+</div>
+      </div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">💫</div>
+      <div>
+        <div class="info-cell-label">Üyelik</div>
+        <div class="info-cell-val gold">Gold & Platinum</div>
+      </div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">📞</div>
+      <div>
+        <div class="info-cell-label">Rezervasyon</div>
+        <div class="info-cell-val">+90 212 555 0184</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ATMOSPHERE -->
+<section id="atmosphere">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">◎ Canlı Atmosfer</div>
+        <h2 class="sec-title">Bu gece <em>nabzı</em></h2>
+      </div>
+      <div class="sec-action" onclick="showToast('◎','Canlı veriler güncelleniyor...')">Güncelle →</div>
+    </div>
+    <div class="atm-grid reveal">
+      <div class="atm-main">
+        <div class="live-atm-card">
+          <div class="live-atm-header">
+            <div class="live-atm-title">Anlık Göstergeler</div>
+            <div class="live-badge"><span class="status-dot dot-rose" style="width:6px;height:6px"></span>Canlı</div>
+          </div>
+          <div class="atm-meters">
+            <div class="atm-meter">
+              <div class="atm-meter-label">Doluluk <span id="capPct">78%</span></div>
+              <div class="atm-bar-track"><div class="atm-bar-fill fill-gold" id="capBar" style="width:0"></div></div>
+            </div>
+            <div class="atm-meter">
+              <div class="atm-meter-label">Müzik Yoğunluğu <span>85%</span></div>
+              <div class="atm-bar-track"><div class="atm-bar-fill fill-violet" style="width:0" data-target="85"></div></div>
+            </div>
+            <div class="atm-meter">
+              <div class="atm-meter-label">Hava Kalitesi <span>92%</span></div>
+              <div class="atm-bar-track"><div class="atm-bar-fill fill-cyan" style="width:0" data-target="92"></div></div>
+            </div>
+            <div class="atm-meter">
+              <div class="atm-meter-label">Sosyal Enerji <span>96%</span></div>
+              <div class="atm-bar-track"><div class="atm-bar-fill fill-rose" style="width:0" data-target="96"></div></div>
+            </div>
+          </div>
+          <div class="checkin-row">
+            <div style="display:flex;align-items:center">
+              <div class="checkin-avatars">
+                <div class="checkin-av" style="background:linear-gradient(135deg,var(--gold3),var(--gold4))">🦁</div>
+                <div class="checkin-av" style="background:linear-gradient(135deg,rgba(80,220,255,.5),rgba(0,140,200,.6))">🐆</div>
+                <div class="checkin-av" style="background:linear-gradient(135deg,rgba(160,80,255,.5),rgba(80,20,200,.6))">🌙</div>
+                <div class="checkin-av" style="background:linear-gradient(135deg,#c8cdd6,#9ba3b2)">🦋</div>
+                <div class="checkin-av" style="background:var(--s3);font-family:var(--fm);font-size:8px;color:var(--gold);letter-spacing:-.02em">+<span id="checkinMore">182</span></div>
+              </div>
+              <div class="checkin-text"><strong id="checkinCount">186</strong> kişi bu gece check-in yaptı</div>
+            </div>
+            <button class="btn-checkin" onclick="doCheckin()">Check-In Yap</button>
+          </div>
+        </div>
+
+        <!-- Tonight's DJ card -->
+        <div class="live-atm-card" style="background:linear-gradient(135deg,rgba(160,80,255,.04),rgba(80,220,255,.02))">
+          <div style="display:flex;align-items:center;gap:18px">
+            <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,rgba(160,80,255,.4),rgba(80,20,200,.5));border:2px solid rgba(160,80,255,.3);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0">🎧</div>
+            <div style="flex:1">
+              <div style="font-family:var(--fm);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(160,80,255,.8);margin-bottom:4px">Sahne · Bu Gece</div>
+              <div style="font-family:var(--fd);font-size:1.6rem;font-weight:300;color:#fff;line-height:1">Carlo Reyes</div>
+              <div style="font-family:var(--fm);font-size:9px;color:var(--fog);margin-top:4px;letter-spacing:.08em">Deep House · Electronic · 23:00 – 02:00</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-bottom:6px">
+                <span class="status-dot dot-rose" style="width:6px;height:6px"></span>
+                <span style="font-family:var(--fm);font-size:9px;color:var(--rose);letter-spacing:.1em">CANLI</span>
+              </div>
+              <button class="btn-checkin" onclick="showToast('🎧','Carlo Reyes setini beğendiniz!')">Beğen</button>
+            </div>
+          </div>
+          <!-- Waveform visualization -->
+          <div style="display:flex;align-items:flex-end;gap:3px;height:40px;margin-top:20px;overflow:hidden">
+            <svg id="waveform" width="100%" height="40" viewBox="0 0 600 40" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capacity ring -->
+      <div class="capacity-card reveal">
+        <div class="cap-ring-wrap">
+          <svg class="cap-ring-svg" width="140" height="140" viewBox="0 0 140 140">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b87820"/>
+                <stop offset="100%" stop-color="#f0c060"/>
+              </linearGradient>
+            </defs>
+            <circle class="cap-track" cx="70" cy="70" r="58"/>
+            <circle class="cap-fill" cx="70" cy="70" r="58" id="capRing"
+              stroke-dasharray="364.4"
+              stroke-dashoffset="364.4"/>
+          </svg>
+          <div class="cap-center">
+            <div class="cap-pct"><span id="capRingNum">0</span><span class="accent">%</span></div>
+            <div class="cap-label">Doluluk</div>
+          </div>
+        </div>
+        <div class="cap-title">Kapasite Durumu</div>
+        <div class="cap-sub">TOPLAM 240 KİŞİ · 23:48 İTİBARİYLE</div>
+        <div class="cap-status-list">
+          <div class="cap-status-item">
+            <span class="cap-status-label">Ana Salon</span>
+            <span class="cap-status-val limited">Sınırlı (12 yer)</span>
+          </div>
+          <div class="cap-status-item">
+            <span class="cap-status-label">VIP Bölüm</span>
+            <span class="cap-status-val avail">Mevcut</span>
+          </div>
+          <div class="cap-status-item">
+            <span class="cap-status-label">Bar Oturma</span>
+            <span class="cap-status-val full">Dolu</span>
+          </div>
+          <div class="cap-status-item">
+            <span class="cap-status-label">Teras</span>
+            <span class="cap-status-val avail">8 yer boş</span>
+          </div>
+          <div class="cap-status-item">
+            <span class="cap-status-label">Özel Kabinler</span>
+            <span class="cap-status-val limited">2 kalan</span>
+          </div>
+        </div>
+        <button class="btn-checkin" style="width:100%;margin-top:18px;border-radius:10px;padding:12px" onclick="scrollTo('#reservation')">Yer Ayırt →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">◈ Mekan Galerisi</div>
+        <h2 class="sec-title">Her köşe bir <em>sahne</em></h2>
+      </div>
+      <div class="sec-action" onclick="showToast('◈','Tüm fotoğraflar yükleniyor...')">Tümünü Gör →</div>
+    </div>
+    <div class="gallery-grid reveal">
+      <!-- Large left item -->
+      <div class="gitem span-row" onclick="showToast('📸','Ana salon · Full HD görüntü açılıyor...')">
+        <div class="gitem-art">
+          <svg width="100%" height="100%" viewBox="0 0 400 410" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="410" fill="#080815"/>
+            <!-- Bar interior scene -->
+            <rect x="0" y="0" width="400" height="410" fill="radial-gradient(ellipse at 50% 30%, rgba(160,80,255,.12), transparent 70%)"/>
+            <!-- Back wall -->
+            <rect x="0" y="0" width="400" height="220" fill="rgba(12,8,28,.9)"/>
+            <!-- Shelves -->
+            <rect x="0" y="130" width="400" height="6" fill="rgba(240,192,96,.15)"/>
+            <rect x="0" y="200" width="400" height="5" fill="rgba(240,192,96,.1)"/>
+            <!-- Bottles -->
+            <g fill="rgba(240,192,96,.25)" stroke="rgba(240,192,96,.3)" stroke-width=".3">
+              <rect x="30" y="85" width="14" height="48" rx="7"/>
+              <rect x="55" y="92" width="11" height="41" rx="5"/>
+              <rect x="76" y="87" width="15" height="46" rx="7"/>
+              <rect x="104" y="95" width="10" height="38" rx="5"/>
+              <rect x="125" y="88" width="13" height="45" rx="6"/>
+              <rect x="152" y="90" width="12" height="43" rx="6"/>
+              <rect x="175" y="85" width="14" height="48" rx="7"/>
+              <rect x="200" y="94" width="10" height="39" rx="5"/>
+              <rect x="222" y="88" width="15" height="45" rx="7"/>
+              <rect x="250" y="91" width="11" height="42" rx="5"/>
+              <rect x="272" y="86" width="13" height="47" rx="6"/>
+              <rect x="298" y="93" width="10" height="40" rx="5"/>
+              <rect x="320" y="87" width="14" height="46" rx="7"/>
+              <rect x="346" y="91" width="12" height="42" rx="6"/>
+              <rect x="372" y="85" width="11" height="48" rx="5"/>
+            </g>
+            <!-- Pendant lights -->
+            <line x1="100" y1="0" x2="100" y2="65" stroke="rgba(240,192,96,.2)" stroke-width="1"/>
+            <circle cx="100" cy="72" r="14" fill="rgba(240,192,96,.12)" stroke="rgba(240,192,96,.25)" stroke-width=".8"/>
+            <circle cx="100" cy="72" r="7" fill="rgba(240,192,96,.3)"/>
+            <circle cx="100" cy="72" r="3" fill="rgba(255,245,200,.9)"/>
+            <ellipse cx="100" cy="130" rx="80" ry="35" fill="rgba(240,192,96,.04)"/>
+            <line x1="290" y1="0" x2="290" y2="58" stroke="rgba(240,192,96,.2)" stroke-width="1"/>
+            <circle cx="290" cy="65" r="14" fill="rgba(240,192,96,.12)" stroke="rgba(240,192,96,.25)" stroke-width=".8"/>
+            <circle cx="290" cy="65" r="7" fill="rgba(240,192,96,.3)"/>
+            <circle cx="290" cy="65" r="3" fill="rgba(255,245,200,.9)"/>
+            <!-- Bar counter -->
+            <rect x="0" y="310" width="400" height="100" fill="rgba(8,6,20,.95)"/>
+            <rect x="0" y="305" width="400" height="8" rx="2" fill="rgba(240,192,96,.08)"/>
+            <!-- Glasses -->
+            <path d="M160 305 L148 268 L172 268 Z" fill="rgba(80,220,255,.07)" stroke="rgba(80,220,255,.12)" stroke-width=".5"/>
+            <line x1="160" y1="305" x2="160" y2="315" stroke="rgba(80,220,255,.1)" stroke-width=".5"/>
+            <path d="M220 305 L210 275 L230 275 Z" fill="rgba(240,192,96,.05)" stroke="rgba(240,192,96,.1)" stroke-width=".5"/>
+            <!-- Ambient color -->
+            <rect width="400" height="410" fill="url(#galleryAtm)"/>
+            <defs>
+              <radialGradient id="galleryAtm" cx="50%" cy="20%" r="60%">
+                <stop offset="0%" stop-color="rgba(160,80,255,.12)"/>
+                <stop offset="100%" stop-color="rgba(2,2,5,0)"/>
+              </radialGradient>
+            </defs>
+            <!-- Gradient overlay bottom -->
+            <rect x="0" y="260" width="400" height="150" fill="url(#galleryFade)"/>
+            <defs>
+              <linearGradient id="galleryFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(8,6,20,0)"/>
+                <stop offset="100%" stop-color="rgba(8,6,20,.6)"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="gallery-expand">⊞</div>
+        <div class="gitem-label"><div class="gitem-label-text">Ana Salon · Bar Bölümü</div></div>
+      </div>
+      <!-- Top right -->
+      <div class="gitem" onclick="showToast('📸','VIP kabini görüntüsü açılıyor...')">
+        <div class="gitem-art">
+          <svg width="100%" height="100%" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="200" fill="#060410"/>
+            <rect x="20" y="20" width="160" height="120" rx="4" fill="rgba(240,192,96,.04)" stroke="rgba(240,192,96,.1)" stroke-width=".5"/>
+            <rect x="40" y="30" width="120" height="6" rx="2" fill="rgba(240,192,96,.15)"/>
+            <!-- VIP booth -->
+            <path d="M30 140 Q100 100 170 140 L170 180 L30 180 Z" fill="rgba(12,8,24,.95)"/>
+            <path d="M30 140 Q100 102 170 140" fill="none" stroke="rgba(240,192,96,.12)" stroke-width=".8"/>
+            <!-- Table -->
+            <ellipse cx="100" cy="155" rx="55" ry="14" fill="rgba(240,192,96,.06)" stroke="rgba(240,192,96,.12)" stroke-width=".5"/>
+            <!-- Candle -->
+            <line x1="100" y1="138" x2="100" y2="152" stroke="rgba(240,192,96,.4)" stroke-width="2"/>
+            <ellipse cx="100" cy="136" rx="4" ry="7" fill="rgba(255,220,100,.3)"/>
+            <defs>
+              <radialGradient id="vipGlow" cx="50%" cy="40%" r="50%">
+                <stop offset="0%" stop-color="rgba(240,192,96,.1)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="200" fill="url(#vipGlow)"/>
+          </svg>
+        </div>
+        <div class="gallery-expand">⊞</div>
+        <div class="gitem-label"><div class="gitem-label-text">VIP Kabini</div></div>
+      </div>
+      <!-- Bottom right top -->
+      <div class="gitem" onclick="showToast('📸','Kokteyl masası görüntüsü...')">
+        <div class="gitem-art">
+          <svg width="100%" height="100%" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="200" fill="#070512"/>
+            <!-- Cocktail closeup art -->
+            <path d="M80 60 L60 140 L140 140 L120 60 Z" fill="rgba(80,220,255,.04)" stroke="rgba(80,220,255,.15)" stroke-width=".5"/>
+            <ellipse cx="100" cy="60" rx="22" ry="8" fill="rgba(80,220,255,.08)" stroke="rgba(80,220,255,.2)" stroke-width=".5"/>
+            <!-- Liquid layers -->
+            <path d="M64 110 L136 110 L140 140 L60 140 Z" fill="rgba(240,192,96,.06)"/>
+            <path d="M63 100 L137 100 L136 110 L64 110 Z" fill="rgba(255,90,130,.05)"/>
+            <path d="M66 90 L134 90 L137 100 L63 100 Z" fill="rgba(80,220,255,.06)"/>
+            <!-- Straw -->
+            <line x1="115" y1="55" x2="125" y2="145" stroke="rgba(240,192,96,.3)" stroke-width="2" stroke-linecap="round"/>
+            <!-- Ice cubes -->
+            <rect x="82" y="115" width="12" height="12" rx="2" fill="rgba(80,220,255,.08)" stroke="rgba(80,220,255,.15)" stroke-width=".3" transform="rotate(15 88 121)"/>
+            <rect x="106" y="118" width="10" height="10" rx="2" fill="rgba(80,220,255,.06)" stroke="rgba(80,220,255,.12)" stroke-width=".3" transform="rotate(-10 111 123)"/>
+            <defs>
+              <radialGradient id="drinkGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(80,220,255,.08)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="200" fill="url(#drinkGlow)"/>
+          </svg>
+        </div>
+        <div class="gallery-expand">⊞</div>
+        <div class="gitem-label"><div class="gitem-label-text">Signature Cocktail</div></div>
+      </div>
+      <!-- Row 2 right items -->
+      <div class="gitem" onclick="showToast('📸','Teras görüntüsü açılıyor...')">
+        <div class="gitem-art">
+          <svg width="100%" height="100%" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="200" fill="#040810"/>
+            <!-- Night sky tones -->
+            <defs>
+              <radialGradient id="skyGlow" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="rgba(80,220,255,.06)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="200" fill="url(#skyGlow)"/>
+            <!-- Bosphorus bridge silhouette -->
+            <path d="M0 110 Q50 70 100 95 Q150 120 200 90" fill="none" stroke="rgba(240,192,96,.2)" stroke-width="1"/>
+            <line x1="55" y1="60" x2="55" y2="110" stroke="rgba(240,192,96,.15)" stroke-width=".5"/>
+            <line x1="145" y1="55" x2="145" y2="98" stroke="rgba(240,192,96,.15)" stroke-width=".5"/>
+            <!-- City lights -->
+            <g fill="rgba(240,192,96,.25)">
+              <circle cx="30" cy="140" r="1.5"/><circle cx="50" cy="145" r="1"/><circle cx="70" cy="138" r="1.5"/>
+              <circle cx="90" cy="142" r="1"/><circle cx="110" cy="136" r="1.5"/><circle cx="130" cy="143" r="1"/>
+              <circle cx="150" cy="139" r="1.5"/><circle cx="170" cy="144" r="1"/><circle cx="185" cy="137" r="1.5"/>
+            </g>
+            <!-- Water reflection -->
+            <rect x="0" y="150" width="200" height="50" fill="rgba(5,10,25,.8)"/>
+            <g stroke="rgba(80,220,255,.06)" fill="none">
+              <path d="M0 160 Q100 155 200 162"/><path d="M0 170 Q100 165 200 172"/>
+              <path d="M0 180 Q100 175 200 182"/>
+            </g>
+          </svg>
+        </div>
+        <div class="gallery-expand">⊞</div>
+        <div class="gitem-label"><div class="gitem-label-text">Teras · Boğaz Manzarası</div></div>
+      </div>
+      <div class="gitem" onclick="showToast('📸','DJ Booth görüntüsü açılıyor...')">
+        <div class="gitem-art">
+          <svg width="100%" height="100%" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="200" fill="#08041a"/>
+            <!-- DJ booth scene -->
+            <rect x="50" y="120" width="100" height="50" rx="4" fill="rgba(20,10,40,.9)" stroke="rgba(160,80,255,.15)" stroke-width=".5"/>
+            <!-- Decks -->
+            <ellipse cx="78" cy="118" rx="22" ry="22" fill="none" stroke="rgba(160,80,255,.2)" stroke-width="1"/>
+            <ellipse cx="78" cy="118" rx="15" ry="15" fill="rgba(160,80,255,.06)"/>
+            <ellipse cx="78" cy="118" rx="4" ry="4" fill="rgba(160,80,255,.3)"/>
+            <ellipse cx="122" cy="118" rx="22" ry="22" fill="none" stroke="rgba(160,80,255,.2)" stroke-width="1"/>
+            <ellipse cx="122" cy="118" rx="15" ry="15" fill="rgba(160,80,255,.06)"/>
+            <ellipse cx="122" cy="118" rx="4" ry="4" fill="rgba(160,80,255,.3)"/>
+            <!-- Mixer LEDs -->
+            <g fill="rgba(240,192,96,.5)">
+              <circle cx="82" cy="148" r="2"/><circle cx="92" cy="148" r="2"/><circle cx="102" cy="148" r="2"/>
+              <circle cx="112" cy="148" r="2"/><circle cx="122" cy="148" r="2"/>
+            </g>
+            <!-- Laser beams -->
+            <line x1="100" y1="100" x2="20" y2="0" stroke="rgba(255,90,130,.15)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="180" y2="0" stroke="rgba(80,220,255,.12)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="100" y2="0" stroke="rgba(240,192,96,.1)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="0" y2="60" stroke="rgba(160,80,255,.1)" stroke-width=".8"/>
+            <line x1="100" y1="100" x2="200" y2="50" stroke="rgba(160,80,255,.1)" stroke-width=".8"/>
+            <defs>
+              <radialGradient id="djGlow" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="rgba(160,80,255,.15)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="200" fill="url(#djGlow)"/>
+          </svg>
+        </div>
+        <div class="gallery-expand">⊞</div>
+        <div class="gitem-label"><div class="gitem-label-text">DJ Booth · Sahne</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">◎ Yaklaşan Etkinlikler</div>
+        <h2 class="sec-title">Kaçırmayın, <em>rezerve edin</em></h2>
+      </div>
+      <div class="sec-action" onclick="showToast('◎','Tüm etkinlikler yükleniyor...')">Tümü →</div>
+    </div>
+    <div class="events-grid reveal">
+      <!-- Featured event -->
+      <div class="event-card featured">
+        <div class="event-art">
+          <div class="event-art-bg" style="background:linear-gradient(135deg,#0a0428 0%,#1a0a40 50%,#0a1230 100%)">
+            <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="evGlow1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(160,80,255,.2)"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </radialGradient>
+              </defs>
+              <rect width="400" height="280" fill="url(#evGlow1)"/>
+              <circle cx="200" cy="140" r="80" fill="none" stroke="rgba(160,80,255,.15)" stroke-width="1"/>
+              <circle cx="200" cy="140" r="55" fill="none" stroke="rgba(160,80,255,.1)" stroke-width=".5"/>
+              <circle cx="200" cy="140" r="30" fill="rgba(160,80,255,.06)"/>
+              <!-- Stars -->
+              <g fill="rgba(255,255,255,.4)">
+                <circle cx="50" cy="30" r="1"/><circle cx="120" cy="60" r="1.5"/><circle cx="320" cy="20" r="1"/>
+                <circle cx="370" cy="80" r="1.5"/><circle cx="80" cy="200" r="1"/><circle cx="350" cy="230" r="1"/>
+                <circle cx="30" cy="150" r="1.5"/><circle cx="280" cy="240" r="1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="event-art-overlay"></div>
+          <div class="event-date-badge">
+            <div class="event-date-day">14</div>
+            <div class="event-date-month">May</div>
+          </div>
+          <div class="event-tag tag-vip">✦ VIP Gece</div>
+        </div>
+        <div class="event-body">
+          <div class="event-type">Özel Gece · Live Performance</div>
+          <div class="event-name">Midnight<br>Noir Session</div>
+          <div class="event-artist">feat. Carlo Reyes & The Noir Collective</div>
+          <div class="event-meta">
+            <div class="event-meta-item">🕚 <strong>23:00 – 05:00</strong></div>
+            <div class="event-meta-item">👥 <strong>Maks. 120 kişi</strong></div>
+            <div class="event-meta-item">💳 <strong>Gold+ Üye</strong></div>
+          </div>
+          <div class="event-footer">
+            <div>
+              <div class="event-price">₺4,800 <small>/ kişi</small></div>
+              <div class="event-spots" style="color:var(--rose)">⚡ Son 18 yer</div>
+            </div>
+            <button class="btn-event btn-event-gold" onclick="openEventReserve('Midnight Noir Session', '14 May', '₺4,800')">Rezerve Et</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 2 -->
+      <div class="event-card">
+        <div class="event-art" style="background:linear-gradient(135deg,#060e18,#0c1a28)">
+          <div class="event-art-bg">
+            <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+              <defs><radialGradient id="eg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(80,220,255,.15)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+              <rect width="200" height="180" fill="url(#eg2)"/>
+              <rect x="20" y="20" width="160" height="140" rx="4" fill="none" stroke="rgba(80,220,255,.1)" stroke-width=".5"/>
+              <rect x="40" y="40" width="120" height="100" rx="3" fill="none" stroke="rgba(80,220,255,.07)" stroke-width=".5"/>
+              <circle cx="100" cy="90" r="25" fill="none" stroke="rgba(80,220,255,.2)" stroke-width=".8"/>
+            </svg>
+          </div>
+          <div class="event-art-overlay"></div>
+          <div class="event-date-badge"><div class="event-date-day">18</div><div class="event-date-month">May</div></div>
+          <div class="event-tag tag-live">● Canlı</div>
+        </div>
+        <div class="event-body">
+          <div class="event-type">Jazz Night</div>
+          <div class="event-name">Blue Note İstanbul</div>
+          <div class="event-artist">The Karaköy Jazz Trio</div>
+          <div class="event-meta">
+            <div class="event-meta-item">🕙 <strong>22:00 – 02:00</strong></div>
+            <div class="event-meta-item">👥 <strong>180 kişi</strong></div>
+          </div>
+          <div class="event-footer">
+            <div>
+              <div class="event-price">₺2,800 <small>/ kişi</small></div>
+              <div class="event-spots">34 yer kaldı</div>
+            </div>
+            <button class="btn-event btn-event-outline" onclick="openEventReserve('Blue Note İstanbul', '18 May', '₺2,800')">Rezerve Et</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 3 -->
+      <div class="event-card">
+        <div class="event-art" style="background:linear-gradient(135deg,#180408,#280c10)">
+          <div class="event-art-bg">
+            <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+              <defs><radialGradient id="eg3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,90,130,.12)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+              <rect width="200" height="180" fill="url(#eg3)"/>
+              <path d="M40 90 L100 30 L160 90 L100 150 Z" fill="none" stroke="rgba(255,90,130,.15)" stroke-width=".8"/>
+              <path d="M60 90 L100 50 L140 90 L100 130 Z" fill="none" stroke="rgba(255,90,130,.1)" stroke-width=".5"/>
+            </svg>
+          </div>
+          <div class="event-art-overlay"></div>
+          <div class="event-date-badge"><div class="event-date-day">22</div><div class="event-date-month">May</div></div>
+          <div class="event-tag tag-new">✦ Yeni</div>
+        </div>
+        <div class="event-body">
+          <div class="event-type">Tasting Event</div>
+          <div class="event-name">Rare Spirits Gecesi</div>
+          <div class="event-artist">Master Bartender · Selim Can</div>
+          <div class="event-meta">
+            <div class="event-meta-item">🕘 <strong>20:00 – 24:00</strong></div>
+            <div class="event-meta-item">👥 <strong>Maks. 40 kişi</strong></div>
+          </div>
+          <div class="event-footer">
+            <div>
+              <div class="event-price">₺3,500 <small>/ kişi</small></div>
+              <div class="event-spots" style="color:var(--rose)">⚡ Son 8 yer</div>
+            </div>
+            <button class="btn-event btn-event-outline" onclick="openEventReserve('Rare Spirits Gecesi', '22 May', '₺3,500')">Rezerve Et</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 4 - Sold out -->
+      <div class="event-card">
+        <div class="event-art" style="background:linear-gradient(135deg,#0a0c10,#141820)">
+          <div class="event-art-bg">
+            <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+              <defs><radialGradient id="eg4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(240,192,96,.08)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+              <rect width="200" height="180" fill="url(#eg4)"/>
+              <path d="M20 150 Q100 80 180 150" fill="none" stroke="rgba(240,192,96,.15)" stroke-width=".8"/>
+              <path d="M35 150 Q100 95 165 150" fill="none" stroke="rgba(240,192,96,.1)" stroke-width=".5"/>
+              <circle cx="100" cy="105" r="8" fill="rgba(240,192,96,.25)"/>
+            </svg>
+          </div>
+          <div class="event-art-overlay"></div>
+          <div class="event-date-badge"><div class="event-date-day">25</div><div class="event-date-month">May</div></div>
+          <div class="event-tag tag-sold">● Tükendi</div>
+        </div>
+        <div class="event-body">
+          <div class="event-type">Özel Davetli</div>
+          <div class="event-name">Platinum Gala</div>
+          <div class="event-artist">Sadece Platinum Üyelerine Özel</div>
+          <div class="event-meta">
+            <div class="event-meta-item">🕙 <strong>22:00 – 06:00</strong></div>
+            <div class="event-meta-item">👥 <strong>80 kişi</strong></div>
+          </div>
+          <div class="event-footer">
+            <div>
+              <div class="event-price" style="color:var(--fog)">₺6,200 <small>/ kişi</small></div>
+              <div class="event-spots" style="color:var(--fog)">Tüm yerler doldu</div>
+            </div>
+            <button class="btn-event btn-event-disabled">Tükendi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- VIP RESERVATION -->
+<section id="reservation">
+  <div class="container">
+    <div class="reserve-layout reveal">
+      <div class="reserve-left">
+        <div class="reserve-left-deco"></div>
+        <div class="reserve-label">✦ VIP Deneyim</div>
+        <h2 class="reserve-title">Masanızı<br><em>ayırtın</em></h2>
+        <p class="reserve-sub">Noir Lounge'da her rezervasyon, kişisel bir deneyime dönüşür. Concierge ekibimiz tüm detayları sizin için hazırlar.</p>
+        <div class="reserve-perks">
+          <div class="perk">
+            <div class="perk-icon">🥂</div>
+            <div>
+              <div class="perk-text-title">Karşılama İkramı</div>
+              <div class="perk-text-sub">VIP rezervasyonlarda şampanya servisi dahil</div>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">🎵</div>
+            <div>
+              <div class="perk-text-title">DJ'e İstek Gönder</div>
+              <div class="perk-text-sub">Özel parça talebi — Gold & Platinum üyelere</div>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">🚗</div>
+            <div>
+              <div class="perk-text-title">Vale Park Dahil</div>
+              <div class="perk-text-sub">Ücretli otopark + araç teslim servisi</div>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">📸</div>
+            <div>
+              <div class="perk-text-title">Özel Fotoğraf Servisi</div>
+              <div class="perk-text-sub">Platinum: profesyonel anı fotoğrafçısı</div>
+            </div>
+          </div>
+        </div>
+        <div class="reserve-note">
+          <span>◈</span>
+          <span>Platinum üyeler için %15 indirim otomatik uygulanır. İptal 24 saat öncesine kadar ücretsizdir.</span>
+        </div>
+      </div>
+      <div class="reserve-right">
+        <div class="rform-title">Rezervasyon Formu</div>
+        <div class="rform-sub">Tüm alanlar zorunludur · Anlık onay</div>
+        <div class="rfield">
+          <div class="rlabel">Ad Soyad</div>
+          <input class="rinput" type="text" placeholder="Adınız ve soyadınız">
+        </div>
+        <div class="rrow">
+          <div class="rfield">
+            <div class="rlabel">Tarih</div>
+            <input class="rinput" type="date" id="rDate">
+          </div>
+          <div class="rfield">
+            <div class="rlabel">Saat</div>
+            <input class="rinput" type="time" value="21:00" min="20:00" max="02:00">
+          </div>
+        </div>
+        <div class="rfield">
+          <div class="rlabel">Kişi Sayısı</div>
+          <div class="rselect-group">
+            <div class="rselect-btn active" onclick="selectGuests(this)">1–2</div>
+            <div class="rselect-btn" onclick="selectGuests(this)">3–4</div>
+            <div class="rselect-btn" onclick="selectGuests(this)">5–6</div>
+            <div class="rselect-btn" onclick="selectGuests(this)">7+</div>
+          </div>
+        </div>
+        <div class="rfield">
+          <div class="rlabel">Masa Tipi <span>Minimum hesap: kişi başı</span></div>
+          <div class="rtier-group">
+            <div class="rtier-btn active" onclick="selectTier(this)">
+              <div class="rtier-left">
+                <div class="rtier-icon">🪑</div>
+                <div>
+                  <div class="rtier-name">Standart Masa</div>
+                  <div class="rtier-desc">Ana salon · 2–4 kişi</div>
+                </div>
+              </div>
+              <div class="rtier-price">₺2,400</div>
+            </div>
+            <div class="rtier-btn" onclick="selectTier(this)">
+              <div class="rtier-left">
+                <div class="rtier-icon">⭑</div>
+                <div>
+                  <div class="rtier-name">Gold Masa</div>
+                  <div class="rtier-desc">Öncelikli konum · 2–6 kişi</div>
+                </div>
+              </div>
+              <div class="rtier-price">₺3,800</div>
+            </div>
+            <div class="rtier-btn" onclick="selectTier(this)">
+              <div class="rtier-left">
+                <div class="rtier-icon">◈</div>
+                <div>
+                  <div class="rtier-name">Özel Kabin</div>
+                  <div class="rtier-desc">Tam gizlilik · 2–8 kişi</div>
+                </div>
+              </div>
+              <div class="rtier-price">₺5,600</div>
+            </div>
+          </div>
+        </div>
+        <div class="rfield">
+          <div class="rlabel">Özel İstek</div>
+          <input class="rinput" type="text" placeholder="Doğum günü, yıldönümü, sürpriz...">
+        </div>
+        <button class="btn-submit" onclick="submitReservation()">✦ Rezervasyonu Onayla</button>
+        <div class="rform-note">Onay SMS ve e-posta ile gönderilir · 7/24 destek hattı mevcut</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- MENU PREVIEW -->
+<section id="menu">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">🍸 Menü Önizleme</div>
+        <h2 class="sec-title">İmza <em>lezzetler</em></h2>
+      </div>
+      <div class="sec-action" onclick="showToast('🍸','Tam menü yükleniyor...')">Tam Menü →</div>
+    </div>
+    <div class="menu-tabs reveal">
+      <div class="mtab active" onclick="switchTab(this,'cocktails')">Cocktails</div>
+      <div class="mtab" onclick="switchTab(this,'spirits')">Spirits</div>
+      <div class="mtab" onclick="switchTab(this,'wine')">Wine & Champagne</div>
+      <div class="mtab" onclick="switchTab(this,'bites')">Bites</div>
+    </div>
+    <div class="menu-grid reveal" id="menuGrid">
+      <div class="menu-item">
+        <div class="menu-item-badge badge-signature">◈ İmza</div>
+        <div class="menu-item-name">Noir Negroni</div>
+        <div class="menu-item-desc">Barrel-aged gin · Campari infüzyonu · Sweet vermouth · Activated charcoal twist</div>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">₺480</div>
+          <div class="menu-item-abv">28% ABV</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-badge badge-new">★ Yeni</div>
+        <div class="menu-item-name">Bosphorus Sour</div>
+        <div class="menu-item-desc">Whisky · Limon · Safran şurubu · Egg white foam · Safran kremi</div>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">₺520</div>
+          <div class="menu-item-abv">22% ABV</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-badge badge-popular">🔥 Popüler</div>
+        <div class="menu-item-name">Midnight Garden</div>
+        <div class="menu-item-desc">Hendrick's gin · St-Germain · Violet liqueur · Cucumber · Rose petal mist</div>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">₺560</div>
+          <div class="menu-item-abv">18% ABV</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-badge badge-signature">◈ İmza</div>
+        <div class="menu-item-name">Golden Hour</div>
+        <div class="menu-item-desc">Don Julio Añejo · Cointreau · Altın yaprak garnish · Smoked salt · Tamarind</div>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">₺680</div>
+          <div class="menu-item-abv">32% ABV</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-badge badge-popular">🔥 Popüler</div>
+        <div class="menu-item-name">Dark Matter</div>
+        <div class="menu-item-desc">Dark rum · Cold brew coffee · Kahlúa · Coconut cream · Edible glitter</div>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">₺440</div>
+          <div class="menu-item-abv">20% ABV</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-badge badge-new">★ Yeni</div>
+        <div class="menu-item-name">Velvet Smoke</div>
+        <div class="menu-item-desc">Mezcal · Blackcurrant · Rosemary smoked glass · Black pepper syrup · Citrus</div>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">₺620</div>
+          <div class="menu-item-abv">26% ABV</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">★ Değerlendirmeler</div>
+        <h2 class="sec-title">Misafirler <em>ne diyor</em></h2>
+      </div>
+      <div class="sec-action" onclick="showToast('★','Tüm değerlendirmeler yükleniyor...')">Tümünü Gör →</div>
+    </div>
+    <div class="reviews-layout reveal">
+      <div class="review-summary">
+        <div class="rs-score">4<span class="decimal">.9</span></div>
+        <div class="rs-stars">★★★★★</div>
+        <div class="rs-count">812 DEĞERLENDİRME</div>
+        <div class="rs-bars">
+          <div class="rs-bar-row"><div class="rs-bar-label">5</div><div class="rs-bar-track"><div class="rs-bar-fill" style="width:88%"></div></div><div class="rs-bar-pct">88%</div></div>
+          <div class="rs-bar-row"><div class="rs-bar-label">4</div><div class="rs-bar-track"><div class="rs-bar-fill" style="width:9%;opacity:.7"></div></div><div class="rs-bar-pct">9%</div></div>
+          <div class="rs-bar-row"><div class="rs-bar-label">3</div><div class="rs-bar-track"><div class="rs-bar-fill" style="width:2%;opacity:.5"></div></div><div class="rs-bar-pct">2%</div></div>
+          <div class="rs-bar-row"><div class="rs-bar-label">2</div><div class="rs-bar-track"><div class="rs-bar-fill" style="width:1%;opacity:.3"></div></div><div class="rs-bar-pct">1%</div></div>
+          <div class="rs-bar-row"><div class="rs-bar-label">1</div><div class="rs-bar-track"><div class="rs-bar-fill" style="width:0%"></div></div><div class="rs-bar-pct">0%</div></div>
+        </div>
+        <button class="btn-write-review" onclick="showToast('★','Değerlendirme formu açılıyor...')">Yorum Yaz</button>
+      </div>
+      <div class="review-list">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-av rav-gold">🦁</div>
+            <div class="review-info">
+              <div class="review-name">Kerem Yılmaz</div>
+              <div class="review-handle">@kerem.noir · 84 ziyaret</div>
+              <div class="review-tier-badge">✦ Platinum</div>
+            </div>
+            <div class="review-right">
+              <div class="review-stars">★★★★★</div>
+              <div class="review-date">3 Mayıs 2026</div>
+            </div>
+          </div>
+          <div class="review-text">Noir Lounge'a her gittiğimde farklı bir deneyim yaşıyorum. Yeni baş barmenden içki içmek başka boyut. Personelin detaylara verdiği özen, atmosfer, müzik — hepsi mükemmel bir uyum içinde. Şehrin en iyi kokteyl barı, tartışmasız.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div class="review-venue-tag">Noir Lounge</div>
+            <div class="review-actions">
+              <div class="review-action" onclick="this.style.color='var(--gold)'">♡ Yararlı (42)</div>
+              <div class="review-action">⤴ Paylaş</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-av rav-cyan">🐆</div>
+            <div class="review-info">
+              <div class="review-name">Selin Arslan</div>
+              <div class="review-handle">@selin.atelier · 31 ziyaret</div>
+              <div class="review-tier-badge" style="background:var(--cyan-dim);border-color:rgba(80,220,255,.3);color:var(--cyan)">⬡ Gold</div>
+            </div>
+            <div class="review-right">
+              <div class="review-stars">★★★★★</div>
+              <div class="review-date">28 Nisan 2026</div>
+            </div>
+          </div>
+          <div class="review-text">Midnight Noir Session etkinliğine katıldım — Carlo Reyes sahneye çıktığında mekânın enerjisi ikiye katlandı. Sadece 120 kişilik kapasitesi bunu çok özel kılıyor. Gold erken erişimle harika yer kapattım. Bir daha alırım kesinlikle.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div class="review-venue-tag" style="border-color:rgba(80,220,255,.3);color:var(--cyan);background:var(--cyan-dim)">Midnight Noir Session</div>
+            <div class="review-actions">
+              <div class="review-action" onclick="this.style.color='var(--gold)'">♡ Yararlı (28)</div>
+              <div class="review-action">⤴ Paylaş</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-av rav-violet">🌙</div>
+            <div class="review-info">
+              <div class="review-name">Murat Demir</div>
+              <div class="review-handle">@murat.dark · 19 ziyaret</div>
+              <div class="review-tier-badge" style="background:var(--violet-dim);border-color:rgba(160,80,255,.3);color:rgba(180,120,255,.9)">◈ Platinum</div>
+            </div>
+            <div class="review-right">
+              <div class="review-stars">★★★★★</div>
+              <div class="review-date">20 Nisan 2026</div>
+            </div>
+          </div>
+          <div class="review-text">VIP Kabin deneyimi beklentilerimin çok üzerindeydi. Concierge ekibi sürpriz organizasyonum için her şeyi eksiksiz hazırladı. Masa dekorasyonu, özel menü, fotoğrafçı — hiçbir ayrıntı atlanmadı. Noir Lounge'da her detay bir sanat eseri.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div class="review-venue-tag" style="border-color:rgba(160,80,255,.3);color:rgba(180,120,255,.9);background:var(--violet-dim)">Özel Kabin · VIP</div>
+            <div class="review-actions">
+              <div class="review-action" onclick="this.style.color='var(--gold)'">♡ Yararlı (61)</div>
+              <div class="review-action">⤴ Paylaş</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="venue-footer">
+  <div class="vf-inner">
+    <div class="vf-left">
+      <div class="vf-venue"><em>Noir</em> Lounge</div>
+      <div class="vf-meta">
+        <span>Kemeraltı Cd. No:8, Karaköy</span>
+        <span class="vf-sep">·</span>
+        <span>20:00 – 04:00</span>
+        <span class="vf-sep">·</span>
+        <span>+90 212 555 0184</span>
+        <span class="vf-sep">·</span>
+        <span>noiristanbul.com</span>
+      </div>
+    </div>
+    <div class="vf-right">
+      <div class="vf-social" onclick="showToast('◎','Instagram')">◎</div>
+      <div class="vf-social" onclick="showToast('⬡','Twitter')">⬡</div>
+      <div class="vf-social" onclick="showToast('✦','TikTok')">✦</div>
+      <button class="btn-nav-reserve" onclick="scrollTo('#reservation')" style="margin-left:8px">✦ Rezervasyon</button>
+    </div>
+  </div>
+  <div class="vf-bottom">
+    <div class="vf-copy">© 2026 Noir Lounge · <span class="vf-tanidik">TANIDIK</span> üzerinde listelendi</div>
+    <div style="display:flex;gap:16px">
+      <span style="font-family:var(--fm);font-size:10px;color:var(--fog);cursor:pointer" onclick="showToast('◈','Gizlilik sayfası açılıyor...')">Gizlilik</span>
+      <span style="font-family:var(--fm);font-size:10px;color:var(--fog);cursor:pointer">Şartlar</span>
+      <span style="font-family:var(--fm);font-size:10px;color:var(--fog);cursor:pointer">Çerezler</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+/* ═══ CURSOR ═══ */
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+(function animRing(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('button,a,.gitem,.event-card,.menu-item,.review-card,.tcard,.rtier-btn,.rselect-btn,.mtab,.sec-action,.vf-social,.rs-bar-row,.info-cell,.lb-row,.review-action,.mvrow,.mood-pill,.fstat,.cap-status-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='18px';cursor.style.height='18px';ring.style.width='54px';ring.style.height='54px';ring.style.borderColor='rgba(240,192,96,.75)'});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(240,192,96,.5)'});
+});
+
+/* ═══ NAVBAR ═══ */
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',window.scrollY>60));
+
+/* ═══ SCROLL HELPER ═══ */
+function scrollTo(id){const el=document.querySelector(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+
+/* ═══ REVEAL ═══ */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target)}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* ═══ TOAST ═══ */
+function showToast(icon,msg){
+  const c=document.getElementById('toast');
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML=`<span>${icon}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},3200);
+}
+
+/* ═══ FAV TOGGLE ═══ */
+let faved=false;
+function toggleFav(el){faved=!faved;el.textContent=faved?'♥':'♡';el.style.color=faved?'var(--rose)':'';showToast(faved?'♥':'♡',faved?'Favorilere eklendi!':'Favorilerden çıkarıldı')}
+
+/* ═══ WAVEFORM ═══ */
+function drawWaveform(){
+  const svg=document.getElementById('waveform');if(!svg)return;
+  svg.innerHTML='';
+  const W=svg.parentElement.offsetWidth||600,H=40,bars=80,bw=W/bars-1;
+  for(let i=0;i<bars;i++){
+    const h=Math.random()*32+4;
+    const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x',i*(bw+1));r.setAttribute('y',(H-h)/2);
+    r.setAttribute('width',Math.max(bw,1));r.setAttribute('height',h);
+    r.setAttribute('rx','1');
+    const a=Math.abs(i-bars/2)/(bars/2);
+    r.setAttribute('fill',`rgba(160,80,255,${.15+.25*(1-a)})`);
+    svg.appendChild(r);
+  }
+}
+drawWaveform();
+setInterval(drawWaveform,900);
+
+/* ═══ ATMOSPHERE BARS ═══ */
+function animBars(){
+  document.querySelectorAll('.atm-bar-fill[data-target]').forEach(bar=>{
+    bar.style.width=bar.getAttribute('data-target')+'%';
+  });
+  const capBar=document.getElementById('capBar');
+  if(capBar)capBar.style.width='78%';
+}
+setTimeout(animBars,600);
+
+/* ═══ CAPACITY RING ═══ */
+function animCapRing(){
+  const ring=document.getElementById('capRing');
+  const numEl=document.getElementById('capRingNum');
+  if(!ring||!numEl)return;
+  const pct=78,circ=364.4,offset=circ-(pct/100*circ);
+  ring.style.strokeDashoffset=offset;
+  let n=0;const t=setInterval(()=>{
+    n=Math.min(n+2,pct);numEl.textContent=n;if(n>=pct)clearInterval(t);
+  },20);
+}
+const capObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){animCapRing();capObs.disconnect()}
+},{threshold:.3});
+const capCard=document.querySelector('.capacity-card');
+if(capCard)capObs.observe(capCard);
+
+/* ═══ HERO COUNTERS ═══ */
+function animHeroNum(id,target,duration){
+  const el=document.getElementById(id);if(!el)return;
+  let start=null;
+  (function step(ts){
+    if(!start)start=ts;
+    const p=Math.min((ts-start)/duration,1),ease=1-Math.pow(1-p,3);
+    el.textContent=Math.round(ease*target);
+    if(p<1)requestAnimationFrame(step);
+  })(performance.now());
+}
+setTimeout(()=>{animHeroNum('guestAnim',186,1600)},800);
+
+/* ═══ LIVE CHECK-IN COUNT ═══ */
+let checkins=186;
+setInterval(()=>{
+  if(Math.random()>.6){
+    checkins++;
+    const el=document.getElementById('checkinCount');
+    const el2=document.getElementById('checkinMore');
+    if(el)el.textContent=checkins;
+    if(el2)el2.textContent=checkins-4;
+  }
+},8000);
+
+/* ═══ CHECK-IN ═══ */
+function doCheckin(){showToast('✓','Noir Lounge\'a check-in yapıldı! +50 puan kazandınız')}
+
+/* ═══ SET TODAY DATE ═══ */
+const d=new Date();d.setDate(d.getDate()+1);
+const dateEl=document.getElementById('rDate');
+if(dateEl)dateEl.value=d.toISOString().split('T')[0];
+
+/* ═══ FORM SELECTORS ═══ */
+function selectGuests(el){document.querySelectorAll('.rselect-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function selectTier(el){document.querySelectorAll('.rtier-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+
+/* ═══ SUBMIT RESERVATION ═══ */
+function submitReservation(){
+  const tier=document.querySelector('.rtier-btn.active .rtier-name');
+  const tname=tier?tier.textContent:'Standart Masa';
+  showToast('✦','Rezervasyonunuz alındı! '+tname+' için SMS gönderildi.');
+}
+
+/* ═══ EVENT RESERVE ═══ */
+function openEventReserve(name,date,price){
+  showToast('◈',name+' · '+date+' · '+price+' — Rezervasyon oluşturuldu!');
+}
+
+/* ═══ MENU TABS ═══ */
+const menuData={
+  cocktails:[
+    {badge:'badge-signature',badgeLabel:'◈ İmza',name:'Noir Negroni',desc:'Barrel-aged gin · Campari infüzyonu · Sweet vermouth · Activated charcoal twist',price:'₺480',abv:'28% ABV'},
+    {badge:'badge-new',badgeLabel:'★ Yeni',name:'Bosphorus Sour',desc:'Whisky · Limon · Safran şurubu · Egg white foam · Safran kremi',price:'₺520',abv:'22% ABV'},
+    {badge:'badge-popular',badgeLabel:'🔥 Popüler',name:'Midnight Garden',desc:'Hendrick\'s gin · St-Germain · Violet liqueur · Cucumber · Rose petal mist',price:'₺560',abv:'18% ABV'},
+    {badge:'badge-signature',badgeLabel:'◈ İmza',name:'Golden Hour',desc:'Don Julio Añejo · Cointreau · Altın yaprak garnish · Smoked salt · Tamarind',price:'₺680',abv:'32% ABV'},
+    {badge:'badge-popular',badgeLabel:'🔥 Popüler',name:'Dark Matter',desc:'Dark rum · Cold brew coffee · Kahlúa · Coconut cream · Edible glitter',price:'₺440',abv:'20% ABV'},
+    {badge:'badge-new',badgeLabel:'★ Yeni',name:'Velvet Smoke',desc:'Mezcal · Blackcurrant · Rosemary smoked glass · Black pepper syrup · Citrus',price:'₺620',abv:'26% ABV'},
+  ],
+  spirits:[
+    {badge:'badge-signature',badgeLabel:'◈ Premium',name:'Hennessy XO',desc:'Cognac · Armagnac · 30 yıl olgunlaştırılmış · Meşe fıçı · Kademeli damıtma',price:'₺1,200',abv:'40% ABV'},
+    {badge:'badge-popular',badgeLabel:'🔥 Popüler',name:'Macallan 18',desc:'Single Malt Scotch · 18 yıl · İspanyol meşesi · Vanilya · Kuru meyve',price:'₺980',abv:'43% ABV'},
+    {badge:'badge-new',badgeLabel:'★ Özel',name:'Don Julio 1942',desc:'Añejo Tequila · 2.5 yıl olgunlaştırılmış · Meşe fıçı · Karamel · Vanilya',price:'₺860',abv:'38% ABV'},
+    {badge:'badge-signature',badgeLabel:'◈ İmza',name:'Glenfiddich 21',desc:'Single Malt · 21 yıl · Caribbean rum cask · Toffee · Dried fruits · Oak',price:'₺1,400',abv:'40% ABV'},
+    {badge:'badge-popular',badgeLabel:'🔥 Popüler',name:'Casamigos Añejo',desc:'Jalisco Highlands · 14 ay dinlendirme · Hint of caramel · Smooth finish',price:'₺720',abv:'40% ABV'},
+    {badge:'badge-new',badgeLabel:'★ Yeni',name:'Diplomatico Exclusive',desc:'Rum · Single vintage · 12 yıl · Bourbon fıçı · Toffee · Mango',price:'₺640',abv:'43% ABV'},
+  ],
+  wine:[
+    {badge:'badge-signature',badgeLabel:'◈ Şampanya',name:'Dom Pérignon 2012',desc:'Chardonnay & Pinot Noir · Epernay · Elma · Almond · Krem brioche',price:'₺8,400',abv:'12.5% ABV'},
+    {badge:'badge-popular',badgeLabel:'🔥 Popüler',name:'Moët & Chandon Impérial',desc:'Blanc de blancs · NV · Yeşil elma · Çilek · Buğday notaları',price:'₺2,800',abv:'12% ABV'},
+    {badge:'badge-new',badgeLabel:'★ Yeni',name:'Whispering Angel Rosé',desc:'Provence AOC · Karpuz · Şeftali · Çilek · Mineral bitiş',price:'₺1,800',abv:'13% ABV'},
+    {badge:'badge-signature',badgeLabel:'◈ Premium',name:'Sassicaia 2019',desc:'Cabernet Sauvignon · Toskana IGT · Blackberry · Cedar · Dark chocolate',price:'₺5,200',abv:'14% ABV'},
+    {badge:'badge-popular',badgeLabel:'🔥 Popüler',name:'Opus One 2018',desc:'Napa Valley · Cab Sauv blend · Violets · Blackcurrant · Tobacco · Coffee',price:'₺6,800',abv:'14.5% ABV'},
+    {badge:'badge-new',badgeLabel:'★ Yeni',name:'Cloudy Bay Sauvignon Blanc',desc:'Marlborough · Passionfruit · Grapefruit · Gooseberry · Zingy acidity',price:'₺1,200',abv:'13% ABV'},
+  ],
+  bites:[
+    {badge:'badge-signature',badgeLabel:'◈ İmza',name:'Beluga Caviar',desc:'30g servisi · Crème fraîche · Blini · Chives · Lemon zest',price:'₺2,800',abv:''},
+    {badge:'badge-popular',badgeLabel:'🔥 Popüler',name:'Wagyu Sliders',desc:'A5 Wagyu · Truffle aioli · Caramelized onion · Brioche · Cornichon',price:'₺680',abv:''},
+    {badge:'badge-new',badgeLabel:'★ Yeni',name:'Truffle Fries',desc:'Gourmet patates · Siyah truffle yağı · Parmesan · Tuz çiçeği · Tarragon',price:'₺380',abv:''},
+    {badge:'badge-signature',badgeLabel:'◈ İmza',name:'Charcuterie Board',desc:'İberik jamon · Foie gras · Cornichons · Grapes · Artisan bread · Dijon',price:'₺920',abv:''},
+    {badge:'badge-popular',badgeLabel:'🔥 Popüler',name:'Lobster Roll',desc:'Maine lobster · Tarragon mayo · Butter-toasted brioche · Micro herbs',price:'₺1,280',abv:''},
+    {badge:'badge-new',badgeLabel:'★ Yeni',name:'Midnight Cheese Plate',desc:'Brie · Aged Gouda · Roquefort · Honeycomb · Quince paste · Walnuts',price:'₺560',abv:''},
+  ]
+};
+function switchTab(el,key){
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  const grid=document.getElementById('menuGrid');if(!grid)return;
+  grid.style.opacity='0';grid.style.transform='translateY(10px)';
+  setTimeout(()=>{
+    grid.innerHTML=menuData[key].map(item=>`
+      <div class="menu-item">
+        <div class="menu-item-badge ${item.badge}">${item.badgeLabel}</div>
+        <div class="menu-item-name">${item.name}</div>
+        <div class="menu-item-desc">${item.desc}</div>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">${item.price}</div>
+          <div class="menu-item-abv">${item.abv}</div>
+        </div>
+      </div>`).join('');
+    grid.style.opacity='1';grid.style.transform='translateY(0)';grid.style.transition='all .4s var(--ease)';
+  },200);
+}
+
+/* ═══ WELCOME TOAST ═══ */
+setTimeout(()=>showToast('🏆','Noir Lounge · #1 Trending · İstanbul'),1200);
+setTimeout(()=>showToast('⚡','Bu gece: Carlo Reyes sahne alıyor — 23:00'),4000);
+</script>
+</body>
+</html>
